@@ -61,7 +61,7 @@ export default async function PostPage({ params }: Props) {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="text-[28px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
+          <h1 className="text-[28px] leading-[36px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
             {post.title}
           </h1>
 

@@ -19,7 +19,7 @@ export default function ContactPage() {
     <div className="pt-[72px]">
       <Section>
         <div className="max-w-2xl">
-          <h1 className="text-[36px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
+          <h1 className="text-[36px] leading-[44px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
             {copy.pages.contact.title}
           </h1>
 

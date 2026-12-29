@@ -50,13 +50,18 @@ const SUGGESTED_QUESTIONS = [
   "What is Burak's experience in AI-native networks?",
 ];
 
-export function AskAIButton({ onClick }: { onClick: () => void }) {
+export function AskAIButton({ onClick, buttonRef }: {
+  onClick: () => void;
+  buttonRef?: React.Ref<HTMLButtonElement>;
+}) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       onClick={onClick}
       className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-text-muted hover:text-text-primary border border-border rounded-[var(--radius-sm)] hover:bg-bg-elevated transition-colors duration-[var(--duration-fast)] cursor-pointer"
       aria-label="Ask AI"
+      aria-haspopup="dialog"
     >
       <svg
         width="14"
@@ -80,9 +85,11 @@ export function AskAIButton({ onClick }: { onClick: () => void }) {
 export function AskAIPanel({
   isOpen,
   onClose,
+  restoreFocusFallback,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  restoreFocusFallback?: () => void;
 }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
@@ -91,6 +98,7 @@ export function AskAIPanel({
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const modalRootRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const loadingRef = useRef(false);
   const [mounted, setMounted] = useState(false);
@@ -102,10 +110,30 @@ export function AskAIPanel({
   }, []);
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      setTimeout(() => inputRef.current?.focus(), 200);
-    }
-  }, [isOpen]);
+    if (!isOpen || !mounted) return;
+
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const background = Array.from(document.body.children)
+      .filter((element) => element !== modalRootRef.current)
+      .map((element) => ({ element, wasInert: element.hasAttribute("inert") }));
+
+    inputRef.current?.focus({ preventScroll: true });
+    background.forEach(({ element }) => element.setAttribute("inert", ""));
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      background.forEach(({ element, wasInert }) => element.toggleAttribute("inert", wasInert));
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+      // The opener can disappear or become hidden when the viewport changes.
+      if (previousFocus === document.body || document.activeElement !== previousFocus) {
+        restoreFocusFallback?.();
+      }
+    };
+  }, [isOpen, mounted, restoreFocusFallback]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -117,21 +145,16 @@ export function AskAIPanel({
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = prev; };
-  }, [isOpen]);
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
+    if (isOpen) messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, loading, isOpen, mounted]);
 
   const submit = useCallback(
     async (q: string) => {
       const trimmed = q.trim();
       if (!trimmed || loadingRef.current) return;
 
+      // Suggested questions disappear and Send becomes disabled during a request.
+      inputRef.current?.focus({ preventScroll: true });
       abortRef.current?.abort();
       const controller = new AbortController();
       abortRef.current = controller;
@@ -197,6 +220,7 @@ export function AskAIPanel({
   };
 
   const handleNewChat = () => {
+    inputRef.current?.focus({ preventScroll: true });
     setMessages([]);
     setError(null);
     setQuestion("");
@@ -206,16 +230,24 @@ export function AskAIPanel({
     if (e.key !== "Tab") return;
     const panel = panelRef.current;
     if (!panel) return;
-    const focusable = panel.querySelectorAll<HTMLElement>(
-      'button, [href], textarea, [tabindex]:not([tabindex="-1"])'
+    const focusable = Array.from(panel.querySelectorAll<HTMLElement>(
+      'button, a[href], textarea, [tabindex]'
+    )).filter((element) =>
+      element.tabIndex >= 0 &&
+      !element.matches(":disabled") &&
+      !element.closest("[hidden], [inert]")
     );
-    if (!focusable.length) return;
+    if (!focusable.length) {
+      e.preventDefault();
+      panel.focus();
+      return;
+    }
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
       e.preventDefault();
       last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
+    } else if (!e.shiftKey && (document.activeElement === last || document.activeElement === panel)) {
       e.preventDefault();
       first.focus();
     }
@@ -224,7 +256,7 @@ export function AskAIPanel({
   if (!mounted) return null;
 
   const panel = (
-    <>
+    <div ref={modalRootRef}>
       {/* Backdrop */}
       <div
         className={`fixed inset-0 z-[998] bg-black/40 backdrop-blur-sm transition-opacity duration-200 ${
@@ -237,6 +269,8 @@ export function AskAIPanel({
       {/* Panel */}
       <div
         ref={panelRef}
+        tabIndex={-1}
+        inert={!isOpen}
         onKeyDown={handleTabTrap}
         className={`fixed top-0 right-0 z-[999] h-full w-full md:w-[420px] bg-bg-primary border-l border-border shadow-lg flex flex-col transition-transform duration-300 ease-[var(--ease-out)] ${
           isOpen ? "translate-x-0" : "translate-x-full"
@@ -413,6 +447,7 @@ export function AskAIPanel({
               onChange={(e) => setQuestion(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Ask about Burak's work..."
+              aria-label="Your question"
               rows={1}
               className="flex-1 resize-none px-3 py-2.5 text-sm text-text-primary bg-bg-secondary border border-border rounded-[var(--radius-sm)] placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent"
             />
@@ -441,7 +476,7 @@ export function AskAIPanel({
           </p>
         </form>
       </div>
-    </>
+    </div>
   );
 
   return createPortal(panel, document.body);

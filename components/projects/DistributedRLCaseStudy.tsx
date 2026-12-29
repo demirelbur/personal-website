@@ -61,7 +61,7 @@ export function DistributedRLCaseStudy({ project }: { project: Project }) {
   return (
     <article className="max-w-3xl">
       {/* Title */}
-      <h1 className="text-[36px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
+      <h1 className="text-[36px] leading-[44px] md:text-[40px] md:leading-[48px] font-bold tracking-tight">
         {project.title}
       </h1>
       <p className="mt-4 text-lg text-text-secondary leading-relaxed">

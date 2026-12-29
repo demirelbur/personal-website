@@ -14,9 +14,9 @@ export function CodeBlock({ filename, lines }: CodeBlockProps) {
       {filename && (
         <div className="mb-4 text-xs text-text-muted">{filename}</div>
       )}
-      <code className="block">
+      <code className="block overflow-x-auto">
         {lines.map((line, i) => (
-          <div key={i} className="flex">
+          <div key={i} className="flex min-w-max">
             <span className="w-6 shrink-0 text-text-muted select-none">
               {String(i + 1).padStart(2, "0")}
             </span>

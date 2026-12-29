@@ -1,6 +1,10 @@
 import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { AskAIPanel } from "@/components/AskAI";
+import { Navbar } from "@/components/layout/Navbar";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
@@ -117,20 +121,144 @@ describe("AskAIPanel", () => {
     expect(liveRegion).toBeInTheDocument();
   });
 
-  it("panel has onKeyDown handler for focus trapping", () => {
+  it("focuses the question immediately, including when initially open", () => {
     renderPanel();
-    const dialog = screen.getByRole("dialog");
+    expect(screen.getByRole("textbox", { name: "Your question" })).toHaveFocus();
+  });
 
-    // Verify that the dialog has focusable elements for the trap to work with
-    const focusable = dialog.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), [href], textarea, [tabindex]:not([tabindex="-1"])'
+  it("wraps Tab and Shift+Tab while skipping the disabled Send button", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+    const textarea = screen.getByRole("textbox", { name: "Your question" });
+    const close = screen.getByRole("button", { name: "Close" });
+
+    expect(screen.getByRole("button", { name: "Submit question" })).toBeDisabled();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(textarea).toHaveFocus();
+
+    await user.type(textarea, "A question");
+    const send = screen.getByRole("button", { name: "Submit question" });
+    await user.tab();
+    expect(send).toHaveFocus();
+    await user.tab();
+    expect(close).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(send).toHaveFocus();
+  });
+
+  it("keeps focus inside while a response is loading", async () => {
+    const user = userEvent.setup();
+    mockFetch.mockImplementation(() => new Promise(() => {}));
+    renderPanel();
+    const textarea = screen.getByRole("textbox", { name: "Your question" });
+    await user.type(textarea, "A question{Enter}");
+    expect(screen.getByText("Thinking...")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Submit question" })).toBeDisabled();
+
+    await user.tab();
+    expect(screen.getByRole("button", { name: "New chat" })).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(textarea).toHaveFocus();
+  });
+
+  it("keeps focus in the question when suggestions or New chat disappear", async () => {
+    const user = userEvent.setup();
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({ answer: "Research summary", sources: [] }),
+    });
+    renderPanel();
+    const textarea = screen.getByRole("textbox", { name: "Your question" });
+    await user.click(screen.getByRole("button", { name: "What is Burak's research about?" }));
+    await screen.findByText("Research summary");
+    expect(textarea).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "New chat" }));
+    expect(screen.queryByText("Research summary")).not.toBeInTheDocument();
+    expect(textarea).toHaveFocus();
+  });
+
+  it.each(["Escape", "Close", "shortcut"])("restores focus to Ask AI after %s", async (method) => {
+    const user = userEvent.setup();
+    render(<Navbar />);
+    const trigger = screen.getByRole("button", { name: "Ask AI", exact: true });
+    await user.click(trigger);
+    expect(screen.getByRole("textbox", { name: "Your question" })).toHaveFocus();
+
+    if (method === "Close") {
+      await user.click(screen.getByRole("button", { name: "Close", exact: true }));
+    } else if (method === "shortcut") {
+      await user.keyboard("{Control>}i{/Control}");
+    } else {
+      await user.keyboard("{Escape}");
+    }
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("returns focus to the mobile menu toggle when its Ask AI button unmounts", async () => {
+    const user = userEvent.setup();
+    render(<Navbar />);
+    const menuToggle = screen.getByRole("button", { name: "Toggle menu" });
+    await user.click(menuToggle);
+    await user.click(screen.getByText("Ask AI", { selector: "li button" }));
+    expect(screen.queryByText("Ask AI", { selector: "li button" })).not.toBeInTheDocument();
+
+    await user.keyboard("{Escape}");
+    expect(menuToggle).toHaveFocus();
+  });
+
+  it("does not steal focus after a rapid open and close", () => {
+    vi.useFakeTimers();
+    try {
+      render(<Navbar />);
+      const trigger = screen.getByRole("button", { name: "Ask AI", exact: true });
+      trigger.focus();
+      fireEvent.click(trigger);
+      fireEvent.keyDown(window, { key: "Escape" });
+      act(() => vi.runOnlyPendingTimers());
+      expect(trigger).toHaveFocus();
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("uses a fallback when the original focus target is no longer available", () => {
+    const background = render(
+      <>
+        <button key="original">Original opener</button>
+        <button key="fallback">Fallback opener</button>
+      </>
     );
-    expect(focusable.length).toBeGreaterThan(1);
+    screen.getByRole("button", { name: "Original opener" }).focus();
+    const fallback = screen.getByRole("button", { name: "Fallback opener" });
+    const restoreFocusFallback = () => fallback.focus();
+    const { rerender } = render(
+      <AskAIPanel isOpen onClose={() => {}} restoreFocusFallback={restoreFocusFallback} />
+    );
+    background.rerender(<button key="fallback">Fallback opener</button>);
 
-    // Verify Tab keydown doesn't throw and is handled
-    expect(() => {
-      fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
-      fireEvent.keyDown(dialog, { key: "Tab", shiftKey: false });
-    }).not.toThrow();
+    rerender(
+      <AskAIPanel isOpen={false} onClose={() => {}} restoreFocusFallback={restoreFocusFallback} />
+    );
+    expect(fallback).toHaveFocus();
+  });
+
+  it("restores background interaction, focus, and scrolling on unmount", () => {
+    const background = render(<button>Background action</button>);
+    const trigger = screen.getByRole("button", { name: "Background action" });
+    trigger.focus();
+    document.body.style.overflow = "auto";
+    const { unmount } = renderPanel();
+    expect(background.container).toHaveAttribute("inert");
+
+    unmount();
+    expect(background.container).not.toHaveAttribute("inert");
+    expect(document.body.style.overflow).toBe("auto");
+    expect(trigger).toHaveFocus();
   });
 });

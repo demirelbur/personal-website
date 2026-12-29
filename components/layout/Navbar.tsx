@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { navItems } from "@/content/navigation";
 import { profile } from "@/content/profile";
@@ -12,9 +12,18 @@ import { AskAIButton, AskAIPanel, useAskAI } from "@/components/AskAI";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const askAIButtonRef = useRef<HTMLButtonElement>(null);
   const { theme, toggle } = useTheme();
   const askAI = useAskAI();
   const pathname = usePathname();
+
+  const restoreAskAIFocus = useCallback(() => {
+    askAIButtonRef.current?.focus({ preventScroll: true });
+    if (document.activeElement !== askAIButtonRef.current) {
+      menuButtonRef.current?.focus({ preventScroll: true });
+    }
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -31,10 +40,10 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <Container className="flex items-center justify-between">
+      <Container className="flex items-center justify-between gap-3">
         <Link
           href="/"
-          className="flex items-center"
+          className="flex shrink-0 items-center"
         >
           <img
             src={theme === "dark" ? "/logo-dark.png" : "/logo-light.png"}
@@ -43,7 +52,7 @@ export function Navbar() {
           />
         </Link>
 
-        <ul className="hidden md:flex items-center gap-6">
+        <ul className="hidden md:flex shrink-0 items-center gap-3 lg:gap-4 xl:gap-6 whitespace-nowrap">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
@@ -69,8 +78,8 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden md:flex items-center gap-2">
-          <AskAIButton onClick={askAI.open} />
+        <div className="hidden md:flex shrink-0 items-center gap-2 whitespace-nowrap">
+          <AskAIButton onClick={askAI.open} buttonRef={askAIButtonRef} />
           <button
             onClick={toggle}
             className="p-2 rounded-[var(--radius-sm)] text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-colors duration-[var(--duration-fast)]"
@@ -104,6 +113,7 @@ export function Navbar() {
         </div>
 
         <button
+          ref={menuButtonRef}
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden p-2 text-text-secondary"
           aria-label="Toggle menu"
@@ -142,7 +152,11 @@ export function Navbar() {
             <li>
               <button
                 type="button"
+                aria-haspopup="dialog"
                 onClick={() => {
+                  // The mobile Ask AI button unmounts with the menu.
+                  // Keep a visible return target for the dialog's focus restoration.
+                  menuButtonRef.current?.focus({ preventScroll: true });
                   setMobileOpen(false);
                   askAI.open();
                 }}
@@ -155,7 +169,11 @@ export function Navbar() {
         </div>
       )}
     </header>
-    <AskAIPanel isOpen={askAI.isOpen} onClose={askAI.close} />
+    <AskAIPanel
+      isOpen={askAI.isOpen}
+      onClose={askAI.close}
+      restoreFocusFallback={restoreAskAIFocus}
+    />
     </>
   );
 }
