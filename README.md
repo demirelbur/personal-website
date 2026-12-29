@@ -22,6 +22,46 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Ask AI search data
+
+Edit the website's `content/*.ts` files, then run `npm run search:generate`.
+Do not edit `public/search-index.json` by hand. The index includes profile details,
+experience, education, projects, publications, the book, blog posts, and contact
+information. Long content is split into searchable passages.
+
+`npm run dev` and `npm run build` regenerate the index automatically. Use
+`npm run search:check` to detect an outdated checked-in index before committing.
+After changing content during an existing local session, regenerate the index
+and restart the Python API so it loads the new records.
+
+Production builds also refresh embeddings with `OPENROUTER_API_KEY` from the
+build environment (including Vercel). The optional `OPENROUTER_EMBEDDING_MODEL`
+defaults to `openai/text-embedding-3-small`; use the same value at build and runtime.
+Only changed or missing passages are sent to the embedding API. The cache stores
+the model and a hash of each passage so removed or edited content cannot reuse
+stale vectors. API failures fail the build without overwriting the previous cache.
+
+Without a local API key, builds keep only valid cached embeddings and retrieval
+falls back to keyword search. Generating new vectors requires the key; answering
+questions still requires the existing Ask AI backend configuration.
+Run `npm run search:embeddings` to refresh vectors explicitly. The previous Python
+script remains available and delegates to this command.
+
+`next start` serves the frontend only. Use the existing Python API alongside
+`npm run dev` for local Ask AI requests; Vercel runs `api/ask.py` in deployment.
+
+## Images
+
+The navigation logos and About portrait use `next/image` with responsive sizes
+and static imports, so browsers receive small WebP variants and versioned URLs.
+Keep the original files in `public/`; Next.js creates the display variants.
+
+Register new local Markdown illustrations in the `postImages` map in
+`components/ui/PostBody.tsx` to give them dimensions and versioned URLs. Blog
+images load lazily. SVGs stay vector-based; remove editor metadata before adding
+large exports. The latency chart has been stripped of Illustrator data and
+checked for identical rendering. Unregistered images still use native lazy loading.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

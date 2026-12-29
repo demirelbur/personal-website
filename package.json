@@ -3,13 +3,18 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run search:generate",
     "dev": "next dev",
+    "prebuild": "npm run search:generate && node scripts/generate-search-embeddings.mjs --if-configured",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:api": "uv run --group dev pytest tests/api -q"
+    "test:api": "uv run --group dev pytest tests/api -q",
+    "search:generate": "node scripts/generate-search-index.mjs",
+    "search:check": "node scripts/generate-search-index.mjs --check",
+    "search:embeddings": "npm run search:generate && node scripts/generate-search-embeddings.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -4,6 +4,7 @@ Uses Pydantic AI Agent with OpenRouter to answer questions from website content.
 """
 
 import asyncio
+import hashlib
 import json
 import logging
 import math
@@ -134,17 +135,47 @@ def load_records() -> list[SearchRecord]:
     return records
 
 
-def load_embeddings() -> Optional[dict[str, list[float]]]:
-    emb_path = Path(__file__).parent.parent / "public" / "search-index.embeddings.json"
-    if not emb_path.exists():
+def record_content_hash(record: SearchRecord) -> str:
+    # Keep identical to embeddingText/contentHash in scripts/search-data.mjs.
+    text = " ".join(part for part in [
+        record.title, record.section, " ".join(record.tags), record.content
+    ] if part)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def load_embeddings(
+    records: list[SearchRecord], emb_path: Optional[Path] = None
+) -> Optional[dict[str, list[float]]]:
+    emb_path = emb_path or Path(__file__).parent.parent / "public" / "search-index.embeddings.json"
+    try:
+        with open(emb_path, "r") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
         return None
-    with open(emb_path, "r") as f:
-        data = json.load(f)
-    return {item["id"]: item["embedding"] for item in data}
+
+    model = os.environ.get("OPENROUTER_EMBEDDING_MODEL", "openai/text-embedding-3-small")
+    # Legacy caches do not identify their source text/model and cannot be trusted
+    # after a content update. Keyword retrieval remains available without them.
+    if not isinstance(data, dict) or data.get("model") != model:
+        return None
+    if not isinstance(data.get("records"), list):
+        return None
+
+    hashes = {record.id: record_content_hash(record) for record in records}
+    embeddings = {}
+    for item in data["records"]:
+        if not isinstance(item, dict) or item.get("id") not in hashes:
+            continue
+        vector = item.get("embedding")
+        if (item.get("contentHash") == hashes[item["id"]]
+                and isinstance(vector, list) and vector
+                and all(isinstance(value, (int, float)) and math.isfinite(value) for value in vector)):
+            embeddings[item["id"]] = vector
+    return embeddings or None
 
 
 RECORDS = load_records()
-EMBEDDINGS = load_embeddings()
+EMBEDDINGS = load_embeddings(RECORDS)
 
 
 # --- Search functions ---
@@ -333,7 +364,7 @@ async def embed_text(text: str) -> Optional[list[float]]:
 async def semantic_search(
     question: str, records: list[SearchRecord], top_k: int = 5
 ) -> Optional[list[SearchRecord]]:
-    if EMBEDDINGS is None:
+    if not EMBEDDINGS:
         return None
 
     question_embedding = await embed_text(question)
@@ -342,12 +373,12 @@ async def semantic_search(
 
     scored = []
     for record in records:
-        if record.id in EMBEDDINGS:
+        if record.id in EMBEDDINGS and len(EMBEDDINGS[record.id]) == len(question_embedding):
             sim = cosine_similarity(question_embedding, EMBEDDINGS[record.id])
             scored.append((record, sim))
 
     scored.sort(key=lambda x: x[1], reverse=True)
-    return [r for r, _ in scored[:top_k]]
+    return [r for r, _ in scored[:top_k]] or None
 
 
 # --- Context building ---
@@ -479,9 +510,16 @@ async def ask(request: AskRequest, raw_request: Request) -> AskResponse:
     prioritized = sorted(
         results, key=lambda r: 0 if r.section in priority_sections else 1
     )
-    sources = [
-        Source(title=r.title, section=r.section, url=r.url) for r in prioritized[:3]
-    ]
+    sources = []
+    seen_sources = set()
+    for record in prioritized:
+        key = (record.title, record.url)
+        if key in seen_sources:
+            continue
+        sources.append(Source(title=record.title, section=record.section, url=record.url))
+        seen_sources.add(key)
+        if len(sources) == 3:
+            break
     elapsed = time.time() - start
     logger.info(
         "Answered in %.2fs [%s] sources=%d", elapsed, search_method, len(sources)

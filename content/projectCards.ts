@@ -10,7 +10,7 @@ export interface ProjectCardDetail {
 
 export interface ProjectCardData {
   category: string;
-  filterCategory: string;
+  filterCategory: Exclude<FilterCategory, "All">;
   title: string;
   subtitle: string;
   metrics: ProjectCardMetric[];

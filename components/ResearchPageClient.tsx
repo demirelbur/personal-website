@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { PublicationItem, BookItem } from "@/components/ui/PublicationItem";
-import { publications, book } from "@/content/publications";
+import { publications, book, type Publication } from "@/content/publications";
 import { copy } from "@/content/copy";
 
-type FilterType = "all" | "book" | "preprint" | "techreport" | "journal" | "conference" | "patent";
+type FilterType = "all" | Publication["type"];
 
 const filters: { label: string; value: FilterType }[] = [
   { label: "All", value: "all" },
@@ -16,6 +16,10 @@ const filters: { label: string; value: FilterType }[] = [
   { label: "Conference Papers", value: "conference" },
   { label: "Patents", value: "patent" },
 ];
+
+const availableFilters = filters.filter(
+  ({ value }) => value === "all" || value === "book" || publications.some((p) => p.type === value),
+);
 
 export function ResearchPageClient() {
   const [active, setActive] = useState<FilterType>("all");
@@ -41,7 +45,7 @@ export function ResearchPageClient() {
     <>
       {/* Filter chips */}
       <div className="flex flex-wrap gap-2 mb-10">
-        {filters.map((f) => (
+        {availableFilters.map((f) => (
           <button
             key={f.value}
             type="button"

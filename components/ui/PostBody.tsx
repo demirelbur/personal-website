@@ -2,6 +2,15 @@
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import Image, { type StaticImageData } from "next/image";
+import latencyFigure from "@/public/2026-04-ai-models-in-ran_figure-3.svg";
+import collatzFigure from "@/public/collatz-state-machine.svg";
+
+// Static imports provide dimensions and versioned URLs for local Markdown images.
+const postImages: Record<string, StaticImageData> = {
+  "/2026-04-ai-models-in-ran_figure-3.svg": latencyFigure,
+  "/collatz-state-machine.svg": collatzFigure,
+};
 
 interface PostBodyProps {
   content: string;
@@ -83,13 +92,32 @@ export function PostBody({ content }: PostBodyProps) {
           td: ({ children }) => (
             <td className="px-4 py-2 text-text-secondary">{children}</td>
           ),
-          img: ({ src, alt }) => (
-            <img
-              src={src}
-              alt={alt || ""}
-              className="my-6 w-full rounded-[var(--radius-md)] border border-border"
-            />
-          ),
+          img: ({ src, alt }) => {
+            const image = typeof src === "string" ? postImages[src] : undefined;
+            const className =
+              "my-6 h-auto w-full rounded-[var(--radius-md)] border border-border";
+            if (image) {
+              return (
+                <Image
+                  src={image}
+                  alt={alt || ""}
+                  sizes="(max-width: 719px) calc(100vw - 48px), 672px"
+                  className={className}
+                />
+              );
+            }
+            return (
+              // Unregistered images may have unknown dimensions; keep native loading as a fallback.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={src}
+                alt={alt || ""}
+                loading="lazy"
+                decoding="async"
+                className={className}
+              />
+            );
+          },
           a: ({ href, children }) => (
             <a
               href={href}

@@ -1,7 +1,9 @@
+import Image from "next/image";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { profile } from "@/content/profile";
 import { experience, education } from "@/content/experience";
+import portrait from "@/public/burak_demirel.jpg";
 
 export const metadata = {
   title: "About",
@@ -214,9 +216,11 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto">
           {/* Hero */}
           <div className="flex flex-col sm:flex-row items-start gap-8 mb-14">
-            <img
-              src="/burak_demirel.jpg"
+            <Image
+              src={portrait}
               alt={profile.name}
+              sizes="(max-width: 639px) 120px, 140px"
+              loading="eager"
               className="rounded-[var(--radius-lg)] border border-border object-cover w-[120px] h-[120px] sm:w-[140px] sm:h-[140px] shrink-0"
             />
             <div>

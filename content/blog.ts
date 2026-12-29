@@ -119,7 +119,7 @@ The key insight: **feasible deployment depends not on hardware scaling alone, bu
 
 ---
 
-*This post is based on our paper [When AI Has No Time to Think: Inference Under Extreme Latency and Compute Constraints in RANs](https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/when-ai-has-no-time-to-think), published in Ericsson Technology Review, 2026.*`,
+*This post is based on our paper [When AI Has No Time to Think: Real-Time Inference in Radio Access Networks](https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/when-ai-has-no-time-to-think), published in Ericsson Technology Review, 2026.*`,
   },
   {
     title: "State Machines for Structured Computation with Pydantic Graph",

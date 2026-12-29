@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { navItems } from "@/content/navigation";
@@ -8,6 +9,8 @@ import { profile } from "@/content/profile";
 import { useTheme } from "@/lib/theme";
 import { Container } from "./Container";
 import { AskAIButton, AskAIPanel, useAskAI } from "@/components/AskAI";
+import logoDark from "@/public/logo-dark.png";
+import logoLight from "@/public/logo-light.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -45,9 +48,13 @@ export function Navbar() {
           href="/"
           className="flex shrink-0 items-center"
         >
-          <img
-            src={theme === "dark" ? "/logo-dark.png" : "/logo-light.png"}
+          <Image
+            src={theme === "dark" ? logoDark : logoLight}
             alt={profile.name}
+            width={64}
+            height={64}
+            sizes="64px"
+            loading="eager"
             className="h-7 w-auto"
           />
         </Link>

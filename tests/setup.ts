@@ -1,10 +1,10 @@
 import "@testing-library/jest-dom/vitest";
 
-// jsdom doesn't implement scrollIntoView
-Element.prototype.scrollIntoView = () => {};
-
-// jsdom doesn't implement scrollTo on elements
-Element.prototype.scrollTo = function () {};
+// Node-only data tests do not need jsdom's missing scroll APIs.
+if (typeof Element !== "undefined") {
+  Element.prototype.scrollIntoView = () => {};
+  Element.prototype.scrollTo = function () {};
+}
 
 // Provide a working localStorage mock for jsdom environments that lack it
 const store: Record<string, string> = {};

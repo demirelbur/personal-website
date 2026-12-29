@@ -6,10 +6,10 @@ import { publications } from "@/content/publications";
 import { copy } from "@/content/copy";
 
 const featuredTitles = [
-  "When AI Has No Time to Think: Inference Under Extreme Latency and Compute Constraints in RANs",
+  "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
   "From Intents to Actions: Agentic AI in Autonomous Networks",
   "Generalization in Reinforcement Learning for Radio Access Networks",
-  "Design Principles for Model Generalization and Scalable AI in Radio Access Networks",
+  "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
 ];
 
 export function ResearchPreview() {
