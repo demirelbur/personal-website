@@ -25,6 +25,7 @@ export interface Publication {
   doi?: string;
   topics?: string[];
   location?: string;
+  featured?: boolean;
 }
 
 export const publications: Publication[] = [
@@ -40,6 +41,7 @@ export const publications: Publication[] = [
     summary:
       "Three cooperating agents connect network intents to adaptive control through language models, Bayesian optimization, and multi-objective reinforcement learning.",
     type: "journal",
+    featured: true,
     topics: ["Agentic AI", "Intent management", "Bayesian optimization", "Multi-objective reinforcement learning"],
     links: {
       arxiv: "https://arxiv.org/abs/2611.31223",

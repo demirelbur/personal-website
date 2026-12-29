@@ -1,6 +1,7 @@
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PublicationItem } from "@/components/ui/PublicationItem";
+import { FeaturedPublication } from "@/components/ui/FeaturedPublication";
 import { Button } from "@/components/ui/Button";
 import { publications } from "@/content/publications";
 import { copy } from "@/content/copy";
@@ -15,7 +16,7 @@ const featuredTitles = [
 export function ResearchPreview() {
   const selected = featuredTitles
     .map((title) => publications.find((p) => p.title === title))
-    .filter(Boolean) as typeof publications;
+    .filter((publication) => publication && !publication.featured) as typeof publications;
 
   return (
     <Section id="research" className="bg-bg-secondary">
@@ -23,6 +24,7 @@ export function ResearchPreview() {
         title={copy.sections.research.title}
         subtitle={copy.sections.research.subtitle}
       />
+      <FeaturedPublication />
       {/* Mobile: show 3 items */}
       <div className="space-y-3 md:hidden">
         {selected.slice(0, 3).map((pub, i) => (

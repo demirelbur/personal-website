@@ -2,6 +2,7 @@ import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ResearchPageClient } from "@/components/ResearchPageClient";
+import { FeaturedPublication } from "@/components/ui/FeaturedPublication";
 import { copy } from "@/content/copy";
 
 export const metadata = {
@@ -21,6 +22,7 @@ export default function ResearchPage() {
           subtitle={copy.pages.research.subtitle}
         />
 
+        <FeaturedPublication as="h2" />
         <ResearchPageClient />
 
         {/* CTA */}
