@@ -30,6 +30,34 @@ export interface Publication {
 export const publications: Publication[] = [
   // --- Journals ---
   {
+    title:
+      "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+    authors: "B. Demirel, Y. Wang, and P. Soldati",
+    venue: "IEEE Communications Magazine (accepted for publication)",
+    venueShort: "IEEE Commun. Mag. · Accepted",
+    year: 2026,
+    link: "#",
+    summary:
+      "Three cooperating agents connect network intents to adaptive control through language models, Bayesian optimization, and multi-objective reinforcement learning.",
+    type: "journal",
+    topics: ["Agentic AI", "Intent management", "Bayesian optimization", "Multi-objective reinforcement learning"],
+    links: {
+      arxiv: "https://arxiv.org/abs/2611.31223",
+      pdf: "https://arxiv.org/pdf/2611.31223",
+    },
+    abstract:
+      "Network automation must connect service requirements with the policies that govern network behavior. This work develops a three-agent architecture that integrates intent interpretation with control adaptation. A language-model interpreter produces optimization templates, an optimizer adjusts policy preferences, and a controller selects operational actions. The article examines agent design choices and deployment across network domains. Its implementation combines language models, Bayesian optimization, and multi-objective reinforcement learning in a radio-resource-management study of differentiated connectivity. The results show how this architecture adapts both intent specifications and control policies as service requirements and network conditions change.",
+    bibtex: `@misc{demirel2026agenticaiintentmanagement,
+  title={Agentic AI for Intent Management and Control in Autonomous Communication Networks},
+  author={Burak Demirel and Yu Wang and Pablo Soldati},
+  year={2026},
+  eprint={2611.31223},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2611.31223}
+}`,
+  },
+  {
     title: "Generalization in Reinforcement Learning for Radio Access Networks",
     authors: "B. Demirel, Y. A. Wang, C. Tatino, and P. Soldati",
     venue: "IEEE Transactions on Machine Learning in Communications and Networking",
@@ -296,20 +324,6 @@ export const publications: Publication[] = [
   },
 
   // --- Preprints & Tech Reports ---
-  {
-    title:
-      "Agentic AI in Intent Management for Differentiated Connectivity in Autonomous Networks",
-    authors: "P. Soldati, B. Demirel, Y. A. Wang and M. Sintorn",
-    venue: "IEEE Communications Magazine",
-    venueShort: "IEEE Commun. Mag.",
-    year: 2026,
-    link: "#",
-    summary:
-      "AI-driven intent management enabling differentiated connectivity in self-driving networks.",
-    type: "preprint",
-    topics: ["Agentic AI", "Intent management", "Autonomous networks", "Differentiated connectivity"],
-    abstract: "",
-  },
   {
     title:
       "When AI Has No Time to Think: Inference Under Extreme Latency and Compute Constraints in RANs",

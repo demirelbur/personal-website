@@ -48,6 +48,6 @@ My favorite problems are the ones where machine learning, systems engineering, a
   stats: {
     papers: "25+",
     patents: "15+",
-    citations: "700+",
+    citations: "750+",
   },
 };

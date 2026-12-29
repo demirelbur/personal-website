@@ -53,7 +53,7 @@ export const copy = {
     research: {
       title: "Research & Publications",
       subtitle:
-        "25+ peer-reviewed papers in machine learning, control, and optimization. 700+ citations.",
+        "25+ peer-reviewed papers in machine learning, control, and optimization. 750+ citations.",
       categories: {
         book: "Book",
         preprints: "Preprints",
