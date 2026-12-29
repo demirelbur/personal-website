@@ -121,7 +121,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
             key={m.label}
             className="px-4 py-3.5 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
           >
-            <p className="text-xl font-bold text-accent">{m.value}</p>
+            <p className="text-xl font-bold text-accent-text">{m.value}</p>
             <p className="text-xs text-text-muted mt-1">{m.label}</p>
           </div>
         ))}
@@ -156,7 +156,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
             </p>
           </div>
           <div className="px-5 py-4 rounded-[var(--radius-md)] border border-accent/20 bg-bg-secondary">
-            <p className="text-[10px] font-medium text-accent uppercase tracking-widest mb-2">Solution</p>
+            <p className="text-[10px] font-medium text-accent-text uppercase tracking-widest mb-2">Solution</p>
             <p className="text-sm text-text-secondary leading-relaxed">
               Train expressive policies in high-fidelity simulation, distill them into compact inference-ready models, and validate them inside the live link-adaptation control loop.
             </p>
@@ -188,8 +188,8 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
                 </div>
                 {i < architectureSteps.length - 1 && (
                   <>
-                    <span className="text-accent text-sm md:hidden">→</span>
-                    <span className="hidden md:block text-accent text-sm shrink-0 mx-1">→</span>
+                    <span className="text-accent-text text-sm md:hidden">→</span>
+                    <span className="hidden md:block text-accent-text text-sm shrink-0 mx-1">→</span>
                   </>
                 )}
               </div>
@@ -234,7 +234,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
               key={i}
               className="flex items-center gap-3 px-4 py-3 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
             >
-              <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-accent/10 border border-accent/20 text-xs font-semibold text-accent">
+              <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-accent/10 border border-accent/20 text-xs font-semibold text-accent-text">
                 {i + 1}
               </span>
               <p className="text-sm text-text-secondary leading-relaxed">
@@ -256,7 +256,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
               key={r.title}
               className="px-4 py-3.5 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
             >
-              <p className="text-lg font-bold text-accent">{r.value}</p>
+              <p className="text-lg font-bold text-accent-text">{r.value}</p>
               <p className="text-xs font-medium text-text-primary mt-1">{r.title}</p>
               <p className="text-[11px] text-text-muted mt-0.5 leading-snug">{r.label}</p>
             </div>
@@ -335,7 +335,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
                       className="block px-4 py-3 rounded-[var(--radius-md)] border border-border bg-bg-secondary hover:border-accent/30 transition-colors duration-[var(--duration-fast)]"
                     >
                       <p className="text-sm text-text-secondary leading-relaxed">
-                        {link.label} <span className="text-accent">→</span>
+                        {link.label} <span className="text-accent-text">→</span>
                       </p>
                     </a>
                   ))}
@@ -357,7 +357,7 @@ export function LinkAdaptationCaseStudy({ project }: { project: Project }) {
                       className="block px-4 py-3 rounded-[var(--radius-md)] border border-border bg-bg-secondary hover:border-accent/30 transition-colors duration-[var(--duration-fast)]"
                     >
                       <p className="text-sm text-text-secondary leading-relaxed">
-                        {link.label} <span className="text-accent">→</span>
+                        {link.label} <span className="text-accent-text">→</span>
                       </p>
                     </a>
                   ))}

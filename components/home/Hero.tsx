@@ -9,11 +9,11 @@ import { copy } from "@/content/copy";
 import { fadeInUp, fadeIn, ease } from "@/lib/motion";
 
 const codeLines = [
-  { content: '<span class="text-accent">intent</span> = <span class="text-text-primary">parse</span>(user_goal)', highlight: true },
-  { content: '<span class="text-accent">context</span> = <span class="text-text-primary">retrieve</span>(knowledge, intent)', highlight: true },
-  { content: '<span class="text-accent">plan</span> = agent.<span class="text-text-primary">reason</span>(intent, context)', highlight: true },
-  { content: '<span class="text-accent">action</span> = controller.<span class="text-text-primary">execute</span>(plan)', highlight: true },
-  { content: '<span class="text-accent">monitor</span>(action, latency_budget)', highlight: true },
+  { content: '<span class="text-accent-text">intent</span> = <span class="text-text-primary">parse</span>(user_goal)', highlight: true },
+  { content: '<span class="text-accent-text">context</span> = <span class="text-text-primary">retrieve</span>(knowledge, intent)', highlight: true },
+  { content: '<span class="text-accent-text">plan</span> = agent.<span class="text-text-primary">reason</span>(intent, context)', highlight: true },
+  { content: '<span class="text-accent-text">action</span> = controller.<span class="text-text-primary">execute</span>(plan)', highlight: true },
+  { content: '<span class="text-accent-text">monitor</span>(action, latency_budget)', highlight: true },
 ];
 
 export function Hero() {
@@ -24,7 +24,7 @@ export function Hero() {
           <div className="min-w-0 lg:col-span-7">
             <motion.p
               {...fadeInUp}
-              className="text-xs font-medium text-accent tracking-widest uppercase"
+              className="text-xs font-medium text-accent-text tracking-widest uppercase"
             >
               {profile.role}
             </motion.p>

@@ -17,6 +17,8 @@
   /* 2.1 Colors — Accent */
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-accent-text-hover: var(--accent-text-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-blue: var(--accent-blue);
   --color-accent-purple: var(--accent-purple);
@@ -24,7 +26,7 @@
   /* 2.1 Colors — Semantic */
   --color-success: #22C55E;
   --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  --color-error: var(--error);
   --color-info: #22D3EE;
 
   /* 2.2 Spacing (8px grid) */
@@ -53,13 +55,17 @@
   --bg-elevated: #17171A;
   --text-primary: #FFFFFF;
   --text-secondary: #B3B3B8;
-  --text-muted: #6F6F76;
+  --text-muted: #94949E;
   --border-color: #1F1F23;
   --accent: #7C3AED;
-  --accent-hover: #A78BFA;
+  --accent-hover: #6D28D9;
+  /* Text accents are separate from solid backgrounds with white labels. */
+  --accent-text: #A78BFA;
+  --accent-text-hover: #C4B5FD;
   --accent-soft: rgba(124, 58, 237, 0.12);
   --accent-blue: #4F8CFF;
   --accent-purple: #A855F7;
+  --error: #F87171;
 
   /* 2.4 Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
@@ -85,9 +91,12 @@ html[data-theme="light"] {
   --bg-elevated: #EBEBEF;
   --text-primary: #0B0B0C;
   --text-secondary: #4A4A52;
-  --text-muted: #8A8A94;
+  --text-muted: #686874;
   --border-color: #E0E0E4;
   --accent-soft: rgba(124, 58, 237, 0.08);
+  --accent-text: #6D28D9;
+  --accent-text-hover: #5B21B6;
+  --error: #B91C1C;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.16);
@@ -109,7 +118,7 @@ h1, h2, h3, h4 {
 
 /* 7. Accessibility — Focus states */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-text);
   outline-offset: 2px;
 }
 
@@ -126,7 +135,7 @@ h1, h2, h3, h4 {
 
 ::selection {
   background-color: var(--color-accent);
-  color: var(--color-text-primary);
+  color: #FFFFFF;
 }
 
 /* 3.4 Safe Area */

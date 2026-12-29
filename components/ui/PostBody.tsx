@@ -50,7 +50,7 @@ export function PostBody({ content }: PostBodyProps) {
               );
             }
             return (
-              <code className="text-sm font-mono text-accent bg-accent-soft px-1 py-0.5 rounded">
+              <code className="text-sm font-mono text-accent-text bg-accent-soft px-1 py-0.5 rounded">
                 {children}
               </code>
             );
@@ -123,7 +123,7 @@ export function PostBody({ content }: PostBodyProps) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-accent-hover transition-colors"
+              className="text-accent-text hover:text-accent-text-hover transition-colors"
             >
               {children}
             </a>

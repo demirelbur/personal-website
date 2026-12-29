@@ -18,6 +18,7 @@ export default function WritingPage() {
     <div className="pt-[72px]">
       <Section>
         <SectionHeading
+          as="h1"
           title={copy.pages.writing.title}
           subtitle={copy.pages.writing.subtitle}
         />
@@ -30,13 +31,13 @@ export default function WritingPage() {
             >
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-base font-medium text-text-primary group-hover:text-accent transition-colors duration-[var(--duration-fast)]">
+                  <h2 className="text-base font-medium text-text-primary group-hover:text-accent-text transition-colors duration-[var(--duration-fast)]">
                     {post.title}
-                  </h3>
+                  </h2>
                   <p className="mt-2 text-sm text-text-secondary line-clamp-2 md:line-clamp-none">
                     {post.excerpt}
                   </p>
-                  <span className="mt-2 inline-block text-xs font-medium text-accent md:hidden">
+                  <span className="mt-2 inline-block text-xs font-medium text-accent-text md:hidden">
                     Read post &rarr;
                   </span>
                 </div>

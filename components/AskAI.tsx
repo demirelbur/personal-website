@@ -292,7 +292,7 @@ export function AskAIPanel({
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="text-accent"
+              className="text-accent-text"
             >
               <path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z" />
               <path d="M9 21h6" />
@@ -449,7 +449,7 @@ export function AskAIPanel({
               placeholder="Ask about Burak's work..."
               aria-label="Your question"
               rows={1}
-              className="flex-1 resize-none px-3 py-2.5 text-sm text-text-primary bg-bg-secondary border border-border rounded-[var(--radius-sm)] placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-accent"
+              className="flex-1 resize-none px-3 py-2.5 text-sm text-text-primary bg-bg-secondary border border-border rounded-[var(--radius-sm)] placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent-text"
             />
             <button
               type="submit"

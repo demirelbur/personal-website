@@ -16,6 +16,7 @@ export default function ResearchPage() {
     <div className="pt-[72px]">
       <Section>
         <SectionHeading
+          as="h1"
           title={copy.pages.research.title}
           subtitle={copy.pages.research.subtitle}
         />

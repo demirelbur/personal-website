@@ -71,18 +71,18 @@ export function ResearchPageClient() {
 
       {showBook && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.book}
-          </h3>
+          </h2>
           <BookItem book={book} />
         </div>
       )}
 
       {showPreprints && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.preprints}
-          </h3>
+          </h2>
           <div className="space-y-4">
             {preprints.map((pub, i) => (
               <PublicationItem
@@ -98,9 +98,9 @@ export function ResearchPageClient() {
 
       {showTechreports && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.techreports}
-          </h3>
+          </h2>
           <div className="space-y-4">
             {techreports.map((pub, i) => (
               <PublicationItem
@@ -116,9 +116,9 @@ export function ResearchPageClient() {
 
       {showJournals && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.journal}
-          </h3>
+          </h2>
           <div className="space-y-4">
             {journals.map((pub, i) => (
               <PublicationItem
@@ -134,9 +134,9 @@ export function ResearchPageClient() {
 
       {showConferences && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.conference}
-          </h3>
+          </h2>
           <div className="space-y-4">
             {conferences.map((pub, i) => (
               <PublicationItem
@@ -152,9 +152,9 @@ export function ResearchPageClient() {
 
       {showPatents && (
         <div className="mb-10">
-          <h3 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
+          <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-4">
             {categories.patents}
-          </h3>
+          </h2>
           <div className="space-y-4">
             {patents.map((pub, i) => (
               <PublicationItem

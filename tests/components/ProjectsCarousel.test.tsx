@@ -42,8 +42,8 @@ describe("ProjectsCarousel", () => {
 
     const dots = screen.getAllByRole("button", { name: /Go to project/ });
     // After ArrowRight, second dot should be active
-    expect(dots[1]).toHaveClass("text-accent");
-    expect(dots[0]).not.toHaveClass("text-accent");
+    expect(dots[1]).toHaveClass("text-accent-text");
+    expect(dots[0]).not.toHaveClass("text-accent-text");
   });
 
   it("ArrowLeft does nothing at first card", () => {
@@ -51,7 +51,7 @@ describe("ProjectsCarousel", () => {
     region.focus();
     fireEvent.keyDown(region, { key: "ArrowLeft" });
     const dots = screen.getAllByRole("button", { name: /Go to project/ });
-    expect(dots[0]).toHaveClass("text-accent");
+    expect(dots[0]).toHaveClass("text-accent-text");
   });
 
   it("arrow keys do NOT fire when focus is outside carousel", () => {
@@ -59,7 +59,7 @@ describe("ProjectsCarousel", () => {
     // so dispatching on body should have no effect
     fireEvent.keyDown(document.body, { key: "ArrowRight" });
     const dots = screen.getAllByRole("button", { name: /Go to project/ });
-    expect(dots[0]).toHaveClass("text-accent");
+    expect(dots[0]).toHaveClass("text-accent-text");
   });
 
   it("mousemove < 5px does not set drag mode", () => {
@@ -115,7 +115,7 @@ describe("ProjectsCarousel", () => {
   it("pagination dots navigate to correct card", () => {
     const dots = screen.getAllByRole("button", { name: /Go to project/ });
     fireEvent.click(dots[2]);
-    expect(dots[2]).toHaveClass("text-accent");
-    expect(dots[0]).not.toHaveClass("text-accent");
+    expect(dots[2]).toHaveClass("text-accent-text");
+    expect(dots[0]).not.toHaveClass("text-accent-text");
   });
 });

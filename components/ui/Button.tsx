@@ -24,7 +24,7 @@ export function Button({
       "px-5 py-2.5 rounded-[var(--radius-sm)] bg-accent text-white hover:bg-accent-hover hover:-translate-y-0.5 shadow-[var(--shadow-sm)]",
     secondary:
       "px-5 py-2.5 rounded-[var(--radius-sm)] border border-border text-text-secondary hover:text-text-primary hover:border-text-muted hover:-translate-y-0.5",
-    text: "text-accent hover:text-accent-hover",
+    text: "text-accent-text hover:text-accent-text-hover",
   };
 
   const classes = `${base} ${variants[variant]} ${className}`;

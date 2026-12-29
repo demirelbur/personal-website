@@ -74,10 +74,10 @@ function MobileProjectCard({ card }: { card: CarouselCardContent }) {
   return (
     <Link href={card.href} className="block group">
       <div className="p-5 rounded-[var(--radius-lg)] border border-border bg-bg-secondary hover:border-accent/30 transition-all duration-[var(--duration-base)]">
-        <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-2">
+        <p className="text-[10px] font-semibold text-accent-text uppercase tracking-[0.15em] mb-2">
           {card.category}
         </p>
-        <h3 className="text-base font-semibold text-text-primary group-hover:text-accent transition-colors duration-[var(--duration-fast)] leading-tight">
+        <h3 className="text-base font-semibold text-text-primary group-hover:text-accent-text transition-colors duration-[var(--duration-fast)] leading-tight">
           {card.title}
         </h3>
         <p className="mt-2 text-xs text-text-secondary leading-relaxed">
@@ -87,10 +87,10 @@ function MobileProjectCard({ card }: { card: CarouselCardContent }) {
         <div className="mt-3 flex gap-4">
           <div>
             <span className="text-[9px] font-medium text-text-muted uppercase tracking-widest">Impact</span>
-            <p className="text-xs font-semibold text-accent whitespace-pre-line leading-snug mt-0.5">{card.impact}</p>
+            <p className="text-xs font-semibold text-accent-text whitespace-pre-line leading-snug mt-0.5">{card.impact}</p>
           </div>
         </div>
-        <span className="mt-3 inline-block text-xs font-medium text-accent">
+        <span className="mt-3 inline-block text-xs font-medium text-accent-text">
           View project →
         </span>
       </div>
@@ -106,12 +106,12 @@ function ShowcaseCard({ card }: { card: CarouselCardContent }) {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[600px] h-[300px] bg-accent/[0.03] rounded-full blur-3xl pointer-events-none" />
 
         {/* Category */}
-        <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-3 relative">
+        <p className="text-[10px] font-semibold text-accent-text uppercase tracking-[0.15em] mb-3 relative">
           {card.category}
         </p>
 
         {/* Title */}
-        <h3 className="text-xl md:text-2xl font-semibold text-text-primary group-hover:text-accent transition-colors duration-[var(--duration-fast)] leading-tight relative">
+        <h3 className="text-xl md:text-2xl font-semibold text-text-primary group-hover:text-accent-text transition-colors duration-[var(--duration-fast)] leading-tight relative">
           {card.title}
         </h3>
 
@@ -133,7 +133,7 @@ function ShowcaseCard({ card }: { card: CarouselCardContent }) {
             </div>
             <div>
               <span className="text-[9px] font-medium text-text-muted uppercase tracking-widest">Impact</span>
-              <p className="text-[13px] font-bold text-accent mt-1 whitespace-pre-line leading-snug">{card.impact}</p>
+              <p className="text-[13px] font-bold text-accent-text mt-1 whitespace-pre-line leading-snug">{card.impact}</p>
             </div>
           </div>
           {/* Accent line under metric row */}
@@ -162,7 +162,7 @@ function ShowcaseCard({ card }: { card: CarouselCardContent }) {
           <p className="text-xs text-text-muted leading-relaxed">
             {card.outcome}
           </p>
-          <span className="text-xs font-medium text-accent shrink-0 ml-4">
+          <span className="text-xs font-medium text-accent-text shrink-0 ml-4">
             View project →
           </span>
         </div>
@@ -383,7 +383,7 @@ export function ProjectsCarousel() {
               aria-label={`Go to project ${i + 1}`}
               className={`text-xs font-mono transition-colors duration-[var(--duration-fast)] cursor-pointer ${
                 i === activeIndex
-                  ? "text-accent"
+                  ? "text-accent-text"
                   : "text-text-muted hover:text-text-secondary"
               }`}
             >

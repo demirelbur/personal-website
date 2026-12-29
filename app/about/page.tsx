@@ -250,7 +250,7 @@ export default function AboutPage() {
           <div className="mb-14 py-8 px-6 md:py-10 md:px-14 rounded-[var(--radius-md)] border border-accent/20 bg-bg-secondary">
             <div className="flex flex-col md:flex-row items-start gap-4 md:gap-10">
               <div className="shrink-0">
-                <div className="w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 border border-accent/20 flex items-center justify-center text-accent">
+                <div className="w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 border border-accent/20 flex items-center justify-center text-accent-text">
                   <Icon name="target" className="w-5 h-5" />
                 </div>
               </div>
@@ -290,7 +290,7 @@ export default function AboutPage() {
                   className="p-5 rounded-[var(--radius-md)] border border-border bg-bg-secondary hover:border-accent/30 transition-colors duration-[var(--duration-base)]"
                 >
                   <div className="flex items-start gap-4">
-                    <div className="shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 flex items-center justify-center text-accent">
+                    <div className="shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 flex items-center justify-center text-accent-text">
                       <Icon name={area.icon} className="w-5 h-5" />
                     </div>
                     <div>
@@ -319,7 +319,7 @@ export default function AboutPage() {
                     key={principle.title}
                     className="flex flex-col items-start min-w-0"
                   >
-                    <div className="text-accent mb-2">
+                    <div className="text-accent-text mb-2">
                       <Icon name={principle.icon} className="w-5 h-5" />
                     </div>
                     <h3 className="text-sm font-medium text-text-primary whitespace-nowrap mb-1.5">
@@ -342,11 +342,11 @@ export default function AboutPage() {
                   key={point.label}
                   className="flex items-center gap-4 px-5"
                 >
-                  <div className="text-accent">
+                  <div className="text-accent-text">
                     <Icon name={point.icon} className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-xl font-bold text-accent">
+                    <span className="text-xl font-bold text-accent-text">
                       {point.value}
                     </span>
                     <span className="text-xs text-text-secondary">
@@ -370,7 +370,7 @@ export default function AboutPage() {
                   className="p-5 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start gap-4">
-                    <div className="hidden sm:flex shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 items-center justify-center text-accent">
+                    <div className="hidden sm:flex shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 items-center justify-center text-accent-text">
                       <Icon name="building" className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -414,7 +414,7 @@ export default function AboutPage() {
                   className="p-4 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
                 >
                   <div className="flex items-start gap-3">
-                    <div className="shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 flex items-center justify-center text-accent">
+                    <div className="shrink-0 w-14 h-14 rounded-[var(--radius-md)] bg-accent/10 flex items-center justify-center text-accent-text">
                       <Icon name="graduation-cap" className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">

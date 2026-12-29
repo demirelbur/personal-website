@@ -38,7 +38,7 @@ function LinkButton({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={(e) => e.stopPropagation()}
-      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-accent bg-accent-soft rounded-[var(--radius-sm)] hover:bg-accent hover:text-white transition-colors duration-[var(--duration-fast)]"
+      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-accent-text bg-accent-soft rounded-[var(--radius-sm)] hover:bg-accent hover:text-white transition-colors duration-[var(--duration-fast)]"
     >
       {label}
       <span className="text-[9px]">↗</span>
@@ -112,7 +112,7 @@ function ExpandableText({
             e.stopPropagation();
             setShowFull(!showFull);
           }}
-          className="mt-2 text-xs font-semibold text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)] cursor-pointer"
+          className="mt-2 text-xs font-semibold text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)] cursor-pointer"
         >
           {showFull ? "Show Less" : "Show More"}
         </button>
@@ -161,7 +161,7 @@ export function PublicationItem({
         className="w-full text-left flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-4 md:p-5 cursor-pointer"
       >
         <div className="flex-1 min-w-0">
-          <h3 className="text-[13px] md:text-sm font-semibold md:font-medium text-text-primary group-hover:text-accent transition-colors duration-[var(--duration-fast)] leading-snug">
+          <h3 className="text-[13px] md:text-sm font-semibold md:font-medium text-text-primary group-hover:text-accent-text transition-colors duration-[var(--duration-fast)] leading-snug">
             {publication.title}
           </h3>
           {showAuthors && (
@@ -174,7 +174,7 @@ export function PublicationItem({
           </p>
         </div>
         <div className="flex items-center gap-2 md:gap-3 shrink-0">
-          <span className="text-[10px] md:text-xs font-medium text-accent bg-accent-soft px-1.5 md:px-2 py-0.5 md:py-1 rounded-[var(--radius-sm)]">
+          <span className="text-[10px] md:text-xs font-medium text-accent-text bg-accent-soft px-1.5 md:px-2 py-0.5 md:py-1 rounded-[var(--radius-sm)]">
             {publication.venueShort || publication.venue}
           </span>
           <span className="text-[10px] md:text-xs text-text-muted">{publication.year}</span>
@@ -294,7 +294,7 @@ export function BookItem({ book }: BookItemProps) {
         className="w-full text-left flex flex-col md:flex-row md:items-center justify-between gap-2 md:gap-4 p-4 md:p-5 cursor-pointer"
       >
         <div className="flex-1 min-w-0">
-          <h3 className="text-[13px] md:text-sm font-semibold md:font-medium text-text-primary group-hover:text-accent transition-colors duration-[var(--duration-fast)] leading-snug">
+          <h3 className="text-[13px] md:text-sm font-semibold md:font-medium text-text-primary group-hover:text-accent-text transition-colors duration-[var(--duration-fast)] leading-snug">
             {book.title}
           </h3>
           <p className="mt-1 text-xs text-text-muted truncate">
@@ -305,7 +305,7 @@ export function BookItem({ book }: BookItemProps) {
           </p>
         </div>
         <div className="flex items-center gap-2 md:gap-3 shrink-0">
-          <span className="text-[10px] md:text-xs font-medium text-accent bg-accent-soft px-1.5 md:px-2 py-0.5 md:py-1 rounded-[var(--radius-sm)]">
+          <span className="text-[10px] md:text-xs font-medium text-accent-text bg-accent-soft px-1.5 md:px-2 py-0.5 md:py-1 rounded-[var(--radius-sm)]">
             {book.publisher}
           </span>
           <span className="text-[10px] md:text-xs text-text-muted">{book.year}</span>

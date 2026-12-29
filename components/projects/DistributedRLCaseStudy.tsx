@@ -82,7 +82,7 @@ export function DistributedRLCaseStudy({ project }: { project: Project }) {
             key={m.label}
             className="px-4 py-3.5 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
           >
-            <p className="text-xl font-bold text-accent">{m.value}</p>
+            <p className="text-xl font-bold text-accent-text">{m.value}</p>
             <p className="text-xs text-text-muted mt-1">{m.label}</p>
           </div>
         ))}
@@ -133,7 +133,7 @@ export function DistributedRLCaseStudy({ project }: { project: Project }) {
               key={i}
               className="flex items-center gap-3 px-4 py-3 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
             >
-              <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-accent/10 border border-accent/20 text-xs font-semibold text-accent">
+              <span className="shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-accent/10 border border-accent/20 text-xs font-semibold text-accent-text">
                 {i + 1}
               </span>
               <p className="text-sm text-text-secondary leading-relaxed">
@@ -177,7 +177,7 @@ export function DistributedRLCaseStudy({ project }: { project: Project }) {
               key={r.value}
               className="px-4 py-3.5 rounded-[var(--radius-md)] border border-border bg-bg-secondary"
             >
-              <p className="text-lg font-bold text-accent">{r.value}</p>
+              <p className="text-lg font-bold text-accent-text">{r.value}</p>
               <p className="text-[11px] text-text-muted mt-1 leading-snug">
                 {r.label}
               </p>
@@ -226,9 +226,9 @@ export function DistributedRLCaseStudy({ project }: { project: Project }) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-text-secondary hover:text-accent transition-colors duration-[var(--duration-fast)]"
+                  className="text-sm text-text-secondary hover:text-accent-text transition-colors duration-[var(--duration-fast)]"
                 >
-                  {link.label} <span className="text-accent">→</span>
+                  {link.label} <span className="text-accent-text">→</span>
                 </a>
               </li>
             ))}

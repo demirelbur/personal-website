@@ -85,11 +85,14 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="hidden md:flex shrink-0 items-center gap-2 whitespace-nowrap">
-          <AskAIButton onClick={askAI.open} buttonRef={askAIButtonRef} />
+        <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+          <div className="hidden md:block">
+            <AskAIButton onClick={askAI.open} buttonRef={askAIButtonRef} />
+          </div>
           <button
+            type="button"
             onClick={toggle}
-            className="p-2 rounded-[var(--radius-sm)] text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-colors duration-[var(--duration-fast)]"
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-colors duration-[var(--duration-fast)]"
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
             {theme === "dark" ? (
@@ -117,33 +120,35 @@ export function Navbar() {
               </svg>
             )}
           </button>
-        </div>
-
-        <button
-          ref={menuButtonRef}
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-text-secondary"
-          aria-label="Toggle menu"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
+          <button
+            type="button"
+            ref={menuButtonRef}
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-[var(--radius-sm)] text-text-secondary md:hidden"
+            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
-            {mobileOpen ? (
-              <path d="M6 6l12 12M6 18L18 6" />
-            ) : (
-              <path d="M4 8h16M4 16h16" />
-            )}
-          </svg>
-        </button>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              {mobileOpen ? (
+                <path d="M6 6l12 12M6 18L18 6" />
+              ) : (
+                <path d="M4 8h16M4 16h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </Container>
 
       {mobileOpen && (
-        <div className="absolute top-[72px] left-0 right-0 bg-bg-primary/95 backdrop-blur-md border-b border-border md:hidden">
+        <div id="mobile-navigation" className="absolute top-[72px] left-0 right-0 bg-bg-primary/95 backdrop-blur-md border-b border-border md:hidden">
           <ul className="flex flex-col p-6 gap-4">
             {navItems.map((item) => (
               <li key={item.href}>

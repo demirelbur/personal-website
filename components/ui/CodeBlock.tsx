@@ -22,7 +22,7 @@ export function CodeBlock({ filename, lines }: CodeBlockProps) {
             </span>
             <span
               className={
-                line.highlight ? "text-accent" : "text-text-secondary"
+                line.highlight ? "text-accent-text" : "text-text-secondary"
               }
               dangerouslySetInnerHTML={{ __html: line.content }}
             />

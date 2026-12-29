@@ -15,7 +15,7 @@ function MetricIcon({ label }: { label: string }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="text-accent"
+          className="text-accent-text"
         >
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
@@ -34,7 +34,7 @@ function MetricIcon({ label }: { label: string }) {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className="text-accent"
+          className="text-accent-text"
         >
           <polygon points="12 2 2 7 12 12 22 7 12 2" />
           <polyline points="2 17 12 22 22 17" />
@@ -53,7 +53,7 @@ function MetricIcon({ label }: { label: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
-        className="text-accent"
+        className="text-accent-text"
       >
         <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
         <polyline points="16 7 22 7 22 13" />
@@ -74,7 +74,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
       {/* Top row: metadata + CTA */}
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
-          <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-2">
+          <p className="text-[10px] font-semibold text-accent-text uppercase tracking-[0.15em] mb-2">
             {project.category}
           </p>
           <h3 className="text-xl md:text-2xl font-semibold text-text-primary leading-tight">
@@ -86,7 +86,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         </div>
         <Link
           href={project.href}
-          className="hidden md:inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)] whitespace-nowrap shrink-0 mt-5"
+          className="hidden md:inline-flex items-center gap-1 text-[13px] font-medium text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)] whitespace-nowrap shrink-0 mt-5"
         >
           View full project <span>→</span>
         </Link>
@@ -143,7 +143,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           ))}
           <Link
             href={project.href}
-            className="md:hidden ml-auto text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)]"
+            className="md:hidden ml-auto text-sm font-medium text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)]"
           >
             View full project →
           </Link>

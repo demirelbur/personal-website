@@ -34,7 +34,7 @@ export default function ContactPage() {
               </h2>
               <a
                 href={`mailto:${profile.email}`}
-                className="text-text-primary hover:text-accent transition-colors duration-[var(--duration-fast)]"
+                className="text-text-primary hover:text-accent-text transition-colors duration-[var(--duration-fast)]"
               >
                 {profile.email}
               </a>
@@ -60,13 +60,13 @@ export default function ContactPage() {
               <div className="flex gap-4">
                 <Link
                   href="/projects"
-                  className="text-sm text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)]"
+                  className="text-sm text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)]"
                 >
                   View Projects →
                 </Link>
                 <Link
                   href="/research"
-                  className="text-sm text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)]"
+                  className="text-sm text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)]"
                 >
                   Read Research →
                 </Link>

@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: Props) {
       <Section>
         <Link
           href="/projects"
-          className="inline-flex items-center text-sm font-medium text-accent hover:text-accent-hover transition-colors duration-[var(--duration-fast)] mb-8"
+          className="inline-flex items-center text-sm font-medium text-accent-text hover:text-accent-text-hover transition-colors duration-[var(--duration-fast)] mb-8"
         >
           {copy.nav.backToProjects}
         </Link>
@@ -91,9 +91,9 @@ export default async function ProjectPage({ params }: Props) {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm text-text-secondary hover:text-accent transition-colors duration-[var(--duration-fast)]"
+                          className="text-sm text-text-secondary hover:text-accent-text transition-colors duration-[var(--duration-fast)]"
                         >
-                          {link.label} <span className="text-accent">→</span>
+                          {link.label} <span className="text-accent-text">→</span>
                         </a>
                       </li>
                     ))}
@@ -140,7 +140,7 @@ export default async function ProjectPage({ params }: Props) {
                 <h2 className="text-xs font-medium text-text-muted uppercase tracking-widest mb-3">
                   {labels.impact}
                 </h2>
-                <p className="text-accent font-medium text-lg">
+                <p className="text-accent-text font-medium text-lg">
                   {project.outcome}
                 </p>
               </div>
@@ -157,9 +157,9 @@ export default async function ProjectPage({ params }: Props) {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm text-text-secondary hover:text-accent transition-colors duration-[var(--duration-fast)]"
+                          className="text-sm text-text-secondary hover:text-accent-text transition-colors duration-[var(--duration-fast)]"
                         >
-                          {link.label} <span className="text-accent">→</span>
+                          {link.label} <span className="text-accent-text">→</span>
                         </a>
                       </li>
                     ))}
