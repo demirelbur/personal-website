@@ -204,6 +204,13 @@ matching source card within that answer.
 A project `Year:` label is a catalog year, not a completion, launch, start, or
 deployment date. Instructions distinguish those meanings and preserve version
 qualifiers such as a live app with a newer version still in local development.
+When a question names a full project title, keyword retrieval keeps its matching
+records eligible even if extra question wording falls below the usual coverage
+cutoff. Other records retain that cutoff. A name match identifies relevant context,
+not evidence that the requested feature or event exists. If the context provides
+only a catalog year, the answer should cite that year and explain that the supplied
+passages do not specify the requested milestone date. It should abstain only when
+no part of the question can be answered, rather than discard a supported partial answer.
 A targeted validator rejects project claim years absent from their cited passages,
 and requires neutral attribution (for example, "listed project year: 2026") when
 the only evidence for a year is a catalog label. It uses the existing one-retry
@@ -270,10 +277,11 @@ filtering under a preconfigured server logger. These checks do
 not establish live model answer quality; redeploy and repeat the live question
 before marking a production generation failure resolved.
 
-The 36-question evaluation set and before/after reports are in `evals/knowledge/`.
+The 37-question evaluation set and before/after reports are in `evals/knowledge/`.
 Project-overview cases require all four project sources and descriptions, rather
 than accepting a match to just one project. Date-inference cases check that a
-catalog year is not described as a completion or launch date. Live reports expose
+catalog year is not described as a completion or launch date, including the longer
+year-clarification question that previously returned no keyword matches. Live reports expose
 the response mode and longest answer-part word count for review; a source-only
 fallback does not count as a generated answer.
 Run `npm run knowledge:eval` for the offline lexical/context benchmark; it makes no

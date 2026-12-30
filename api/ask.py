@@ -306,7 +306,9 @@ class ReferencedClaim(BaseModel):
 class ReferencedAnswer(BaseModel):
     """One complete answer with all claims and references to supplied passages."""
 
-    insufficient_evidence: bool = False
+    insufficient_evidence: bool = Field(default=False,
+        description="True only when no part of the question can be answered from the supplied passages. "
+                    "Otherwise provide the supported part and explicitly state its limits.")
     claims: list[ReferencedClaim] = Field(default_factory=list, max_length=6,
         description="All supported claims together in one answer; never submit separate outputs per claim.")
 
@@ -548,6 +550,14 @@ def is_project_overview(question: str) -> bool:
     return set(tokenize(retrieval_query(question))) in ({"project"}, {"portfolio"})
 
 
+def mentions_title(question: str, title: str) -> bool:
+    """Match a whole title, preserving words that normal retrieval may discard."""
+    def words(value):
+        return " ".join(re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold()))
+    name = words(title)
+    return bool(name) and f" {name} " in f" {words(question)} "
+
+
 def project_overview_records(question: str, records: list[SearchRecord], top_k: int) -> list[SearchRecord] | None:
     if not is_project_overview(question):
         return None
@@ -594,6 +604,7 @@ def lexical_search(question: str, records: list[SearchRecord], top_k: int = 5) -
         else:
             return []
     eligible = [r for r in records if r.lifecycleStatus in {"stable", "draft"}]
+    named_projects = {r.title for r in eligible if r.knowledgeType == "Project" and mentions_title(question, r.title)}
     documents = [Counter(tokenize(f"{r.title} {r.section} {r.heading} {' '.join(r.tags)} {r.content}")) for r in eligible]
     df = Counter(term for doc in documents for term in doc)
     count = len(documents)
@@ -606,8 +617,11 @@ def lexical_search(question: str, records: list[SearchRecord], top_k: int = 5) -
     for record, doc in zip(eligible, documents):
         matched = tokens & doc.keys()
         coverage = sum(idf[t] for t in matched) / total_weight
-        # Unknown/high-information words count against coverage; zero matches never qualify.
-        if not matched or coverage < 0.45:
+        # A full project name still identifies relevant evidence in a long question.
+        # Retrieval is not proof that its requested facts are present; the answer
+        # must still cite supporting passages or abstain. Other records keep the cutoff.
+        named_project = record.knowledgeType == "Project" and record.title in named_projects
+        if not matched or (coverage < 0.45 and not named_project):
             continue
         length = sum(doc.values())
         score = sum(idf[t] * (doc[t] * 2.2) / (doc[t] + 1.2 * (0.25 + 0.75 * length / average_length)) for t in matched)
@@ -876,12 +890,16 @@ SYSTEM_PROMPT = (
     "Submit exactly one output tool call with all claims in its claims array. Never call the output tool separately "
     "for individual projects or claims. Keep each claim to one or two sentences and select only passages supporting it. "
     "Do not invent URLs, claims, dates, numeric precision, or sources. "
-    "If the requested fact is missing, set insufficient_evidence=true and claims=[]. "
-    "If only a partial answer is supported, state the limitation explicitly within the supported claim. "
+    "Set insufficient_evidence=true and claims=[] only when no part of the question can be answered from the passages. "
+    "If a partial answer is supported, return that supported part with citations and state its limitation explicitly. "
+    "A matching project name alone does not support a claim about a requested feature or event. "
     "Distinguish accepted papers from published papers, local development from deployment, and patent listings from grants. "
     "A project's Year label is only its listed project year. It does not establish a start, completion, launch, "
     "release, or deployment date, or the date of a reported status or result. If asked for a milestone date not "
-    "explicitly stated in a cited passage, say it is not provided; you may separately name the listed project year. "
+    "explicitly stated in the supplied passages, but a listed project year is available, provide a cited clarification: "
+    "identify the listed project year, explain that the label does not establish the requested milestone date, and "
+    "say that date is not specified in the supplied passages. This is a supported partial answer, not a reason to "
+    "set insufficient_evidence=true. Do not claim the date is absent from the entire website or that the event never occurred. "
     "Do not describe a project as completed or finished merely because it has a year or a live application. "
     "Preserve version qualifiers: a live application can have a newer version still in local development. "
     "Use recorded status as a website report, not a real-time verification. "

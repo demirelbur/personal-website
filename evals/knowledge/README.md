@@ -1,6 +1,6 @@
 # Knowledge evaluation
 
-`questions.json` contains 30 answerable questions and six intentionally unsupported
+`questions.json` contains 31 answerable questions and six intentionally unsupported
 questions. Each records expected source pages, required fact alternatives, and a
 reference answer. Release-status, project-date, and citation-count questions also identify claims
 that must not be made. This is a small development regression set, not a held-out
@@ -15,12 +15,17 @@ must not be treated as a like-for-like comparison with that historical report.
 
 The expanded set includes the project-overview failure reported in the UI,
 alternative overview wording, an education question with citation instructions,
-unsupported questions with the same formatting requests, and two questions that
-must not turn a listed project year into a completion or launch date. The current offline
-run finds expected evidence for all 30 answerable cases and returns no records for
+unsupported questions with the same formatting requests, and three questions that
+must not turn a listed project year into a completion or launch date. These include
+the exact multi-part CineMind question that previously lost its named project below
+the keyword coverage cutoff. The current offline
+run finds expected evidence for all 31 answerable cases and returns no records for
 the six unsupported cases. This is retrieval/context coverage, not measured LLM
 answer accuracy. The four-project endpoint regression uses a local model fixture
 through the real Pydantic AI validation pipeline; it is not a live model test.
+The named-project endpoint regression likewise uses a model fixture: it checks
+retrieval, citation resolution, and partial-answer acceptance, not whether a live
+model follows the updated abstention instructions.
 
 The source metric checks that an expected source is in the selected context.
 Cases marked `requireAllSources` (the project overviews) require every listed

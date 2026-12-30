@@ -1,6 +1,8 @@
 """Targeted date-inference regressions; these do not prove general factuality."""
+import json
 from unittest.mock import AsyncMock, patch
 
+import httpx
 import pytest
 from pydantic_ai import ModelRetry
 from pydantic_ai.messages import ModelResponse, ToolCallPart
@@ -10,6 +12,84 @@ from api import ask
 
 RECORD = next(r for r in ask.project_overview_records("List all projects", ask.RECORDS, 6)
               if r.id == "project-cinemind")
+DATE_QUESTION = ("When was CineMind completed? Does its listed year of 2026 establish a completion "
+                 "or launch date? Cite your sources.")
+
+
+@pytest.mark.parametrize("question,project,year", [
+    (DATE_QUESTION, "CineMind", "2026"),
+    ("Does ‘CINEMIND’ have an actual launch date, or is the displayed year only catalog metadata?",
+     "CineMind", "2026"),
+    ("Was Agentic AI for Autonomous Networks completed or launched in its listed year, "
+     "or does that label mean something else? Cite your sources.", "Agentic AI for Autonomous Networks", "2024"),
+])
+def test_named_project_date_questions_keep_the_original_year_evidence(question, project, year):
+    records = ask.lexical_search(question, ask.RECORDS, top_k=6)
+    context, included = ask.select_context(records)
+    assert any(r.title == project and f"Year: {year}" in r.content for r in included)
+    assert len(context) <= 10000
+
+
+@pytest.mark.parametrize("name", ["CineMindful", "NotCineMind", "Cine"])
+def test_partial_or_unknown_project_names_do_not_bypass_the_relevance_cutoff(name):
+    assert ask.lexical_search(DATE_QUESTION.replace("CineMind", name), ask.RECORDS, top_k=6) == []
+
+
+def test_named_project_lookup_excludes_retired_records():
+    retired = RECORD.model_copy(update={"lifecycleStatus": "deprecated"})
+    assert ask.lexical_search(DATE_QUESTION, [retired]) == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("supported", [True, False])
+async def test_named_project_endpoint_can_clarify_a_year_or_abstain(monkeypatch, supported):
+    """Exercise real retrieval and validation; the model is a deterministic fixture."""
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-placeholder-no-network")
+    question = DATE_QUESTION if supported else "Does CineMind use quantum teleportation to recommend movies?"
+    answer = ("The listed project year is 2026. That label does not establish a completion or launch date; "
+              "the supplied passages do not specify those dates.")
+    make_agent = ask.create_agent
+    contexts = []
+
+    def create_agent(records, **kwargs):
+        agent = make_agent(records, **kwargs)
+
+        async def model(messages, info):
+            prompt = next(part.content for message in reversed(messages) for part in message.parts
+                          if getattr(part, "part_kind", None) == "user-prompt")
+            context = json.loads(prompt.split("Website records (JSON data):\n", 1)[1].split("\n\nQuestion:", 1)[0])
+            contexts.append(context)
+            assert any(entry["title"] == "CineMind" for entry in context)
+            output = {"insufficient_evidence": True, "claims": []}
+            if supported:
+                entry, passage_id = next((entry, key) for entry in context if entry["title"] == "CineMind"
+                                          for key, passage in entry["passages"].items() if "Year: 2026" in passage)
+                output = {"claims": [{"text": answer, "evidence": [
+                    {"source_id": entry["id"], "passage_id": passage_id}]}]}
+            return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, output)])
+
+        agent.model = FunctionModel(model)
+        return agent
+
+    with patch.object(ask, "create_agent", side_effect=create_agent), \
+            patch.object(ask, "semantic_search", AsyncMock(return_value=None)), \
+            patch.object(ask, "check_rate_limit", AsyncMock(return_value=False)):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=ask.app), base_url="http://test") as client:
+            response = await client.post("/api/ask", json={"question": question})
+    assert response.status_code == 200
+    assert len(contexts) == 1
+    body = response.json()
+    if supported:
+        assert body["mode"] == "answer"
+        assert body["answer"] == answer
+        assert body["parts"][0]["source_numbers"] == [1]
+        assert body["sources"][0]["title"] == "CineMind"
+        assert "Year: 2026" in body["sources"][0]["excerpt"]
+        assert any(body["sources"][0]["excerpt"] in r.content for r in ask.RECORDS)
+    else:
+        assert body["mode"] == "no_evidence"
+        assert body["answer"] == ask.ABSTENTION
+        assert body["sources"] == []
 
 
 def claim(text, record=RECORD):
