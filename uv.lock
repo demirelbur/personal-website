@@ -492,6 +492,7 @@ source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "httpx" },
+    { name = "openai" },
     { name = "pydantic" },
     { name = "pydantic-ai-slim", extra = ["openai"] },
 ]
@@ -506,10 +507,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", specifier = ">=0.136.1" },
-    { name = "httpx", specifier = ">=0.28.1" },
-    { name = "pydantic", specifier = ">=2.13.3" },
-    { name = "pydantic-ai-slim", extras = ["openai"], specifier = ">=1.90.0" },
+    { name = "fastapi", specifier = "==0.136.1" },
+    { name = "httpx", specifier = "==0.28.1" },
+    { name = "openai", specifier = "==2.34.0" },
+    { name = "pydantic", specifier = "==2.13.3" },
+    { name = "pydantic-ai-slim", extras = ["openai"], specifier = "==1.90.0" },
 ]
 
 [package.metadata.requires-dev]

@@ -84,8 +84,8 @@ async def test_project_overview_endpoint_with_real_structured_output_validation(
     make_agent = ask.create_agent
     contexts = []
 
-    def create_agent(records):
-        agent = make_agent(records)
+    def create_agent(records, **kwargs):
+        agent = make_agent(records, **kwargs)
 
         async def model(messages, info):
             # Inspect the actual context reaching the installed Pydantic AI agent.

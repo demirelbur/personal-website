@@ -161,7 +161,7 @@ async def fake_agent_context(agent):
 @pytest.mark.parametrize("status,expected_calls", [(503, 2), (401, 1), (429, 1)])
 async def test_provider_retries_are_bounded_and_only_for_transient_failures(status, expected_calls):
     run = AsyncMock(side_effect=ModelHTTPError(status, "test", "private body"))
-    with patch.object(ask, "create_agent", side_effect=lambda _: fake_agent_context(SimpleNamespace(run=run))):
+    with patch.object(ask, "create_agent", side_effect=lambda _, **kwargs: fake_agent_context(SimpleNamespace(run=run))):
         with pytest.raises(ModelHTTPError):
             await ask.ask_agent(QUESTION, "context", [RECORD])
     assert run.await_count == expected_calls
@@ -170,7 +170,7 @@ async def test_provider_retries_are_bounded_and_only_for_transient_failures(stat
 @pytest.mark.asyncio
 async def test_provider_retry_can_recover():
     run = AsyncMock(side_effect=[ModelHTTPError(503, "test"), SimpleNamespace(output=supported())])
-    with patch.object(ask, "create_agent", side_effect=lambda _: fake_agent_context(SimpleNamespace(run=run))):
+    with patch.object(ask, "create_agent", side_effect=lambda _, **kwargs: fake_agent_context(SimpleNamespace(run=run))):
         assert await ask.ask_agent(QUESTION, "context", [RECORD]) == supported()
     assert run.await_count == 2
 
@@ -203,7 +203,7 @@ async def test_generation_deadline_covers_retry_and_cleanup(monkeypatch):
         finally:
             cancelled.set()
 
-    with patch.object(ask, "create_agent", side_effect=lambda _: fake_agent_context(SimpleNamespace(run=slow_run))):
+    with patch.object(ask, "create_agent", side_effect=lambda _, **kwargs: fake_agent_context(SimpleNamespace(run=slow_run))):
         with pytest.raises(TimeoutError):
             await ask.ask_agent(QUESTION, "context", [RECORD])
     assert cancelled.is_set()

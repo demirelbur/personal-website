@@ -18,6 +18,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
+from importlib.metadata import version
 import unicodedata
 from pathlib import Path
 from typing import Literal, Optional
@@ -29,13 +30,18 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from openai import APIConnectionError, APITimeoutError
 from pydantic import BaseModel, Field
-from pydantic_ai import Agent, ModelRetry
+from pydantic_ai import Agent, ModelRetry, capture_run_messages
 from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
+from pydantic_ai.messages import ModelResponse, RetryPromptPart, ToolCallPart
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("ask-ai")
+# Vercel may configure the root logger before importing this module, making
+# basicConfig a no-op. Keep this logger's diagnostic events enabled explicitly.
+logger.setLevel(logging.INFO)
+RUNTIME_VERSIONS = {name: version(name) for name in ("pydantic-ai-slim", "pydantic", "openai")}
 
 app = FastAPI()
 
@@ -139,7 +145,8 @@ async def diagnose_request(request: Request, call_next):
     vercel_id = request.headers.get("x-vercel-id", "")
     trace = RequestDiagnostics(vercel_id=vercel_id if re.fullmatch(r"[\w:.-]{1,160}", vercel_id) else None)
     token = _diagnostics.set(trace)
-    log_event("request_started", model=os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini"))
+    log_event("request_started", model=os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
+              runtime_versions=RUNTIME_VERSIONS)
     status = 500
     try:
         try:
@@ -268,8 +275,11 @@ class SupportedClaim(BaseModel):
 
 
 class GroundedAnswer(BaseModel):
+    """One complete answer. Submit all supported claims together in this single output."""
+
     insufficient_evidence: bool = False
-    claims: list[SupportedClaim] = Field(default_factory=list, max_length=6)
+    claims: list[SupportedClaim] = Field(default_factory=list, max_length=6,
+        description="All supported claims for the question, together in one answer; never submit separate outputs per claim.")
 
 
 ABSTENTION = "I could not find this information on the website."
@@ -503,10 +513,14 @@ def excerpt_prefix(content: str, max_chars: int = 600) -> str:
     return prefix[:endings[-1].end()] if endings and endings[-1].end() >= 200 else prefix.rsplit(" ", 1)[0].rstrip()
 
 
-def project_overview_records(question: str, records: list[SearchRecord], top_k: int) -> list[SearchRecord] | None:
+def is_project_overview(question: str) -> bool:
     # Only an unqualified catalog question takes this path. Domain, employer,
     # technology, date, and unknown terms must still go through normal retrieval.
-    if set(tokenize(retrieval_query(question))) not in ({"project"}, {"portfolio"}):
+    return set(tokenize(retrieval_query(question))) in ({"project"}, {"portfolio"})
+
+
+def project_overview_records(question: str, records: list[SearchRecord], top_k: int) -> list[SearchRecord] | None:
+    if not is_project_overview(question):
         return None
     results, seen = [], set()
     for record in records:
@@ -685,11 +699,15 @@ def normalize_quote(value):
     return " ".join(unicodedata.normalize("NFKC", value).split()).casefold()
 
 
-def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]) -> GroundedAnswer:
+def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord],
+                             required_source_ids: set[str] | None = None) -> GroundedAnswer:
     if output.insufficient_evidence:
         if output.claims:
             log_event("validation_rejected", reason="claims_with_abstention")
             raise ModelRetry("An insufficient-evidence response must have no claims.")
+        if required_source_ids:
+            log_event("validation_rejected", reason="project_overview_abstention")
+            raise ModelRetry("The supplied project overviews answer this catalog question. Summarize them together in one complete answer.")
         return output
     if not output.claims:
         log_event("validation_rejected", reason="empty_answer")
@@ -706,6 +724,11 @@ def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]
     if len(used) > 6:
         log_event("validation_rejected", reason="too_many_sources")
         raise ModelRetry("Use at most six source records in the answer.")
+    missing = (required_source_ids or set()) - used
+    if missing:
+        log_event("validation_rejected", reason="incomplete_project_overview", missing_count=len(missing))
+        raise ModelRetry("Return one complete output containing claims for every supplied project. "
+                         "Do not submit one output tool call per project. Missing source IDs: " + ", ".join(sorted(missing)))
     return output
 
 
@@ -741,6 +764,8 @@ SYSTEM_PROMPT = (
     "the quoted content of its evidence records. Use exact source IDs and short verbatim quotes. "
     "Use at most six evidence records and six claims. For a project overview, summarize each supplied project "
     "in a separate claim with its own evidence; a single record need not contain the whole list. "
+    "Submit exactly one output tool call with all claims in its claims array. Never call the output tool separately "
+    "for individual projects or claims. Keep each claim to one or two sentences and each evidence quote short. "
     "Do not invent URLs, claims, dates, numeric precision, or sources. "
     "If the requested fact is missing, set insufficient_evidence=true and claims=[]. "
     "If only a partial answer is supported, state the limitation explicitly within the supported claim. "
@@ -752,7 +777,7 @@ SYSTEM_PROMPT = (
 )
 
 
-def create_agent(records: list[SearchRecord]) -> Agent:
+def create_agent(records: list[SearchRecord], *, require_all_projects: bool = False) -> Agent:
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
         raise ConfigurationError("OPENROUTER_API_KEY environment variable is required")
@@ -766,19 +791,43 @@ def create_agent(records: list[SearchRecord]) -> Agent:
     @agent.output_validator
     def validate(output: GroundedAnswer) -> GroundedAnswer:
         with measured_stage("validation"):
-            return validate_grounded_answer(output, records)
+            return validate_grounded_answer(output, records,
+                required_source_ids={record.id for record in records} if require_all_projects else None)
 
     return agent
 
 
+def output_diagnostics(messages: list) -> dict:
+    """Report output shape and validation codes, never model or user content."""
+    responses = [message for message in messages if isinstance(message, ModelResponse)]
+    errors = []
+    fields = {"claims", "text", "evidence", "source_id", "quote", "insufficient_evidence"}
+    for message in messages:
+        for part in message.parts:
+            if isinstance(part, RetryPromptPart) and isinstance(part.content, list):
+                for error in part.content:
+                    # Strip inputs, messages and contexts: they can contain model text.
+                    location = [value if isinstance(value, int) or value in fields else "<field>"
+                                for value in error.get("loc", ())]
+                    errors.append({"type": error["type"], "loc": location})
+    return {"response_count": len(responses),
+            "output_call_counts": [sum(isinstance(part, ToolCallPart) for part in message.parts) for message in responses],
+            "finish_reasons": [message.finish_reason for message in responses],
+            "schema_errors": errors[:10]}
+
+
 async def ask_agent(question: str, context: str, records: list[SearchRecord]) -> GroundedAnswer:
-    async with asyncio.timeout(GENERATION_TIMEOUT), create_agent(records) as agent:
+    async with asyncio.timeout(GENERATION_TIMEOUT), create_agent(records, require_all_projects=is_project_overview(question)) as agent:
         for attempt in range(2):
             try:
-                result = await agent.run(
-                    f"Website records (JSON data):\n{context}\n\nQuestion:\n{question}",
-                    model_settings={"timeout": PROVIDER_TIMEOUT},
-                )
+                with capture_run_messages() as messages:
+                    try:
+                        result = await agent.run(
+                            f"Website records (JSON data):\n{context}\n\nQuestion:\n{question}",
+                            model_settings={"timeout": PROVIDER_TIMEOUT, "parallel_tool_calls": False},
+                        )
+                    finally:
+                        log_event("model_output", attempt=attempt + 1, **output_diagnostics(messages))
                 return result.output
             except Exception as error:
                 retryable = (isinstance(error, (httpx.TransportError, APIConnectionError))
@@ -840,7 +889,8 @@ async def answer_question(question: str) -> AskResponse:
         with measured_stage("generation"):
             output = await ask_agent(question, context, included)
         with measured_stage("validation"):
-            validate_grounded_answer(output, included)
+            validate_grounded_answer(output, included,
+                required_source_ids={record.id for record in included} if is_project_overview(question) else None)
     except Exception as error:
         log_event("answer_failed", level=logging.ERROR, **failure_fields(error))
         return source_fallback(question, included)

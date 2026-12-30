@@ -4,10 +4,11 @@ version = "0.1.0"
 description = "Python backend for Ask AI feature"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.136.1",
-    "httpx>=0.28.1",
-    "pydantic>=2.13.3",
-    "pydantic-ai-slim[openai]>=1.90.0",
+    "fastapi==0.136.1",
+    "httpx==0.28.1",
+    "openai==2.34.0",
+    "pydantic==2.13.3",
+    "pydantic-ai-slim[openai]==1.90.0",
 ]
 
 [dependency-groups]

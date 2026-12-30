@@ -50,6 +50,16 @@ script remains available and delegates to this command.
 `next start` serves the frontend only. Use the existing Python API alongside
 `npm run dev` for local Ask AI requests; Vercel runs `api/ask.py` in deployment.
 
+Runtime dependencies are pinned in `pyproject.toml` and `uv.lock` to the versions
+used by the backend tests. `requirements.txt` is an export of the same locked
+runtime dependency tree, so requirements-based builds do not silently install a
+different Pydantic AI or provider SDK. After an intentional dependency update,
+regenerate it with:
+
+```bash
+uv export --frozen --no-dev --no-hashes --no-emit-project --no-annotate --output-file requirements.txt
+```
+
 ## Images
 
 The navigation logos and About portrait use `next/image` with responsive sizes
@@ -168,6 +178,11 @@ IDs and quotes missing from the supplied context trigger a model retry. Successf
 answers allow up to six claims and six source records so a project overview can
 cite each project separately. Project descriptions remain excerpts of the existing
 index; this does not add a separately maintained summary or regenerate embeddings.
+The provider is asked for one output tool call containing the entire claims array,
+with parallel tool calls disabled. Project-overview validation requires evidence
+from every supplied project; an incomplete list or false abstention receives the
+existing bounded correction attempt. This prevents a single-project answer from
+silently passing as a complete overview. Citation validation remains in place.
 Answers show only cited sources and their excerpts. Quote validation proves the evidence
 exists; it does not prove that the model's claim logically follows from it.
 Empty retrieval avoids an answer-model call and returns an explicit abstention.
@@ -182,6 +197,11 @@ retrieval mode, retry attempts, and error categories. They exclude questions,
 source text, credentials, and raw provider error bodies. Validation rejection
 events distinguish unknown sources, quotation mismatches, and other output errors.
 Internal-error locations include file names and line numbers without exception text.
+`request_started` includes the installed Pydantic AI, Pydantic, and provider SDK
+versions. `model_output` reports response/output-call counts, finish reasons, and
+schema error codes and field paths. It excludes invalid field values and model
+text. The application logger explicitly enables these events even when the server
+has already configured its root logger.
 
 The request has a 25-second overall budget, below the configured 30-second Vercel
 limit. Rate-limit checks get 2 seconds, query embeddings 3 seconds, and generation
@@ -213,6 +233,12 @@ a fallback does not establish that the underlying provider problem was fixed.
 Failure-injection tests cover deadlines and cancellation, bounded retries,
 invalid citations, retrieval outages, concurrent request isolation, safe logs,
 and source-only rendering. They use mocked providers and make no paid API calls.
+Structured-output tests exercise the real OpenRouter adapter with a mocked HTTP
+transport, including the single-output request setting and correction of an
+incomplete project list. They also cover malformed output, parallel partial
+outputs, and log filtering under a preconfigured server logger. These checks do
+not establish live model answer quality; redeploy and repeat the live question
+before marking a production generation failure resolved.
 
 The 34-question evaluation set and before/after reports are in `evals/knowledge/`.
 Project-overview cases require all four project sources and descriptions, rather
