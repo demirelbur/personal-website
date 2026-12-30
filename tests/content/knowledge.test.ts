@@ -1,8 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { loadContent } from "@/scripts/search-data.mjs";
-import { readKnowledgeBundle } from "@/scripts/generate-knowledge.mjs";
+import { readKnowledgeBundle, buildKnowledgeCatalog, CATALOG_PATH } from "@/scripts/generate-knowledge.mjs";
+import { readFileSync } from "node:fs";
 import { buildKnowledgeBundle, parseKnowledge, serializeKnowledge, validateKnowledgeBundle } from "@/scripts/knowledge-data.mjs";
+import type { Publication } from "@/content/publications";
+import type { Project } from "@/content/projects";
+import type { Post } from "@/content/blog";
 
 const content = loadContent();
 const firstDate = "2026-12-01T12:00:00Z";
@@ -10,10 +14,89 @@ const laterDate = "2026-12-02T12:00:00Z";
 const bundle = buildKnowledgeBundle(content, new Map(), firstDate);
 
 describe("public OKF export", () => {
+  it("uses specific types and keeps arXiv availability distinct from journal publication", () => {
+    expect(parseKnowledge(bundle.get("writing/graph-state-machines-pydantic.md")).metadata.type).toBe("Blog Post");
+    expect(parseKnowledge(bundle.get("experience.md")).metadata.type).toBe("Experience and Education");
+    const journal = parseKnowledge(bundle.get(`publications/${content.publications[0].id}.md`)).metadata;
+    expect(journal.type).toBe("Journal Article");
+    expect(journal["x-burak-publication-status"]).toBe("accepted");
+    const report = parseKnowledge(bundle.get("publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks.md")).metadata;
+    expect(report.type).toBe("Technical Report");
+    expect(report["x-burak-publication-status"]).toBe("preprint");
+    const conference = content.publications.find((p: Publication) => p.type === "conference");
+    expect(parseKnowledge(bundle.get(`publications/${conference.id}.md`)).metadata.type).toBe("Conference Paper");
+  });
+
+  it("does not infer control engineering from control flow or production ML from latency alone", () => {
+    const graph = parseKnowledge(bundle.get("writing/graph-state-machines-pydantic.md")).metadata;
+    expect(graph["x-burak-topics"]).toEqual(["Software engineering"]);
+    const wireless = parseKnowledge(bundle.get("publications/conference-2015-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control.md")).metadata;
+    expect(wireless["x-burak-topics"]).toContain("Control systems");
+    expect(wireless["x-burak-topics"]).not.toContain("Production ML");
+    const communications = parseKnowledge(bundle.get("patents/patent-2020-controlling-communications-from-content-server-to-end-device.md")).metadata;
+    expect(communications["x-burak-topics"]).toEqual(["Communication networks"]);
+    for (const [file, text] of bundle) {
+      if (file !== "index.md") expect(parseKnowledge(text).metadata["x-burak-topics"].length).toBeGreaterThan(0);
+    }
+  });
+
+  it("retains blog source links and connects an explicitly cited report in both directions", () => {
+    const graph = bundle.get("writing/graph-state-machines-pydantic.md");
+    expect(graph).toContain("https://github.com/demirelbur/graph-state-machines");
+    const blog = parseKnowledge(bundle.get("writing/ai-extreme-latency.md")).metadata;
+    const related = "/publications/techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks.md";
+    expect(blog["x-burak-related"]).toContain(related);
+    expect(parseKnowledge(bundle.get(related.slice(1))).metadata["x-burak-related"]).toContain("/writing/ai-extreme-latency.md");
+  });
+
+  it("removes obsolete generated status fields while preserving unrelated editor extensions", () => {
+    const previous = new Map(bundle);
+    const project = parseKnowledge(previous.get("projects/cinemind.md"));
+    project.metadata["x-editor-note"] = "Keep this note";
+    previous.set("projects/cinemind.md", serializeKnowledge(project.metadata, project.body));
+    const changed = buildKnowledgeBundle({ ...content, knowledgeEvidence: { ...content.knowledgeEvidence, projects: {} } }, previous, laterDate);
+    const metadata = parseKnowledge(changed.get("projects/cinemind.md")).metadata;
+    expect(metadata["x-burak-deployment-status"]).toBeUndefined();
+    expect(metadata["x-editor-note"]).toBe("Keep this note");
+  });
+
+  it("keeps publication paths stable when titles or years are corrected", () => {
+    const paper = content.publications[0];
+    const path = `publications/${paper.id}.md`;
+    const changed = buildKnowledgeBundle({ ...content, publications: content.publications.map((p: Publication) => p.id === paper.id
+      ? { ...p, title: "Corrected title", year: 2030 } : p) }, bundle, laterDate);
+    expect(changed.has(path)).toBe(true);
+    expect(parseKnowledge(changed.get(path)).metadata.title).toBe("Corrected title");
+    expect(changed.size).toBe(bundle.size);
+  });
+
+  it("exports completed writing, bidirectional project links, and scoped source checks", () => {
+    expect([...bundle.keys()].filter((name) => name.startsWith("writing/"))).toHaveLength(2);
+    const project = parseKnowledge(bundle.get("projects/ai-native-link-adaptation.md"));
+    expect(project.metadata["x-burak-related"].length).toBeGreaterThan(0);
+    for (const related of project.metadata["x-burak-related"]) {
+      expect(parseKnowledge(bundle.get(related.slice(1))).metadata["x-burak-related"]).toContain("/projects/ai-native-link-adaptation.md");
+    }
+    const cine = parseKnowledge(bundle.get("projects/cinemind.md"));
+    expect(cine.metadata["x-burak-deployment-status"]).toContain("local development");
+    expect(cine.metadata["x-burak-reference-checks"][0].scope).toContain("not established");
+    expect(cine.metadata.verified).toBeUndefined();
+  });
+
+  it("keeps the readable catalog synchronized with exported concepts", () => {
+    const saved = readKnowledgeBundle();
+    expect(JSON.parse(readFileSync(CATALOG_PATH, "utf8"))).toEqual(buildKnowledgeCatalog(content, saved));
+  });
+
+  it("removes obsolete generated relationships without discarding editor metadata", () => {
+    const changed = buildKnowledgeBundle({ ...content, projects: content.projects.map((p: Project) => ({ ...p, links: [] })) }, bundle, laterDate);
+    expect(parseKnowledge(changed.get("projects/ai-native-link-adaptation.md")).metadata["x-burak-related"]).toEqual([]);
+  });
+
   it("keeps checked-in files synchronized and validates every concept and bundle link", () => {
     const saved = readKnowledgeBundle();
     expect(buildKnowledgeBundle(content, saved)).toEqual(saved);
-    expect(validateKnowledgeBundle(saved)).toBe(2 + content.projects.length + content.publications.length + 1);
+    expect(validateKnowledgeBundle(saved)).toBe(2 + content.projects.length + content.publications.length + 1 + content.posts.filter((post: Post) => post.body?.trim()).length);
     for (const [file, text] of saved) {
       const { metadata } = parseKnowledge(text);
       if (file !== "index.md") {
@@ -26,7 +109,7 @@ describe("public OKF export", () => {
   });
 
   it("retains acceptance and development wording while exporting publication summaries only", () => {
-    const journal = [...bundle.values()].find((text) => text.includes("type: Publication") && text.includes(content.publications[0].title));
+    const journal = bundle.get(`publications/${content.publications[0].id}.md`);
     expect(journal).toContain("accepted for publication");
     expect(journal).not.toContain(content.publications[0].abstract);
     expect(journal).not.toContain("@misc{");
@@ -73,7 +156,7 @@ describe("public OKF export", () => {
     const changed = buildKnowledgeBundle({
       ...content,
       profile: { ...content.profile, bio: content.profile.bio.replace(/\n\n/g, "\n\n\n") },
-      projects: content.projects.map((project) => project.slug === "cinemind"
+      projects: content.projects.map((project: Project) => project.slug === "cinemind"
         ? { ...project, demo: { ...project.demo, url: "https://cinemind.burakdemirel.dev/" } } : project),
     }, bundle, laterDate);
     for (const file of ["profile.md", "projects/cinemind.md"]) {

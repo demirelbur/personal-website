@@ -1,23 +1,36 @@
 ---
-type: Publication
+type: Journal Article
 title: "DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling"
 description: Deep RL algorithm jointly optimizing communication scheduling and control performance in networked systems.
 resource: https://doi.org/10.1109/LCSYS.2018.2847721
 tags:
   - journal
   - "2018"
-  - Deep reinforcement learning
-  - Scheduling
-  - Networked control systems
-  - Resource allocation
+  - deep reinforcement learning
+  - scheduling
+  - networked control systems
+  - resource allocation
+  - reinforcement learning
+  - control systems
+  - communication networks
 sources:
   - id: website
     resource: https://burakdemirel.dev/research
     title: "Burak Demirel: research and publications"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 38a6375ace542bacd1a153032d420ad02a08062895a138832bb934442adca4fb
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: c3371cf05216ee73b7830e1603e9309bb1da0e478e4f649d925d0f25e1b85fad
+x-burak-topics:
+  - Reinforcement learning
+  - Control systems
+  - Communication networks
+x-burak-publication-status: published
+x-burak-reference-checks: []
+x-burak-related: []
+x-burak-year: 2018
+x-burak-venue: IEEE Control Systems Letters
+x-burak-authors: B. Demirel, A. Ramaswamy, D. E. Quevedo and H. Karl
 ---
 
 # DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling
@@ -47,3 +60,7 @@ Deep RL algorithm jointly optimizing communication scheduling and control perfor
 [Author profile](../profile.md)
 
 [^website]: [Burak Demirel: research and publications](https://burakdemirel.dev/research)
+
+## Publication status
+
+published.

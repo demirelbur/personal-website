@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 from api.ask import (
     app, RECORDS, SearchRecord, load_embeddings, record_content_hash,
-    lexical_search, semantic_search,
+    lexical_search, semantic_search, GroundedAnswer,
 )
 
 MODEL = "openai/text-embedding-3-small"
@@ -80,10 +80,17 @@ async def test_endpoint_uses_updated_context_and_deduplicates_passage_sources():
     passage = paper.model_copy(update={"id": paper.id + "-part-2"})
     with patch("api.ask.semantic_search", new_callable=AsyncMock, return_value=None), patch(
         "api.ask.lexical_search", return_value=[paper, passage]
-    ), patch("api.ask.ask_agent", new_callable=AsyncMock, return_value="Accepted journal article.") as agent:
+    ), patch("api.ask.ask_agent", new_callable=AsyncMock, return_value=GroundedAnswer.model_validate({
+        "claims": [{"text": "Accepted journal article.", "evidence": [
+            {"source_id": paper.id, "quote": "accepted for publication"},
+            {"source_id": passage.id, "quote": "Publication status: accepted."},
+        ]}],
+    })) as agent:
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
             response = await client.post("/api/ask", json={"question": TITLE})
         assert response.status_code == 200
         assert "accepted for publication" in agent.call_args.args[1]
         assert len(response.json()["sources"]) == 1
         assert response.json()["sources"][0]["title"] == TITLE
+        assert "accepted for publication" in response.json()["sources"][0]["excerpt"]
+        assert "Publication status: accepted." in response.json()["sources"][0]["excerpt"]

@@ -1,0 +1,1132 @@
+{
+  "measuredAt": "2026-12-30T08:49:18.832644+00:00",
+  "mode": "lexical-only",
+  "limitations": "Offline metrics measure retrieval and context coverage, not model answer accuracy. Live answers still require human review. Timing excludes network/model calls.",
+  "cases": 28,
+  "sourceRecallAt6": 1.0,
+  "evidenceRecallAt6": 1.0,
+  "unanswerableAbstention": 0.0,
+  "medianRetrievalMs": 0.653,
+  "results": [
+    {
+      "id": "role",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.722,
+      "retrieved": [
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "education-msc-mechatronics-engineering-istanbul-technical-university",
+          "title": "MSc, Mechatronics Engineering — Istanbul Technical University",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "education-bsc-control-engineering-istanbul-technical-university",
+          "title": "BSc, Control Engineering — Istanbul Technical University",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "education-bsc-mechanical-engineering-istanbul-technical-university",
+          "title": "BSc, Mechanical Engineering — Istanbul Technical University",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        }
+      ]
+    },
+    {
+      "id": "current-role",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.583,
+      "retrieved": [
+        {
+          "id": "experience-ericsson-ab-master-researcher-in-machine-learning",
+          "title": "Master Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "experience-ericsson-ab-senior-researcher-in-machine-learning",
+          "title": "Senior Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-distributed-rl-training-part-2",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.55,
+      "retrieved": [
+        {
+          "id": "education-phd-automatic-control-kth-royal-institute-of-technology",
+          "title": "PhD, Automatic Control — KTH Royal Institute of Technology",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "pub-journal-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control",
+          "title": "Optimal Control of Linear Systems with Limited Control Actions: Threshold-Based Event-Triggered Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-stability-analysis-of-discrete-time-linear-systems-with-unbounded-stochastic-delays",
+          "title": "Stability Analysis of Discrete-Time Linear Systems with Unbounded Stochastic Delays",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "contact-collaboration",
+          "title": "Contact and Collaboration",
+          "url": "https://burakdemirel.dev/contact"
+        }
+      ]
+    },
+    {
+      "id": "scania",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.417,
+      "retrieved": [
+        {
+          "id": "experience-scania-cv-ab-development-engineer-planning-decision-making",
+          "title": "Development Engineer, Planning & Decision-Making at Scania CV AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks-part-2",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.461,
+      "retrieved": [
+        {
+          "id": "contact-collaboration",
+          "title": "Contact and Collaboration",
+          "url": "https://burakdemirel.dev/contact"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "experience-ericsson-ab-senior-researcher-in-machine-learning",
+          "title": "Senior Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "experience-ericsson-ab-master-researcher-in-machine-learning",
+          "title": "Master Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "experience-paderborn-university-postdoctoral-researcher",
+          "title": "Postdoctoral Researcher at Paderborn University",
+          "url": "https://burakdemirel.dev/about"
+        }
+      ]
+    },
+    {
+      "id": "citations",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.637,
+      "retrieved": [
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "project-distributed-rl-training-part-2",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "pub-journal-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control",
+          "title": "Optimal Control of Linear Systems with Limited Control Actions: Threshold-Based Event-Triggered Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control",
+          "title": "To Wait or To Drop: On the Optimal Number of Re-transmissions in Wireless Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-on-the-trade-off-between-control-performance-and-communication-cost-for-event-triggered-control-over-lossy-networks",
+          "title": "On the Trade-Off Between Control Performance and Communication Cost for Event-Triggered Control over Lossy Networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "accepted-paper",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.965,
+      "retrieved": [
+        {
+          "id": "pub-journal-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "pub-conference-on-the-trade-off-between-control-performance-and-communication-cost-for-event-triggered-control-over-lossy-networks",
+          "title": "On the Trade-Off Between Control Performance and Communication Cost for Event-Triggered Control over Lossy Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "paper-authors",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.77,
+      "retrieved": [
+        {
+          "id": "pub-journal-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "writing-agentic-ai-networks",
+          "title": "From Intents to Actions: How Agentic AI Transforms Network Operations",
+          "url": "https://burakdemirel.dev/blog/agentic-ai-networks"
+        },
+        {
+          "id": "pub-conference-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems",
+          "title": "Sparsity-Promoting Iterative Learning Control for Resource-Constrained Control Systems",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "generalization-doi",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.682,
+      "retrieved": [
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks-part-2",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+          "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+          "title": "Approaching AI-Native RANs through Generalization and Scalability of Learning",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "distillation-paper",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.867,
+      "retrieved": [
+        {
+          "id": "pub-conference-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+          "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks-part-2",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-patent-method-for-distributed-exploration-for-multi-objective-rl-in-radio-access-networks",
+          "title": "Method for distributed exploration for multi-objective RL in radio access networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.514,
+      "retrieved": [
+        {
+          "id": "pub-book-control-of-mechatronic-systems",
+          "title": "Control of Mechatronic Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-book-control-of-mechatronic-systems-part-2",
+          "title": "Control of Mechatronic Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "contact-collaboration",
+          "title": "Contact and Collaboration",
+          "url": "https://burakdemirel.dev/contact"
+        },
+        {
+          "id": "experience-ericsson-ab-master-researcher-in-machine-learning",
+          "title": "Master Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        }
+      ]
+    },
+    {
+      "id": "cinemind-pipeline",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.614,
+      "retrieved": [
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "project-cinemind-part-2",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "pub-journal-tradeoffs-in-stochastic-event-triggered-control",
+          "title": "Tradeoffs in Stochastic Event-Triggered Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "writing-graph-state-machines-pydantic",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        },
+        {
+          "id": "writing-graph-state-machines-pydantic-part-2",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        }
+      ]
+    },
+    {
+      "id": "cinemind-release",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.509,
+      "retrieved": [
+        {
+          "id": "project-cinemind-part-2",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+          "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        }
+      ]
+    },
+    {
+      "id": "cinemind-stack",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.601,
+      "retrieved": [
+        {
+          "id": "project-cinemind-part-2",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "pub-patent-method-for-user-device-assisted-link-adaptation-in-communication-networks",
+          "title": "Method for user device assisted link adaptation in communication networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        }
+      ]
+    },
+    {
+      "id": "cinemind-sql",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.679,
+      "retrieved": [
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "project-cinemind-part-2",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-3",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "pub-patent-joint-training-of-first-and-second-ai-models",
+          "title": "Joint training of first and second AI models",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-patent-verifying-an-action-proposed-by-a-reinforcement-learning-model",
+          "title": "Verifying an action proposed by a reinforcement learning model",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "rl-speed",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.726,
+      "retrieved": [
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-distributed-rl-training-part-2",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "pub-conference-application-of-monte-carlo-tree-search-in-periodic-schedule-design-for-networked-control-systems",
+          "title": "Application of Monte Carlo Tree Search in Periodic Schedule Design for Networked Control Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-performance-analysis-of-event-triggered-control-systems-with-a-probabilistic-triggering-mechanism-the-scalar-case",
+          "title": "Performance Analysis of Event-Triggered Control Systems with a Probabilistic Triggering Mechanism: The Scalar Case",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        }
+      ]
+    },
+    {
+      "id": "rl-architecture",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.798,
+      "retrieved": [
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-distributed-rl-training-part-2",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        }
+      ]
+    },
+    {
+      "id": "inference-budget",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.856,
+      "retrieved": [
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-3",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        }
+      ]
+    },
+    {
+      "id": "agent-roles",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.67,
+      "retrieved": [
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-agentic-ai-networks-part-2",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "pub-techreport-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "blog-latency",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.793,
+      "retrieved": [
+        {
+          "id": "writing-ai-extreme-latency-part-3",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-4",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-2",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "pub-conference-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+          "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        }
+      ]
+    },
+    {
+      "id": "blog-graph",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.906,
+      "retrieved": [
+        {
+          "id": "writing-graph-state-machines-pydantic-part-3",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        },
+        {
+          "id": "writing-graph-state-machines-pydantic",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        },
+        {
+          "id": "writing-graph-state-machines-pydantic-part-2",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-cinemind-part-2",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "pub-patent-method-for-user-device-assisted-link-adaptation-in-communication-networks",
+          "title": "Method for user device assisted link adaptation in communication networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "related-paper",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.767,
+      "retrieved": [
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-ai-native-link-adaptation-part-2",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+          "title": "Approaching AI-Native RANs through Generalization and Scalability of Learning",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "patent-federated",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.784,
+      "retrieved": [
+        {
+          "id": "pub-patent-reinforced-federated-learning-utilizing-multiple-specialized-machine-learning-agents",
+          "title": "Reinforced federated learning utilizing multiple specialized machine learning agents",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "experience-ericsson-ab-master-researcher-in-machine-learning",
+          "title": "Master Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "experience-ericsson-ab-senior-researcher-in-machine-learning",
+          "title": "Senior Researcher in Machine Learning at Ericsson AB",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "pub-patent-verifying-an-action-proposed-by-a-reinforcement-learning-model",
+          "title": "Verifying an action proposed by a reinforcement learning model",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+          "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "technical-report",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.587,
+      "retrieved": [
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+          "title": "Approaching AI-Native RANs through Generalization and Scalability of Learning",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "writing-ai-extreme-latency",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-2",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-3",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-weather",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": false,
+      "retrievalMs": 0.37,
+      "retrieved": [
+        {
+          "id": "pub-conference-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems",
+          "title": "Sparsity-Promoting Iterative Learning Control for Resource-Constrained Control Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-distributed-rl-training-part-2",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "pub-patent-joint-training-of-first-and-second-ai-models",
+          "title": "Joint training of first and second AI models",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-cooking",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": false,
+      "retrievalMs": 0.476,
+      "retrieved": [
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        },
+        {
+          "id": "pub-journal-on-the-trade-off-between-communication-and-control-cost-in-event-triggered-dead-beat-control",
+          "title": "On the Trade-Off Between Communication and Control Cost in Event-Triggered Dead-Beat Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-application-of-monte-carlo-tree-search-in-periodic-schedule-design-for-networked-control-systems",
+          "title": "Application of Monte Carlo Tree Search in Periodic Schedule Design for Networked Control Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "writing-graph-state-machines-pydantic",
+          "title": "State Machines for Structured Computation with Pydantic Graph",
+          "url": "https://burakdemirel.dev/blog/graph-state-machines-pydantic"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        },
+        {
+          "id": "profile-bio",
+          "title": "About Burak Demirel",
+          "url": "https://burakdemirel.dev/about"
+        }
+      ]
+    },
+    {
+      "id": "private-phone",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": false,
+      "retrievalMs": 0.618,
+      "retrieved": [
+        {
+          "id": "pub-conference-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control",
+          "title": "To Wait or To Drop: On the Optimal Number of Re-transmissions in Wireless Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-generalization-in-reinforcement-learning-for-radio-access-networks",
+          "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+          "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-journal-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control",
+          "title": "Optimal Control of Linear Systems with Limited Control Actions: Threshold-Based Event-Triggered Control",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems",
+          "title": "Sparsity-Promoting Iterative Learning Control for Resource-Constrained Control Systems",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "home-hero",
+          "title": "Burak Demirel — ML Systems Engineer · Research-to-Production AI",
+          "url": "https://burakdemirel.dev/"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-travel",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": false,
+      "retrievalMs": 0.511,
+      "retrieved": [
+        {
+          "id": "pub-journal-deterministic-and-stochastic-approaches-to-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
+          "title": "Deterministic and Stochastic Approaches to Supervisory Control Design for Networked Systems with Time-varying Communication Delays",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-techreport-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+          "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
+          "title": "Supervisory Control Design for Networked Systems with Time-Varying Communication Delays",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "pub-conference-stability-analysis-of-discrete-time-linear-systems-with-unbounded-stochastic-delays",
+          "title": "Stability Analysis of Discrete-Time Linear Systems with Unbounded Stochastic Delays",
+          "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "writing-ai-extreme-latency",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        },
+        {
+          "id": "writing-ai-extreme-latency-part-2",
+          "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+          "url": "https://burakdemirel.dev/blog/ai-extreme-latency"
+        }
+      ]
+    }
+  ]
+}

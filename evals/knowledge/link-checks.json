@@ -1,0 +1,360 @@
+{
+  "checkedAt": "2026-12-30T09:31:28.884Z",
+  "scope": "HTTP reachability only. Does not verify authorship, publication status, deployment, or factual claims.",
+  "results": [
+    {
+      "url": "https://arxiv.org/abs/1204.3100",
+      "finalUrl": "https://arxiv.org/abs/1204.3100",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1303.6837",
+      "finalUrl": "https://arxiv.org/abs/1303.6837",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1412.0422",
+      "finalUrl": "https://arxiv.org/abs/1412.0422",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1501.00892",
+      "finalUrl": "https://arxiv.org/abs/1501.00892",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1701.04871",
+      "finalUrl": "https://arxiv.org/abs/1701.04871",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1708.02756",
+      "finalUrl": "https://arxiv.org/abs/1708.02756",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1709.09856",
+      "finalUrl": "https://arxiv.org/abs/1709.09856",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/1803.02998",
+      "finalUrl": "https://arxiv.org/abs/1803.02998",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2006.08015",
+      "finalUrl": "https://arxiv.org/abs/2006.08015",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2306.06251",
+      "finalUrl": "https://arxiv.org/abs/2306.06251",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2507.06602",
+      "finalUrl": "https://arxiv.org/abs/2507.06602",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2511.06563",
+      "finalUrl": "https://arxiv.org/abs/2511.06563",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.01271",
+      "finalUrl": "https://arxiv.org/abs/2602.01271",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.31223",
+      "finalUrl": "https://arxiv.org/abs/2611.31223",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2611.31223",
+      "finalUrl": "https://arxiv.org/pdf/2611.31223",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://cinemind.burakdemirel.dev",
+      "finalUrl": "https://cinemind.burakdemirel.dev/",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://digital-library.theiet.org/doi/book/10.1049/pbce104e",
+      "finalUrl": "https://digital-library.theiet.org/doi/book/10.1049/pbce104e",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.ifacol.2015.10.312",
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S240589631502203X",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.ifacol.2017.08.1781",
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S2405896317324011",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.nahs.2013.03.006",
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S1751570X13000149",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/CDC.2011.6160996",
+      "finalUrl": "https://ieeexplore.ieee.org/document/6160996/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/CDC.2012.6426253",
+      "finalUrl": "https://ieeexplore.ieee.org/document/6426253/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/CDC.2017.8263741",
+      "finalUrl": "https://ieeexplore.ieee.org/document/8263741/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/ECC.2015.7330666",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7330666/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/LCSYS.2018.2847721",
+      "finalUrl": "https://ieeexplore.ieee.org/document/8386658/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/MCOM.001.2300812",
+      "finalUrl": "https://ieeexplore.ieee.org/document/10598831/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/PIMRC62392.2025.11274591",
+      "finalUrl": "https://ieeexplore.ieee.org/document/11274591/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TAC.2010.2049280",
+      "finalUrl": "https://ieeexplore.ieee.org/document/5456175/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TAC.2014.2351972",
+      "finalUrl": "https://ieeexplore.ieee.org/document/6882816/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TAC.2016.2606590",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7562376/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TAC.2018.2872199",
+      "finalUrl": "https://ieeexplore.ieee.org/document/8472169/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TCNS.2017.2701003",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7919268/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/TMLCN.2026.3655335",
+      "finalUrl": "https://ieeexplore.ieee.org/document/11358408/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1109/WODES.2016.7497849",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7497849/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.1115/1.4002076",
+      "finalUrl": "https://asme.onlinelibrary.wiley.com/doi/10.1115/1.4002076",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://doi.org/10.1115/ESDA2010-24499",
+      "finalUrl": "https://asmedigitalcollection.asme.org/ESDA/proceedings/ESDA2010/49194/599/346082",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://doi.org/10.1115/ESDA2010-24631",
+      "finalUrl": "https://asmedigitalcollection.asme.org/ESDA/proceedings/ESDA2010/49194/233/346101",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://doi.org/10.1115/IMECE2008-68796",
+      "finalUrl": "https://asmedigitalcollection.asme.org/IMECE/proceedings/IMECE2008/48722/373/335392",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://doi.org/10.23919/ECC.2013.6669798",
+      "finalUrl": "https://ieeexplore.ieee.org/document/6669798/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.23919/ECC54610.2021.9655084",
+      "finalUrl": "https://ieeexplore.ieee.org/document/9655084/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.23919/ETR.2023.10068317",
+      "finalUrl": "https://ieeexplore.ieee.org/document/10068317/",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://doi.org/10.3182/20120606-3-NL-3011.00095",
+      "finalUrl": "https://linkinghub.elsevier.com/retrieve/pii/S147466701537186X",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/demirelbur/cinemind",
+      "finalUrl": "https://github.com/demirelbur/cinemind",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://github.com/demirelbur/graph-state-machines",
+      "finalUrl": "https://github.com/demirelbur/graph-state-machines",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/10068317",
+      "finalUrl": "https://ieeexplore.ieee.org/document/10068317",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/10598831",
+      "finalUrl": "https://ieeexplore.ieee.org/document/10598831",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/11274591",
+      "finalUrl": "https://ieeexplore.ieee.org/document/11274591",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/11358408",
+      "finalUrl": "https://ieeexplore.ieee.org/document/11358408",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/5456175",
+      "finalUrl": "https://ieeexplore.ieee.org/document/5456175",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/7562376",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7562376",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/7919268",
+      "finalUrl": "https://ieeexplore.ieee.org/document/7919268",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/8386658",
+      "finalUrl": "https://ieeexplore.ieee.org/document/8386658",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/8472169",
+      "finalUrl": "https://ieeexplore.ieee.org/document/8472169",
+      "status": 202,
+      "result": "reachable"
+    },
+    {
+      "url": "https://techblog.comsoc.org/2026/03/03/att-and-ericsson-boost-cloud-ran-performance-with-ai-native-software-running-on-intel-xeon-6-soc/",
+      "finalUrl": "https://techblog.comsoc.org/2026/03/03/att-and-ericsson-boost-cloud-ran-performance-with-ai-native-software-running-on-intel-xeon-6-soc/",
+      "status": 200,
+      "result": "reachable"
+    },
+    {
+      "url": "https://www.ericsson.com/en/news/2026/3/att-and-ericsson-enhance-cloud-ran-performance-with-ai-native-software-on-intel-xeon-6-soc",
+      "finalUrl": "https://www.ericsson.com/en/news/2026/3/att-and-ericsson-enhance-cloud-ran-performance-with-ai-native-software-on-intel-xeon-6-soc",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://www.ericsson.com/en/press-releases/6/2025/ericsson-and-bell-canada-successfully-test-ai-native-link-adaptation-to-boost-network-speed-and-efficiency",
+      "finalUrl": "https://www.ericsson.com/en/press-releases/6/2025/ericsson-and-bell-canada-successfully-test-ai-native-link-adaptation-to-boost-network-speed-and-efficiency",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+      "finalUrl": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/when-ai-has-no-time-to-think",
+      "finalUrl": "https://www.ericsson.com/en/reports-and-papers/ericsson-technology-review/articles/when-ai-has-no-time-to-think",
+      "status": 403,
+      "result": "access-or-server-error"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1751570X13000149",
+      "finalUrl": "https://www.sciencedirect.com/science/article/abs/pii/S1751570X13000149",
+      "status": 403,
+      "result": "access-or-server-error"
+    }
+  ]
+}

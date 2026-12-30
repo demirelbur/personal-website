@@ -1,7 +1,7 @@
 ---
 okf_version: "0.3"
 title: Burak Demirel — public knowledge bundle
-description: Public profile, professional experience, projects, publications, and patents. Use this bundle for questions about Burak Demirel's work.
+description: Public profile, experience and education, projects, publications, patents, book, and completed blog posts. Use this bundle for questions about Burak Demirel's work.
 ---
 
 # Burak Demirel — public knowledge
@@ -72,3 +72,8 @@ Website: [https://burakdemirel.dev](https://burakdemirel.dev/). Format: [Open Kn
 - [Controlling communications from content server to end device](patents/patent-2020-controlling-communications-from-content-server-to-end-device.md) - Communication control method between content servers and end devices for optimized delivery.
 - [Method and control arrangement for controlling the movement of an autonomous vehicle](patents/patent-2020-method-and-control-arrangement-for-controlling-the-movement-of-an-autonomous-vehicle.md) - Control architecture for autonomous vehicle motion planning and path tracking.
 - [Method and control unit for determining an oscillatory behavior of a vehicle](patents/patent-2019-method-and-control-unit-for-determining-an-oscillatory-behavior-of-a-vehicle.md) - Detection and characterization method for oscillatory vehicle dynamics to enable stability control.
+
+## Writing
+
+- [When AI Has No Time to Think: Deploying Models Under Extreme Latency](writing/ai-extreme-latency.md) - Policy distillation and model compression techniques for deploying RL agents on baseband hardware with sub-millisecond inference budgets.
+- [State Machines for Structured Computation with Pydantic Graph](writing/graph-state-machines-pydantic.md) - Modeling algorithms as explicit state machines over graphs instead of implicit control flow — using the Collatz sequence as a minimal example with pydantic-graph.

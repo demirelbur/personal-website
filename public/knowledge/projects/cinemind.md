@@ -4,20 +4,37 @@ title: CineMind
 description: A full-stack AI movie recommendation app that turns natural-language preferences into personalized suggestions with explanations and rich movie details.
 resource: https://burakdemirel.dev/projects/cinemind
 tags:
-  - Python
-  - FastAPI
-  - Pydantic AI
-  - PostgreSQL
-  - Next.js
-  - Docker
+  - python
+  - fastapi
+  - pydantic ai
+  - postgresql
+  - next.js
+  - docker
+  - agentic ai
+  - software engineering
 sources:
   - id: website
     resource: https://burakdemirel.dev/projects/cinemind
     title: "CineMind: project page"
+  - id: owner-release-confirmation
+    resource: Website owner confirmation on 2026-12-30
+    author: human:burak-demirel
+    title: CineMind release status
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 56aaadfdc17bf91a9cff682f563a8c2da5bd1e1002198b5fa9f22a51f03ed869
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: a92b359875a68b86fe8ae749de70c38254273f8e539708b648c4cf02661b8df4
+x-burak-topics:
+  - Agentic AI
+  - Software engineering
+x-burak-deployment-status: Live application; pgvector version remains local development
+x-burak-reference-checks:
+  - resource: https://github.com/demirelbur/cinemind
+    at: 2026-12-30
+    by: knowledge-source-audit/1.0
+    result: scope-limited
+    scope: README describes a two-agent PostgreSQL application and pgvector functionality. Deployment of pgvector is not established by the README; owner confirmation says it remains local development.
+x-burak-related: []
 ---
 
 # CineMind
@@ -76,3 +93,9 @@ CineMind brings together language-model orchestration, structured data retrieval
 [Project author](../profile.md)
 
 [^website]: [CineMind: project page](https://burakdemirel.dev/projects/cinemind)
+
+## Deployment and evidence scope
+
+Live application; pgvector version remains local development. The website owner confirmed on 2026-12-30 that the newer pgvector version is still local development. A feature in the repository README is not proof of deployment.[^owner-release-confirmation]
+
+[^owner-release-confirmation]: Website owner confirmation on 2026-12-30.

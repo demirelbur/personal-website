@@ -1,8 +1,6 @@
 """Tests for the Ask AI FastAPI endpoint validation and rate limiting."""
 
-import asyncio
 import sys
-import time
 from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
@@ -11,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from api.ask import app, _check_rate_limit_memory, _memory_store, _RATE_LIMIT
+from api.ask import app, AskResponse, _memory_store, _RATE_LIMIT
 
 
 @pytest.fixture
@@ -41,7 +39,7 @@ async def test_question_too_long_returns_422(client):
 
 @pytest.mark.asyncio
 async def test_rate_limit_blocks_11th_request(client):
-    with patch("api.ask.ask_agent", new_callable=AsyncMock, return_value="answer"):
+    with patch("api.ask.answer_question", new_callable=AsyncMock, return_value=AskResponse(answer="answer", sources=[])):
         for i in range(_RATE_LIMIT):
             resp = await client.post(
                 "/api/ask",
@@ -61,7 +59,7 @@ async def test_rate_limit_blocks_11th_request(client):
 
 @pytest.mark.asyncio
 async def test_different_ips_have_separate_limits(client):
-    with patch("api.ask.ask_agent", new_callable=AsyncMock, return_value="answer"):
+    with patch("api.ask.answer_question", new_callable=AsyncMock, return_value=AskResponse(answer="answer", sources=[])):
         for i in range(_RATE_LIMIT):
             await client.post(
                 "/api/ask",
@@ -80,7 +78,7 @@ async def test_different_ips_have_separate_limits(client):
 
 @pytest.mark.asyncio
 async def test_error_responses_do_not_leak_internals(client):
-    with patch("api.ask.ask_agent", new_callable=AsyncMock, side_effect=RuntimeError("secret db error")):
+    with patch("api.ask.answer_question", new_callable=AsyncMock, side_effect=RuntimeError("secret db error")):
         resp = await client.post(
             "/api/ask",
             json={"question": "test"},

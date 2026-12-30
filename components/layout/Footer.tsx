@@ -11,11 +11,8 @@ export function Footer() {
           &copy; {new Date().getFullYear()} {profile.name}. {copy.ui.copyright}
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-3">
-          <a
-            href="/knowledge/index.md"
-            className="inline-flex items-center min-h-[44px] text-sm text-text-muted hover:text-accent-text transition-colors"
-          >
-            Knowledge (OKF)
+          <a href="/knowledge" className="inline-flex items-center min-h-[44px] text-sm text-text-muted hover:text-accent-text transition-colors">
+            Knowledge Base
           </a>
           <SocialIcons />
         </div>

@@ -78,9 +78,17 @@ Check that the PDF is intended for public download before replacing it.
 
 ## Open Knowledge Format export
 
-The footer links to `/knowledge/index.md`, an OKF v0.3 bundle generated from the
-same `content/*.ts` files as the website. It contains the public profile,
-experience, project case studies, and publication, patent, and book summaries.
+The footer links to `/knowledge`, where the “Open OKF index” button opens
+`/knowledge/index.md`, an OKF v0.3 bundle generated from the same `content/*.ts`
+files as the website. It contains the public profile,
+experience, project case studies, publication, patent, and book summaries, and
+completed blog posts. `/knowledge` offers text, topic, and type filters and keeps
+access to the raw OKF export alongside the knowledge it describes.
+The optional Map view lazy-loads React Flow 13.1.0 and shows a focus entry plus
+its explicitly linked neighbors. Topic overlap never creates an edge. Filters
+choose the focus entry; linked entries outside those filters remain visible for
+context. Nodes support keyboard selection, with a matching text connection list.
+The map uses the generated catalog and makes no additional API requests.
 Markdown files are served as UTF-8 plain text so browsers can display them inline.
 Publication entries retain acceptance wording and link to source pages and
 available DOI/publisher/preprint URLs. Full papers and CV contents are not copied.
@@ -100,8 +108,71 @@ real review; update descriptive content in `content/`, not the generated body.
 Keep the bundle's `okf_version` at `0.3` until the generator is migrated.
 
 The exporter makes no API calls and needs no credentials. It adds static files
-to the existing Vercel deployment. Ask AI continues to use `search-index.json`;
-consuming OKF review and provenance metadata is a separate future integration.
+to the existing Vercel deployment. Ask AI continues to use `search-index.json`.
+The shared generator now includes OKF provenance, generation/review metadata,
+canonical topics, domain status, and relationships in those prepared records.
+It does not parse Markdown or rebuild embeddings for each question.
+
+## Knowledge maintenance and evaluation
+
+Publication `id` fields are permanent identifiers. Keep an existing ID when
+correcting its title, year, or publication status so external OKF links remain valid.
+Explicit topic assignments for each stable concept ID live in
+`content/knowledge-taxonomy.ts`. Add an assignment for every new knowledge entry;
+the consistency check rejects missing assignments. Topics are editorial labels,
+not guesses from ambiguous words such as “control” or “latency”.
+`scripts/knowledge-metadata.mjs` maps source publication types to Journal Article,
+Conference Paper, Technical Report, Preprint, and Patent. Blog content uses Blog
+Post; the combined career/education entry uses Experience and Education.
+Relationships follow explicit project and blog reference URLs, with backlinks.
+`content/knowledge.ts` records scoped source checks and release-status evidence.
+Only mark a whole entry `verified` after reviewing all of its current knowledge,
+including the richer search passages (publication abstracts and book descriptions).
+Changing those passages advances the concept generation timestamp too; earlier
+review events remain history and are not treated as current by the answer service.
+Checks of one reference never imply blanket verification. Citation statistics are
+website figures, with their observation date recorded; the live Scholar count is unknown.
+
+The generator writes `public/knowledge-catalog.json` for the readable page as well
+as the OKF bundle. Use `npm run search:generate` to synchronize all three outputs.
+Use `npm run knowledge:check` and `npm run search:check` before committing.
+Run `npm run knowledge:links` to refresh `evals/knowledge/link-checks.json`.
+This checks HTTP availability only. Access errors and timeouts are inconclusive,
+and even a successful response does not establish that a factual claim is correct.
+
+`knowledge:check` also cross-checks all catalog, OKF, and search entries for types,
+topics, source fields, statuses, links, and relationships. The audit inventory is
+`evals/knowledge/consistency-audit.md`; regenerate it with
+`node scripts/check-knowledge-consistency.mjs --report`. The audit preserves the
+previously deferred patent links and unfinished blog. The unfinished blog is
+identified as excerpt-only in search and has no invented OKF link.
+
+Retrieval packs nearby Markdown sections into passages of at most 2,400 characters,
+uses weighted keyword coverage to reject unrelated results, and combines eligible
+keyword/semantic rankings using reciprocal rank fusion. Up to six passages fit in
+a 10,000-character JSON context; complete passages that do not fit are omitted.
+Embeddings must match the text hash and configured model. `ASK_MIN_SIMILARITY`
+(default `0.4`) is a provisional semantic cosine cutoff; calibrate it using live
+evaluation for the embedding model before claiming semantic improvements.
+
+Answers use structured claims with source IDs and exact evidence quotes. Unknown
+IDs and quotes missing from the supplied context trigger a model retry. The UI
+shows only cited sources and their excerpts. Quote validation proves the evidence
+exists; it does not prove that the model's claim logically follows from it.
+Empty retrieval avoids an answer-model call and returns an explicit abstention.
+
+The 28-question evaluation set and before/after reports are in `evals/knowledge/`.
+Run `npm run knowledge:eval` for the offline lexical/context benchmark; it makes no
+API calls. `npm run test:api` includes these cases and the citation/retry contracts.
+For live semantic retrieval and answers, set the existing backend credentials and run:
+
+```bash
+uv run --group dev python scripts/evaluate-knowledge.py --live --output /tmp/knowledge-live.json
+```
+
+This invokes the configured model and incurs API usage. Review each answer against
+the expected facts and sources; automated keyword checks alone do not measure
+answer correctness. See `evals/knowledge/README.md` for the recorded limitations.
 
 ## Learn More
 

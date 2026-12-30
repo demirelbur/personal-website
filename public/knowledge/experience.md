@@ -1,19 +1,36 @@
 ---
-type: Professional Experience
+type: Experience and Education
 title: Experience and education
 description: Burak Demirel's professional roles and education as described on the website.
 resource: https://burakdemirel.dev/about
 tags:
   - experience
   - education
+  - reinforcement learning
+  - agentic ai
+  - radio access networks
+  - control systems
+  - distributed systems
+  - production ml
+  - robotics and mechatronics
 sources:
   - id: website
     resource: https://burakdemirel.dev/about
     title: About Burak Demirel
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: f4f8a11b557771c115ee988430cc224ef3c033f1b64e32c2609a034975512bb4
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: 4bd2dcdd70d16bf6680f9e1b174ecfacb5d95a7731712168b3e6127b94c62756
+x-burak-topics:
+  - Reinforcement learning
+  - Agentic AI
+  - Radio access networks
+  - Control systems
+  - Distributed systems
+  - Production ML
+  - Robotics and mechatronics
+x-burak-reference-checks: []
+x-burak-related: []
 ---
 
 # Experience and education

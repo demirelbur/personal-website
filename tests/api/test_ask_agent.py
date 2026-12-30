@@ -15,7 +15,6 @@ from api.ask import (
     lexical_search,
     build_context,
     SearchRecord,
-    RECORDS,
 )
 
 
@@ -60,9 +59,9 @@ class TestLexicalSearch:
         results = lexical_search("AI", SAMPLE_RECORDS, top_k=2)
         assert len(results) <= 2
 
-    def test_empty_query_returns_results(self):
+    def test_empty_query_does_not_return_unrelated_results(self):
         results = lexical_search("", SAMPLE_RECORDS, top_k=3)
-        assert len(results) == 3
+        assert results == []
 
 
 class TestBuildContext:
@@ -86,10 +85,7 @@ def client():
 
 @pytest.mark.asyncio
 async def test_timeout_returns_504(client):
-    async def slow_agent(*args, **kwargs):
-        await asyncio.sleep(100)
-
-    with patch("api.ask.ask_agent", new_callable=AsyncMock, side_effect=asyncio.TimeoutError):
+    with patch("api.ask.answer_question", new_callable=AsyncMock, side_effect=asyncio.TimeoutError):
         resp = await client.post(
             "/api/ask",
             json={"question": "test timeout"},

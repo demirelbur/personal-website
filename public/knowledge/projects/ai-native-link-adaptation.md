@@ -4,19 +4,37 @@ title: AI-Native Link Adaptation
 description: Production AI system for real-time 5G link adaptation under sub-30μs latency constraints.
 resource: https://burakdemirel.dev/projects/ai-native-link-adaptation
 tags:
-  - PyTorch
-  - Graph Neural Networks
-  - Policy Distillation
-  - Domain Randomization
-  - Distributed RL
+  - pytorch
+  - graph neural networks
+  - policy distillation
+  - domain randomization
+  - distributed rl
+  - reinforcement learning
+  - radio access networks
+  - production ml
 sources:
   - id: website
     resource: https://burakdemirel.dev/projects/ai-native-link-adaptation
     title: "AI-Native Link Adaptation: project page"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 52ab2783e584e49194c298ce75c2e2a1139a15b7d00a1436ffd3a88eff978e20
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: d174d3d3fc3dfa6138a385495e1760598bb702e143d2a03576b6b34599285ee3
+x-burak-topics:
+  - Reinforcement learning
+  - Radio access networks
+  - Production ML
+x-burak-deployment-status: Production deployment reported in the case study
+x-burak-reference-checks:
+  - resource: https://arxiv.org/abs/2507.06602
+    at: 2026-12-30
+    by: knowledge-source-audit/1.0
+    result: matched
+    scope: Checked title, four authors, and the generalization/domain-randomization/distributed-training topic against the abstract page. This is not verification of the full case study or live-network impact claims.
+x-burak-related:
+  - /publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks.md
+  - /publications/journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks.md
+  - /publications/conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks.md
 ---
 
 # AI-Native Link Adaptation
@@ -104,3 +122,14 @@ By replacing static heuristics with adaptive policies, it improves efficiency, r
 [Project author](../profile.md)
 
 [^website]: [AI-Native Link Adaptation: project page](https://burakdemirel.dev/projects/ai-native-link-adaptation)
+
+## Deployment and evidence scope
+
+Production deployment reported in the case study. Project-specific impact figures are the author's reported results. Related research benchmarks and operator announcements have their own measurement conditions.
+
+
+## Related entries
+
+- [Generalization in Reinforcement Learning for Radio Access Networks](/publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks.md)
+- [Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks](/publications/journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks.md)
+- [Practical Policy Distillation for Reinforcement Learning in Radio Access Networks](/publications/conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks.md)

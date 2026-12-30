@@ -1,0 +1,1589 @@
+[
+  {
+    "id": "profile",
+    "title": "Burak Demirel",
+    "description": "I build production-grade AI systems that operate under real-world constraints — with a focus on latency, reliability, scalability, and deployment.",
+    "type": "Person",
+    "topics": [
+      "Reinforcement learning",
+      "Agentic AI",
+      "Control systems",
+      "Distributed systems",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/about",
+    "markdownUrl": "/knowledge/profile.md",
+    "related": [],
+    "publicationStatus": null,
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/about",
+        "title": "About Burak Demirel"
+      },
+      {
+        "id": "homepage",
+        "resource": "https://burakdemirel.dev/",
+        "title": "Burak Demirel: homepage"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "experience",
+    "title": "Experience and education",
+    "description": "Burak Demirel's professional roles and education as described on the website.",
+    "type": "Experience and Education",
+    "topics": [
+      "Reinforcement learning",
+      "Agentic AI",
+      "Radio access networks",
+      "Control systems",
+      "Distributed systems",
+      "Production ML",
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/about",
+    "markdownUrl": "/knowledge/experience.md",
+    "related": [],
+    "publicationStatus": null,
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/about",
+        "title": "About Burak Demirel"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "projects/agentic-ai-networks",
+    "title": "Agentic AI for Autonomous Networks",
+    "description": "Intent-driven agentic AI system that translates high-level network intents into optimization templates, preferences, and closed-loop control actions.",
+    "type": "Project",
+    "topics": [
+      "Agentic AI",
+      "Reinforcement learning",
+      "Communication networks",
+      "Control systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/projects/agentic-ai-networks",
+    "markdownUrl": "/knowledge/projects/agentic-ai-networks.md",
+    "related": [
+      "publications/journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+      "publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks"
+    ],
+    "publicationStatus": null,
+    "deploymentStatus": "Research architecture",
+    "generatedAt": "2026-12-30T10:25:09.120Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/projects/agentic-ai-networks",
+        "title": "Agentic AI for Autonomous Networks: project page"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://arxiv.org/abs/2611.31223",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "unavailable",
+        "scope": "The research tool could not retrieve the abstract page. Acceptance wording is retained from the website; no independent publication-status verification is asserted."
+      }
+    ]
+  },
+  {
+    "id": "projects/distributed-rl-training",
+    "title": "High-Throughput Distributed RL Training System",
+    "description": "High-throughput distributed reinforcement learning system designed to scale experience generation and policy optimization across multi-node CPU/GPU infrastructure.",
+    "type": "Project",
+    "topics": [
+      "Reinforcement learning",
+      "Distributed systems",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/projects/distributed-rl-training",
+    "markdownUrl": "/knowledge/projects/distributed-rl-training.md",
+    "related": [
+      "publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks"
+    ],
+    "publicationStatus": null,
+    "deploymentStatus": "Research and training platform",
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/projects/distributed-rl-training",
+        "title": "High-Throughput Distributed RL Training System: project page"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://arxiv.org/abs/2507.06602",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "matched",
+        "scope": "Checked title, four authors, and the generalization/domain-randomization/distributed-training topic against the abstract page. This is not verification of the full case study or live-network impact claims."
+      }
+    ]
+  },
+  {
+    "id": "projects/ai-native-link-adaptation",
+    "title": "AI-Native Link Adaptation",
+    "description": "Production AI system for real-time 5G link adaptation under sub-30μs latency constraints.",
+    "type": "Project",
+    "topics": [
+      "Reinforcement learning",
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/projects/ai-native-link-adaptation",
+    "markdownUrl": "/knowledge/projects/ai-native-link-adaptation.md",
+    "related": [
+      "publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks",
+      "publications/journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+      "publications/conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks"
+    ],
+    "publicationStatus": null,
+    "deploymentStatus": "Production deployment reported in the case study",
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/projects/ai-native-link-adaptation",
+        "title": "AI-Native Link Adaptation: project page"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://arxiv.org/abs/2507.06602",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "matched",
+        "scope": "Checked title, four authors, and the generalization/domain-randomization/distributed-training topic against the abstract page. This is not verification of the full case study or live-network impact claims."
+      }
+    ]
+  },
+  {
+    "id": "projects/cinemind",
+    "title": "CineMind",
+    "description": "A full-stack AI movie recommendation app that turns natural-language preferences into personalized suggestions with explanations and rich movie details.",
+    "type": "Project",
+    "topics": [
+      "Agentic AI",
+      "Software engineering"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/projects/cinemind",
+    "markdownUrl": "/knowledge/projects/cinemind.md",
+    "related": [],
+    "publicationStatus": null,
+    "deploymentStatus": "Live application; pgvector version remains local development",
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": null,
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/projects/cinemind",
+        "title": "CineMind: project page"
+      },
+      {
+        "id": "owner-release-confirmation",
+        "resource": "Website owner confirmation on 2026-12-30",
+        "author": "human:burak-demirel",
+        "title": "CineMind release status"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://github.com/demirelbur/cinemind",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "scope-limited",
+        "scope": "README describes a two-agent PostgreSQL application and pgvector functionality. Deployment of pgvector is not established by the README; owner confirmation says it remains local development."
+      }
+    ]
+  },
+  {
+    "id": "publications/journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+    "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+    "description": "Three cooperating agents connect network intents to adaptive control through language models, Bayesian optimization, and multi-objective reinforcement learning.",
+    "type": "Journal Article",
+    "topics": [
+      "Reinforcement learning",
+      "Agentic AI",
+      "Communication networks",
+      "Control systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks.md",
+    "related": [
+      "projects/agentic-ai-networks"
+    ],
+    "publicationStatus": "accepted",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T10:25:09.120Z",
+    "year": 2026,
+    "publishedOn": null,
+    "venue": "IEEE Communications Magazine (accepted for publication)",
+    "authors": "B. Demirel, Y. Wang, and P. Soldati",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://arxiv.org/abs/2611.31223",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "unavailable",
+        "scope": "The research tool could not retrieve the abstract page. Acceptance wording is retained from the website; no independent publication-status verification is asserted."
+      }
+    ]
+  },
+  {
+    "id": "publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks",
+    "title": "Generalization in Reinforcement Learning for Radio Access Networks",
+    "description": "Generalization methods for RL agents operating in radio access networks to enable zero-shot transfer across unseen network configurations.",
+    "type": "Journal Article",
+    "topics": [
+      "Reinforcement learning",
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks.md",
+    "related": [
+      "projects/distributed-rl-training",
+      "projects/ai-native-link-adaptation"
+    ],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2026,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Machine Learning in Communications and Networking",
+    "authors": "B. Demirel, Y. Wang, C. Tatino, and P. Soldati",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://arxiv.org/abs/2507.06602",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "matched",
+        "scope": "Checked title, four authors, and the generalization/domain-randomization/distributed-training topic against the abstract page. This is not verification of the full case study or live-network impact claims."
+      }
+    ]
+  },
+  {
+    "id": "publications/journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
+    "title": "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
+    "description": "Design principles for building generalizable and scalable AI solutions for radio access network optimization.",
+    "type": "Journal Article",
+    "topics": [
+      "Machine learning",
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks.md",
+    "related": [
+      "projects/ai-native-link-adaptation"
+    ],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2025,
+    "publishedOn": null,
+    "venue": "IEEE Communications Magazine",
+    "authors": "P. Soldati, E. Ghadimi, B. Demirel, Y. Wang, R. Gaigalas, M. Sintorn",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2019-tradeoffs-in-stochastic-event-triggered-control",
+    "title": "Tradeoffs in Stochastic Event-Triggered Control",
+    "description": "Fundamental trade-offs between communication cost and control performance in stochastic event-triggered systems.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2019-tradeoffs-in-stochastic-event-triggered-control.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2019,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Automatic Control",
+    "authors": "B. Demirel, A. S. Leong, V. Gupta and D. E. Quevedo",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling",
+    "title": "DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling",
+    "description": "Deep RL algorithm jointly optimizing communication scheduling and control performance in networked systems.",
+    "type": "Journal Article",
+    "topics": [
+      "Reinforcement learning",
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2018,
+    "publishedOn": null,
+    "venue": "IEEE Control Systems Letters",
+    "authors": "B. Demirel, A. Ramaswamy, D. E. Quevedo and H. Karl",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2018-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control",
+    "title": "Optimal Control of Linear Systems with Limited Control Actions: Threshold-Based Event-Triggered Control",
+    "description": "Optimal threshold policies for event-triggered control minimizing communication while maintaining performance guarantees.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2018-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2018,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Control of Network Systems",
+    "authors": "B. Demirel, E. Ghadimi, D. E. Quevedo and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2017-on-the-trade-off-between-communication-and-control-cost-in-event-triggered-dead-beat-control",
+    "title": "On the Trade-Off Between Communication and Control Cost in Event-Triggered Dead-Beat Control",
+    "description": "Trade-off analysis between control performance and communication cost for dead-beat event-triggered networked control.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2017-on-the-trade-off-between-communication-and-control-cost-in-event-triggered-dead-beat-control.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2017,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Automatic Control",
+    "authors": "B. Demirel, V. Gupta, D. E. Quevedo and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2014-modular-design-of-jointly-optimal-controllers-and-forwarding-policies-for-wireless-control",
+    "title": "Modular Design of Jointly Optimal Controllers and Forwarding Policies for Wireless Control",
+    "description": "Modular co-design framework for jointly optimizing control and communication in wireless networked systems.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2014-modular-design-of-jointly-optimal-controllers-and-forwarding-policies-for-wireless-control.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2014,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Automatic Control",
+    "authors": "B. Demirel, Z. Zou, P. Soldati and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2013-deterministic-and-stochastic-approaches-to-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
+    "title": "Deterministic and Stochastic Approaches to Supervisory Control Design for Networked Systems with Time-varying Communication Delays",
+    "description": "Supervisory control methods for networked systems handling time-varying communication delays.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2013-deterministic-and-stochastic-approaches-to-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2013,
+    "publishedOn": null,
+    "venue": "Nonlinear Analysis: Hybrid Systems",
+    "authors": "B. Demirel, C. Briat and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2010-semicompliant-force-generator-mechanism-design-for-a-required-impact-and-contact-forces",
+    "title": "Semicompliant Force Generator Mechanism Design for a Required Impact and Contact Forces",
+    "description": "Design methodology for semi-compliant mechanisms achieving specified impact and contact force profiles.",
+    "type": "Journal Article",
+    "topics": [
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2010-semicompliant-force-generator-mechanism-design-for-a-required-impact-and-contact-forces.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2010,
+    "publishedOn": null,
+    "venue": "ASME Journal of Mechanisms and Robotics",
+    "authors": "B. Demirel, M. T. Emirler, U. Sonmez and A. Yorukoglu",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/journal-2010-parameter-space-design-of-repetitive-controllers-for-satisfying-a-robust-performance-requirement",
+    "title": "Parameter Space Design of Repetitive Controllers for Satisfying a Robust Performance Requirement",
+    "description": "Parameter space approach for designing repetitive controllers meeting robust performance specifications.",
+    "type": "Journal Article",
+    "topics": [
+      "Control systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/journal-2010-parameter-space-design-of-repetitive-controllers-for-satisfying-a-robust-performance-requirement.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2010,
+    "publishedOn": null,
+    "venue": "IEEE Transactions on Automatic Control",
+    "authors": "B. Demirel and L. Guvenç",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
+    "title": "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
+    "description": "Techniques for deploying AI models on baseband hardware under sub-millisecond latency budgets.",
+    "type": "Technical Report",
+    "topics": [
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks.md",
+    "related": [
+      "writing/ai-extreme-latency"
+    ],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2026,
+    "publishedOn": null,
+    "venue": "Ericsson Technology Review",
+    "authors": "P. Soldati, C. Tatino, B. Demirel, J. Wszolek, and C. Padala",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+    "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+    "description": "Framework for agentic AI systems that translate network intents into autonomous control actions via LLM reasoning and RL.",
+    "type": "Technical Report",
+    "topics": [
+      "Agentic AI",
+      "Reinforcement learning",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks.md",
+    "related": [
+      "projects/agentic-ai-networks"
+    ],
+    "publicationStatus": "preprint",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2026,
+    "publishedOn": null,
+    "venue": "arXiv",
+    "authors": "B. Demirel, P. Soldati, and Y. Wang",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/techreport-2023-approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
+    "title": "Approaching AI-Native RANs through Generalization and Scalability of Learning",
+    "description": "Vision and principles for AI-native RAN architectures emphasizing generalization and scalability.",
+    "type": "Technical Report",
+    "topics": [
+      "Machine learning",
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/techreport-2023-approaching-ai-native-rans-through-generalization-and-scalability-of-learning.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2023,
+    "publishedOn": null,
+    "venue": "Ericsson Technology Review",
+    "authors": "P. Soldati, E. Ghadimi, B. Demirel, Y. Wang, M. Sintorn, and R. Gaigalas",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
+    "title": "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
+    "description": "Policy distillation methods for compressing RL agents into lightweight models deployable on constrained RAN hardware.",
+    "type": "Conference Paper",
+    "topics": [
+      "Reinforcement learning",
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks.md",
+    "related": [
+      "projects/ai-native-link-adaptation"
+    ],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2025,
+    "publishedOn": null,
+    "venue": "IEEE PIMRC",
+    "authors": "S. Khosravi, B. Demirel, L. Zhou, J. Rasines and P. Soldati",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2021-application-of-monte-carlo-tree-search-in-periodic-schedule-design-for-networked-control-systems",
+    "title": "Application of Monte Carlo Tree Search in Periodic Schedule Design for Networked Control Systems",
+    "description": "MCTS-based approach for designing periodic communication schedules in networked control systems.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2021-application-of-monte-carlo-tree-search-in-periodic-schedule-design-for-networked-control-systems.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2021,
+    "publishedOn": null,
+    "venue": "European Control Conference",
+    "authors": "B. Demirel and A. Aytekin",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling",
+    "title": "DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling",
+    "description": "Conference presentation of DeepCAS — deep RL for joint scheduling and control optimization.",
+    "type": "Conference Paper",
+    "topics": [
+      "Reinforcement learning",
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2018,
+    "publishedOn": null,
+    "venue": "IEEE Conference on Decision and Control",
+    "authors": "B. Demirel, A. Ramaswamy, D. E. Quevedo and H. Karl",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2017-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems",
+    "title": "Sparsity-Promoting Iterative Learning Control for Resource-Constrained Control Systems",
+    "description": "Sparsity-promoting iterative learning control for systems operating under communication resource constraints.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2017-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2017,
+    "publishedOn": null,
+    "venue": "IEEE Conference on Decision and Control",
+    "authors": "B. Demirel, E. Ghadimi and D. E. Quevedo",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2017-performance-analysis-of-event-triggered-control-systems-with-a-probabilistic-triggering-mechanism-the-scalar-case",
+    "title": "Performance Analysis of Event-Triggered Control Systems with a Probabilistic Triggering Mechanism: The Scalar Case",
+    "description": "Performance analysis of probabilistic event-triggered control in the scalar case.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2017-performance-analysis-of-event-triggered-control-systems-with-a-probabilistic-triggering-mechanism-the-scalar-case.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2017,
+    "publishedOn": null,
+    "venue": "IFAC World Congress",
+    "authors": "B. Demirel, A. S. Leong and D. E. Quevedo",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2016-threshold-optimization-of-event-triggered-multi-loop-control-systems",
+    "title": "Threshold Optimization of Event-Triggered Multi-Loop Control Systems",
+    "description": "Optimal threshold design for multi-loop event-triggered control systems.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2016-threshold-optimization-of-event-triggered-multi-loop-control-systems.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2016,
+    "publishedOn": null,
+    "venue": "WODES",
+    "authors": "B. Demirel, V. Gupta, D. E. Quevedo and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2015-stability-analysis-of-discrete-time-linear-systems-with-unbounded-stochastic-delays",
+    "title": "Stability Analysis of Discrete-Time Linear Systems with Unbounded Stochastic Delays",
+    "description": "Stability conditions for discrete-time linear systems subject to unbounded stochastic communication delays.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2015-stability-analysis-of-discrete-time-linear-systems-with-unbounded-stochastic-delays.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2015,
+    "publishedOn": null,
+    "venue": "IFAC NECSYS",
+    "authors": "B. Demirel, H. R. Feyzmahdavian, E. Ghadimi and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2015-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control",
+    "title": "To Wait or To Drop: On the Optimal Number of Re-transmissions in Wireless Control",
+    "description": "Optimal retransmission policies for wireless networked control systems balancing latency and reliability.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2015-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2015,
+    "publishedOn": null,
+    "venue": "European Control Conference",
+    "authors": "B. Demirel, A. Aytekin, D. E. Quevedo and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2013-on-the-trade-off-between-control-performance-and-communication-cost-for-event-triggered-control-over-lossy-networks",
+    "title": "On the Trade-Off Between Control Performance and Communication Cost for Event-Triggered Control over Lossy Networks",
+    "description": "Trade-off characterization for event-triggered control operating over lossy communication networks.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2013-on-the-trade-off-between-control-performance-and-communication-cost-for-event-triggered-control-over-lossy-networks.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2013,
+    "publishedOn": null,
+    "venue": "European Control Conference",
+    "authors": "B. Demirel, V. Gupta and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2012-minimum-energy-packet-forwarding-policies-for-guaranteed-lqg-performance-in-wireless-control-systems",
+    "title": "Minimum-Energy Packet Forwarding Policies for Guaranteed LQG Performance in Wireless Control Systems",
+    "description": "Energy-optimal packet forwarding strategies maintaining LQG control performance in wireless systems.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2012-minimum-energy-packet-forwarding-policies-for-guaranteed-lqg-performance-in-wireless-control-systems.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2012,
+    "publishedOn": null,
+    "venue": "IEEE Conference on Decision and Control",
+    "authors": "Z. Zou, B. Demirel and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2012-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
+    "title": "Supervisory Control Design for Networked Systems with Time-Varying Communication Delays",
+    "description": "Supervisory control framework for networked systems handling time-varying delays.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2012-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2012,
+    "publishedOn": null,
+    "venue": "IFAC ADHS",
+    "authors": "B. Demirel, C. Briat and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2011-modular-co-design-of-controllers-and-transmission-schedules-in-wirelesshart",
+    "title": "Modular Co-design of Controllers and Transmission Schedules in WirelessHART",
+    "description": "Joint controller and communication schedule co-design for WirelessHART industrial networks.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2011-modular-co-design-of-controllers-and-transmission-schedules-in-wirelesshart.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2011,
+    "publishedOn": null,
+    "venue": "IEEE CDC",
+    "authors": "B. Demirel, Z. Zou, P. Soldati and M. Johansson",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2010-control-of-mechatronics-systems-comes-toolbox",
+    "title": "Control of Mechatronics Systems: COMES Toolbox",
+    "description": "Interactive computer-aided toolbox for mechatronic control system design.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Robotics and mechatronics",
+      "Software engineering"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2010-control-of-mechatronics-systems-comes-toolbox.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2010,
+    "publishedOn": null,
+    "venue": "ASME ESDA",
+    "authors": "B. Demirel and L. Guvenç",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2010-fast-afm-scanning-with-parameter-space-based-robust-repetitive-control-designed-using-the-comes-toolbox",
+    "title": "Fast AFM Scanning with Parameter Space Based Robust Repetitive Control Designed Using the COMES Toolbox",
+    "description": "Robust repetitive control design enabling fast atomic force microscope scanning.",
+    "type": "Conference Paper",
+    "topics": [
+      "Control systems",
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2010-fast-afm-scanning-with-parameter-space-based-robust-repetitive-control-designed-using-the-comes-toolbox.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2010,
+    "publishedOn": null,
+    "venue": "ASME ESDA",
+    "authors": "S. Necipoglu, B. Demirel and L. Guvenç",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/conference-2008-compliant-impact-generator-for-required-impact-and-contact-force",
+    "title": "Compliant Impact Generator for Required Impact and Contact Force",
+    "description": "Design of a compliant mechanism generating specified impact and contact forces.",
+    "type": "Conference Paper",
+    "topics": [
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/conference-2008-compliant-impact-generator-for-required-impact-and-contact-force.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2008,
+    "publishedOn": null,
+    "venue": "ASME IMECE",
+    "authors": "B. Demirel, M. T. Emirler, A. Yorukoglu, N. Koca and U. Sonmez",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2025-joint-training-of-first-and-second-ai-models",
+    "title": "Joint training of first and second AI models",
+    "description": "Method for jointly training complementary AI models for radio access network optimization.",
+    "type": "Patent",
+    "topics": [
+      "Machine learning",
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2025-joint-training-of-first-and-second-ai-models.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2025,
+    "publishedOn": null,
+    "venue": "US Patent Application",
+    "authors": "P. Soldati and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2025-method-for-distributed-exploration-for-multi-objective-rl-in-radio-access-networks",
+    "title": "Method for distributed exploration for multi-objective RL in radio access networks",
+    "description": "Distributed exploration strategy for multi-objective reinforcement learning in RAN environments.",
+    "type": "Patent",
+    "topics": [
+      "Reinforcement learning",
+      "Radio access networks",
+      "Distributed systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2025-method-for-distributed-exploration-for-multi-objective-rl-in-radio-access-networks.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2025,
+    "publishedOn": null,
+    "venue": "US Patent Application",
+    "authors": "P. Soldati and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2023-methods-for-ai-driven-optimization-of-intents-and-resource-utilization",
+    "title": "Methods for AI-driven optimization of intents and resource utilization",
+    "description": "AI-driven methods for optimizing network intents and resource utilization in communication systems.",
+    "type": "Patent",
+    "topics": [
+      "Machine learning",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2023-methods-for-ai-driven-optimization-of-intents-and-resource-utilization.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2023,
+    "publishedOn": null,
+    "venue": "US Patent Application",
+    "authors": "P. Soldati, E. Ghadimi, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2023-methods-for-generalizing-ai-design-in-communication-systems",
+    "title": "Methods for generalizing AI design in communication systems",
+    "description": "Generalization techniques for AI model design applicable across diverse communication system configurations.",
+    "type": "Patent",
+    "topics": [
+      "Machine learning",
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2023-methods-for-generalizing-ai-design-in-communication-systems.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2023,
+    "publishedOn": null,
+    "venue": "US Patent Application",
+    "authors": "P. Soldati, E. Ghadimi, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2023-management-of-delivery-of-power-to-a-radio-head",
+    "title": "Management of delivery of power to a radio head",
+    "description": "Power delivery management system for radio head units in cellular networks.",
+    "type": "Patent",
+    "topics": [
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2023-management-of-delivery-of-power-to-a-radio-head.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2023,
+    "publishedOn": null,
+    "venue": "WO2023085983",
+    "authors": "H. S. Ghadikolaei, L. Eleftheriadis, R. Inam, B. Demirel, Z. Ghebretensae, E. Sanders",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2023-allocating-computing-tasks-to-radio-network-nodes",
+    "title": "Allocating computing tasks to radio network nodes",
+    "description": "Method for distributing computing workloads across radio network nodes based on capacity and constraints.",
+    "type": "Patent",
+    "topics": [
+      "Radio access networks",
+      "Distributed systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2023-allocating-computing-tasks-to-radio-network-nodes.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2023,
+    "publishedOn": null,
+    "venue": "WO2023078547",
+    "authors": "H. S. Ghadikolaei, L. Eleftheriadis, B. Demirel, A. Azari, Z. Ghebretensae",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2022-inter-node-exchange-of-link-adaptation-assistance-information",
+    "title": "Inter-node exchange of link adaptation assistance information",
+    "description": "Protocol for exchanging link adaptation assistance data between network nodes to improve throughput.",
+    "type": "Patent",
+    "topics": [
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2022-inter-node-exchange-of-link-adaptation-assistance-information.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2022,
+    "publishedOn": null,
+    "venue": "WO2022229181",
+    "authors": "P. Soldati, E. Ghadimi, Yu Wang, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2022-method-for-transmitting-link-adaptation-state-information-in-telecommunication-networks",
+    "title": "Method for transmitting link adaptation state information in telecommunication networks",
+    "description": "Transmission method for link adaptation state enabling faster adaptation in telecom networks.",
+    "type": "Patent",
+    "topics": [
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2022-method-for-transmitting-link-adaptation-state-information-in-telecommunication-networks.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2022,
+    "publishedOn": null,
+    "venue": "WO2022162152",
+    "authors": "P. Soldati, E. Ghadimi, Yu Wang, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2022-method-for-user-device-assisted-link-adaptation-in-communication-networks",
+    "title": "Method for user device assisted link adaptation in communication networks",
+    "description": "User-device feedback mechanism for improving link adaptation accuracy in wireless networks.",
+    "type": "Patent",
+    "topics": [
+      "Radio access networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2022-method-for-user-device-assisted-link-adaptation-in-communication-networks.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2022,
+    "publishedOn": null,
+    "venue": "WO2022162148",
+    "authors": "P. Soldati, E. Ghadimi, Y. Wang, B. Demirel, and H. Ryden",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2021-verifying-an-action-proposed-by-a-reinforcement-learning-model",
+    "title": "Verifying an action proposed by a reinforcement learning model",
+    "description": "Safety verification framework for actions proposed by RL agents before execution in production systems.",
+    "type": "Patent",
+    "topics": [
+      "Reinforcement learning",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2021-verifying-an-action-proposed-by-a-reinforcement-learning-model.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2021,
+    "publishedOn": null,
+    "venue": "WO2022248040",
+    "authors": "J. Jeong, B. Demirel, H. Tated, and W. Hu",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2021-determining-whether-a-device-can-perform-an-action",
+    "title": "Determining whether a device can perform an action",
+    "description": "Capability assessment method for determining device action feasibility in networked environments.",
+    "type": "Patent",
+    "topics": [
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2021-determining-whether-a-device-can-perform-an-action.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2021,
+    "publishedOn": null,
+    "venue": "WO2022242826",
+    "authors": "K. Cyras, M. Daoutis, A. Pradeep Mujumdar, A. Kattepur, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2020-reinforced-federated-learning-utilizing-multiple-specialized-machine-learning-agents",
+    "title": "Reinforced federated learning utilizing multiple specialized machine learning agents",
+    "description": "Federated learning architecture combining multiple specialized RL agents for distributed optimization.",
+    "type": "Patent",
+    "topics": [
+      "Reinforcement learning",
+      "Distributed systems"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2020-reinforced-federated-learning-utilizing-multiple-specialized-machine-learning-agents.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2020,
+    "publishedOn": null,
+    "venue": "WO2022045937",
+    "authors": "K. Vandikas, A. Vulgarakis Feljan, B. Demirel, M. Orlic, A. Previti, and A. Nikou",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2020-controlling-communications-from-content-server-to-end-device",
+    "title": "Controlling communications from content server to end device",
+    "description": "Communication control method between content servers and end devices for optimized delivery.",
+    "type": "Patent",
+    "topics": [
+      "Communication networks"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2020-controlling-communications-from-content-server-to-end-device.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2020,
+    "publishedOn": null,
+    "venue": "WO2021239250",
+    "authors": "S. Içkin, T. Kvernvik, R. Inam, and B. Demirel",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2020-method-and-control-arrangement-for-controlling-the-movement-of-an-autonomous-vehicle",
+    "title": "Method and control arrangement for controlling the movement of an autonomous vehicle",
+    "description": "Control architecture for autonomous vehicle motion planning and path tracking.",
+    "type": "Patent",
+    "topics": [
+      "Control systems",
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2020-method-and-control-arrangement-for-controlling-the-movement-of-an-autonomous-vehicle.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2020,
+    "publishedOn": null,
+    "venue": "DE102020001887",
+    "authors": "B. Demirel, P. Valenzua, P. Lima, and T. Nyberg",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "patents/patent-2019-method-and-control-unit-for-determining-an-oscillatory-behavior-of-a-vehicle",
+    "title": "Method and control unit for determining an oscillatory behavior of a vehicle",
+    "description": "Detection and characterization method for oscillatory vehicle dynamics to enable stability control.",
+    "type": "Patent",
+    "topics": [
+      "Control systems",
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/patents/patent-2019-method-and-control-unit-for-determining-an-oscillatory-behavior-of-a-vehicle.md",
+    "related": [],
+    "publicationStatus": "listed",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2019,
+    "publishedOn": null,
+    "venue": "SE1950874",
+    "authors": "B. Demirel, P. G. Collares, H. Pettersson, M. Granstrom, and P. Lima",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "publications/book-2017-control-of-mechatronic-systems",
+    "title": "Control of Mechatronic Systems",
+    "description": "Comprehensive treatment of modeling, analysis, and control design for mechatronic systems.",
+    "type": "Book",
+    "topics": [
+      "Control systems",
+      "Robotics and mechatronics"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/research",
+    "markdownUrl": "/knowledge/publications/book-2017-control-of-mechatronic-systems.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": 2017,
+    "publishedOn": null,
+    "venue": "IET Books",
+    "authors": "L. Guvenç, B. A. Guvenç, B. Demirel and M. T. Emirler",
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/research",
+        "title": "Burak Demirel: research and publications"
+      }
+    ],
+    "referenceChecks": [
+      {
+        "resource": "https://digital-library.theiet.org/doi/book/10.1049/pbce104e",
+        "at": "2026-12-30",
+        "by": "knowledge-source-audit/1.0",
+        "result": "unavailable",
+        "scope": "The research tool could not retrieve the publisher page. Bibliographic fields remain sourced to the website."
+      }
+    ]
+  },
+  {
+    "id": "writing/ai-extreme-latency",
+    "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency",
+    "description": "Policy distillation and model compression techniques for deploying RL agents on baseband hardware with sub-millisecond inference budgets.",
+    "type": "Blog Post",
+    "topics": [
+      "Reinforcement learning",
+      "Radio access networks",
+      "Production ML"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/blog/ai-extreme-latency",
+    "markdownUrl": "/knowledge/writing/ai-extreme-latency.md",
+    "related": [
+      "publications/techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks"
+    ],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": "2026-05-04",
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/blog/ai-extreme-latency",
+        "title": "When AI Has No Time to Think: Deploying Models Under Extreme Latency: blog post"
+      }
+    ],
+    "referenceChecks": []
+  },
+  {
+    "id": "writing/graph-state-machines-pydantic",
+    "title": "State Machines for Structured Computation with Pydantic Graph",
+    "description": "Modeling algorithms as explicit state machines over graphs instead of implicit control flow — using the Collatz sequence as a minimal example with pydantic-graph.",
+    "type": "Blog Post",
+    "topics": [
+      "Software engineering"
+    ],
+    "sourceUrl": "https://burakdemirel.dev/blog/graph-state-machines-pydantic",
+    "markdownUrl": "/knowledge/writing/graph-state-machines-pydantic.md",
+    "related": [],
+    "publicationStatus": "published",
+    "deploymentStatus": null,
+    "generatedAt": "2026-12-30T09:28:15.273Z",
+    "year": null,
+    "publishedOn": "2026-04-30",
+    "venue": null,
+    "authors": null,
+    "sources": [
+      {
+        "id": "website",
+        "resource": "https://burakdemirel.dev/blog/graph-state-machines-pydantic",
+        "title": "State Machines for Structured Computation with Pydantic Graph: blog post"
+      }
+    ],
+    "referenceChecks": []
+  }
+]

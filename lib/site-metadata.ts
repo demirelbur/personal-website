@@ -50,6 +50,12 @@ export const sitePages = {
     description: "Get in touch for research collaborations, consulting, or engineering challenges in production RL, agentic AI, and ML infrastructure.",
     category: "Let’s connect",
   },
+  knowledge: {
+    path: "/knowledge",
+    title: "Knowledge Base",
+    description: "Explore Burak Demirel’s projects, research, experience, and writing by topic, with source links and an Open Knowledge Format export.",
+    category: "Knowledge",
+  },
 } satisfies Record<string, SharePage>;
 
 export function projectSharePage(project: Project): SharePage {

@@ -60,6 +60,10 @@ export const projects: Project[] = [
     mobileHighlight: "intent-to-action · Pareto-aware control",
     links: [
       {
+        label: "Agentic AI for Intent Management and Control in Autonomous Communication Networks (IEEE Communications Magazine, accepted)",
+        url: "https://arxiv.org/abs/2611.31223",
+      },
+      {
         label: "From Intents to Actions: Agentic AI in Autonomous Networks (arXiv, 2026)",
         url: "https://arxiv.org/abs/2602.01271",
       },

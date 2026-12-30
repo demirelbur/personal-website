@@ -4,19 +4,37 @@ title: Agentic AI for Autonomous Networks
 description: Intent-driven agentic AI system that translates high-level network intents into optimization templates, preferences, and closed-loop control actions.
 resource: https://burakdemirel.dev/projects/agentic-ai-networks
 tags:
-  - LLMs
-  - Agentic AI
-  - Intent-Based Networking
-  - Multi-Objective RL
-  - Optimization
+  - llms
+  - agentic ai
+  - intent-based networking
+  - multi-objective rl
+  - optimization
+  - reinforcement learning
+  - communication networks
+  - control systems
 sources:
   - id: website
     resource: https://burakdemirel.dev/projects/agentic-ai-networks
     title: "Agentic AI for Autonomous Networks: project page"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: b6f2582019785ab93daa61d668f9f14f5f09305d4cd61122f6d9c09cb231c5d0
+  at: 2026-12-30T10:25:09.120Z
+x-burak-content-hash: 53a05416058acf01d14c2cf8203fdfef98c06d9b07ca58fba3b8c7239adf69cb
+x-burak-topics:
+  - Agentic AI
+  - Reinforcement learning
+  - Communication networks
+  - Control systems
+x-burak-deployment-status: Research architecture
+x-burak-related:
+  - /publications/journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks.md
+  - /publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks.md
+x-burak-reference-checks:
+  - resource: https://arxiv.org/abs/2611.31223
+    at: 2026-12-30
+    by: knowledge-source-audit/1.0
+    result: unavailable
+    scope: The research tool could not retrieve the abstract page. Acceptance wording is retained from the website; no independent publication-status verification is asserted.
 ---
 
 # Agentic AI for Autonomous Networks
@@ -87,6 +105,7 @@ I co-designed the intent-to-action architecture, including agent responsibilitie
 
 ## Links
 
+- [Agentic AI for Intent Management and Control in Autonomous Communication Networks (IEEE Communications Magazine, accepted)](https://arxiv.org/abs/2611.31223)
 - [From Intents to Actions: Agentic AI in Autonomous Networks (arXiv, 2026)](https://arxiv.org/abs/2602.01271)
 
 ## Related knowledge
@@ -94,3 +113,13 @@ I co-designed the intent-to-action architecture, including agent responsibilitie
 [Project author](../profile.md)
 
 [^website]: [Agentic AI for Autonomous Networks: project page](https://burakdemirel.dev/projects/agentic-ai-networks)
+
+## Deployment and evidence scope
+
+Research architecture. The case study describes the architecture and research contribution; it does not establish a commercial deployment.
+
+
+## Related entries
+
+- [Agentic AI for Intent Management and Control in Autonomous Communication Networks](/publications/journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks.md)
+- [From Intents to Actions: Agentic AI in Autonomous Networks](/publications/techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks.md)

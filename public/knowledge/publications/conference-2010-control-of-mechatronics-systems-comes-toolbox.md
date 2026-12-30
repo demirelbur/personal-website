@@ -1,23 +1,36 @@
 ---
-type: Publication
+type: Conference Paper
 title: "Control of Mechatronics Systems: COMES Toolbox"
 description: Interactive computer-aided toolbox for mechatronic control system design.
 resource: https://doi.org/10.1115/ESDA2010-24631
 tags:
   - conference
   - "2010"
-  - Mechatronics
-  - MATLAB toolbox
-  - Controller design
-  - GUI-based design
+  - mechatronics
+  - matlab toolbox
+  - controller design
+  - gui-based design
+  - control systems
+  - robotics and mechatronics
+  - software engineering
 sources:
   - id: website
     resource: https://burakdemirel.dev/research
     title: "Burak Demirel: research and publications"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: bfc8d3140ee67d5765b73ed55eb3a5fdfe9ea63ee27796149348fdfa65775972
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: 4e2d9f5634711578c9fe72024179714a78c860a61b2622f8b8b4350426f41e07
+x-burak-topics:
+  - Control systems
+  - Robotics and mechatronics
+  - Software engineering
+x-burak-publication-status: published
+x-burak-reference-checks: []
+x-burak-related: []
+x-burak-year: 2010
+x-burak-venue: ASME ESDA
+x-burak-authors: B. Demirel and L. Guvenç
 ---
 
 # Control of Mechatronics Systems: COMES Toolbox
@@ -41,3 +54,7 @@ Interactive computer-aided toolbox for mechatronic control system design.[^websi
 [Author profile](../profile.md)
 
 [^website]: [Burak Demirel: research and publications](https://burakdemirel.dev/research)
+
+## Publication status
+
+published.

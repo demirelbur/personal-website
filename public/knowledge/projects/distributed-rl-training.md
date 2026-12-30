@@ -4,21 +4,37 @@ title: High-Throughput Distributed RL Training System
 description: High-throughput distributed reinforcement learning system designed to scale experience generation and policy optimization across multi-node CPU/GPU infrastructure.
 resource: https://burakdemirel.dev/projects/distributed-rl-training
 tags:
-  - PyTorch
-  - PyTorch RPC
-  - ZeroMQ
-  - Redis
-  - LSF
-  - Slurm
-  - HPC
+  - pytorch
+  - pytorch rpc
+  - zeromq
+  - redis
+  - lsf
+  - slurm
+  - hpc
+  - reinforcement learning
+  - distributed systems
+  - production ml
 sources:
   - id: website
     resource: https://burakdemirel.dev/projects/distributed-rl-training
     title: "High-Throughput Distributed RL Training System: project page"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 9dfde6e286c9c1e5dd5c6d1a903458406b6b108941118e2ba07c09ec2d3a230f
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: 9c190c9902e38f50078cac7593ee601b266847aec542e4c892273d090eab8f49
+x-burak-topics:
+  - Reinforcement learning
+  - Distributed systems
+  - Production ML
+x-burak-deployment-status: Research and training platform
+x-burak-reference-checks:
+  - resource: https://arxiv.org/abs/2507.06602
+    at: 2026-12-30
+    by: knowledge-source-audit/1.0
+    result: matched
+    scope: Checked title, four authors, and the generalization/domain-randomization/distributed-training topic against the abstract page. This is not verification of the full case study or live-network impact claims.
+x-burak-related:
+  - /publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks.md
 ---
 
 # High-Throughput Distributed RL Training System
@@ -80,3 +96,12 @@ This system reduced experiment cycle time from weeks to hours, making large-scal
 [Project author](../profile.md)
 
 [^website]: [High-Throughput Distributed RL Training System: project page](https://burakdemirel.dev/projects/distributed-rl-training)
+
+## Deployment and evidence scope
+
+Research and training platform. The reported 20× training improvement is relative to the case study's single-node baseline.
+
+
+## Related entries
+
+- [Generalization in Reinforcement Learning for Radio Access Networks](/publications/journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks.md)

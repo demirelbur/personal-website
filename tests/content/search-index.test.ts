@@ -1,12 +1,38 @@
 // @vitest-environment node
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { buildSearchIndex, loadContent, INDEX_PATH, contentHash } from "@/scripts/search-data.mjs";
+import { buildSearchIndex, loadContent, INDEX_PATH, contentHash, chunkMarkdown } from "@/scripts/search-data.mjs";
 
 const content = loadContent();
 const records = buildSearchIndex(content);
 
 describe("generated search index", () => {
+  it("labels incomplete blog listings as excerpts without inventing OKF concept links", () => {
+    const excerpt = records.find((r) => r.url === "/blog/agentic-ai-networks");
+    expect(excerpt).toMatchObject({ knowledgeType: "Blog Post", contentStatus: "excerpt-only", conceptId: "" });
+    expect(excerpt.content).toContain("full post is not available");
+    expect(excerpt.knowledgeUrl).toBeUndefined();
+    const graph = records.filter((r) => r.url === "/blog/graph-state-machines-pydantic");
+    expect(graph.every((r) => r.knowledgeType === "Blog Post" && !r.topics.includes("Control systems"))).toBe(true);
+  });
+
+  it("carries provenance and domain status into runtime records and embedding freshness", () => {
+    const project = records.find((r) => r.id === "project-cinemind");
+    expect(project).toMatchObject({ conceptId: "projects/cinemind", deploymentStatus: expect.stringContaining("local development"),
+      knowledgeUrl: "/knowledge/projects/cinemind.md", topics: expect.arrayContaining(["Agentic AI"]) });
+    expect(project.provenance).toContainEqual(expect.objectContaining({ id: "owner-release-confirmation" }));
+    expect(contentHash({ ...project, deploymentStatus: "Changed status" })).not.toBe(contentHash(project));
+    expect(project.verified).toEqual([]);
+  });
+
+  it("preserves nearby section context and does not treat headings in fenced code as boundaries", () => {
+    const chunks = chunkMarkdown("## Design\n\nTyped nodes.\n\n### Implementation\n\n```python\n# example\nOddNode()\n```\n\n## Result\n\nEnds at one.");
+    expect(chunks).toHaveLength(1);
+    expect(chunks[0].heading).toContain("Design");
+    expect(chunks[0].content).toContain("OddNode()");
+    expect(chunks[0].content).toContain("Ends at one.");
+  });
+
   it("keeps the checked-in search data synchronized with the website", () => {
     expect(JSON.parse(readFileSync(INDEX_PATH, "utf8"))).toEqual(records);
   });

@@ -1,13 +1,12 @@
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { parseDocument, stringify } from "yaml";
+import { enrichConcepts } from "./knowledge-metadata.mjs";
 
 export const KNOWLEDGE_PATH = new URL("../public/knowledge/", import.meta.url);
 export const KNOWLEDGE_GENERATOR = "personal-website-okf/1.0";
 const siteUrl = "https://burakdemirel.dev";
 
-const slug = (value) => value.toLowerCase().normalize("NFKD")
-  .replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const absoluteUrl = (value) => new URL(value, siteUrl).href;
 const link = (label, url) => `[${label.replace(/([\\[\]])/g, "\\$1").replace(/\s+/g, " ")}](${encodeURI(url).replace(/%25(?=[a-f\d]{2})/gi, "%").replace(/[()]/g, (c) => c === "(" ? "%28" : "%29")})`;
 const section = (heading, text) => text ? `## ${heading}\n\n${text}` : "";
@@ -60,7 +59,8 @@ function contentHash(entry) {
     .replace(/https?:\/\/[^\s\]]+/g, "[URL]").replace(/\s+/g, " ").trim();
   const { type, title, description, tags } = entry.metadata;
   return createHash("sha256").update(JSON.stringify([
-    type, normalize(title), normalize(description), tags, normalize(entry.body),
+    type, normalize(title), normalize(description), tags, normalize(entry.body), normalize(entry.searchBody ?? ""),
+    entry.publicationStatus ?? null, entry.deploymentStatus ?? null, entry.publishedOn ?? null,
   ])).digest("hex");
 }
 
@@ -77,7 +77,7 @@ function concept(file, type, title, description, resource, tags, body, websiteSo
   };
 }
 
-function definitions(data) {
+export function buildKnowledgeConcepts(data) {
   const { profile, experience, education, projects, publications, book } = data;
   const about = source("/about", `About ${profile.name}`);
   const research = source("/research", `${profile.name}: research and publications`);
@@ -88,11 +88,11 @@ function definitions(data) {
         profile.bio,
         section("Website statistics", bullets([
           `${profile.stats.papers} publications`, `${profile.stats.patents} patents`, `${profile.stats.citations} citations`,
-        ]) + `\n\nThese are the figures reported on the ${link("homepage", `${siteUrl}/`)}; they are not live counters.`),
+        ]) + `\n\nThese are the figures reported on the ${link("homepage", `${siteUrl}/`)}; they are not live counters. ${data.knowledgeEvidence?.statistics.note ?? ""}`),
         section("Contact", link("Contact page", absoluteUrl("/contact"))),
         section("Related knowledge", link("Experience and education", "experience.md")),
       ), about),
-    concept("experience.md", "Professional Experience", "Experience and education",
+    concept("experience.md", "Experience and Education", "Experience and education",
       `${profile.name}'s professional roles and education as described on the website.`, absoluteUrl("/about"),
       ["experience", "education"], join(
         ...experience.map((job) => section(`${job.role} — ${job.company}`, join(
@@ -131,7 +131,8 @@ function definitions(data) {
       publication.link, ...Object.values(publication.links ?? {}),
     ].filter(publicUrl))];
     const directory = publication.type === "patent" ? "patents" : "publications";
-    result.push(concept(`${directory}/${publication.type}-${publication.year}-${slug(publication.title)}.md`,
+    if (!publication.id || !/^[a-z0-9-]+$/.test(publication.id)) throw new Error(`Missing or invalid stable publication ID: ${publication.title}`);
+    result.push(concept(`${directory}/${publication.id}.md`,
       publication.type === "patent" ? "Patent" : "Publication", publication.title,
       publication.summary, urls[0] ?? research.resource, [publication.type, String(publication.year), ...(publication.topics ?? [])], join(
         `**Authors:** ${publication.authors}\n\n**Venue:** ${publication.venue}\n\n**Year:** ${publication.year}`,
@@ -143,17 +144,38 @@ function definitions(data) {
       ), research));
   }
 
-  result.push(concept(`publications/book-${book.year}-${slug(book.title)}.md`, "Book", book.title,
+  result.push(concept(`publications/${book.id}.md`, "Book", book.title,
     book.summary, book.link, book.topics ?? [], join(
       `**Authors:** ${book.authors}\n\n**Publisher:** ${book.publisher}\n\n**Year:** ${book.year}\n\n**ISBN:** ${book.isbn}\n\n**Pages:** ${book.pages}`,
       section("Links", link("Publisher page", book.link)),
     ), research));
-  return result;
+  const bookEntry = result.at(-1);
+  bookEntry.section = "Book";
+  bookEntry.publicationStatus = "published";
+  bookEntry.year = book.year;
+  bookEntry.venue = book.publisher;
+  bookEntry.authors = book.authors;
+  bookEntry.references = [book.link];
+  bookEntry.searchBody = `${bookEntry.body}\n\n${book.description ?? ""}`;
+  for (const post of data.posts ?? []) {
+    if (!post.body?.trim()) continue;
+    const url = absoluteUrl(`/blog/${post.slug}`);
+    const body = post.body.replace(/\]\(\/(?!\/)([^)]+)\)/g, (_, target) => `](${absoluteUrl(`/${target}`)})`);
+    const entry = concept(`writing/${post.slug}.md`, "Blog Post", post.title, post.excerpt, url, ["blog"],
+      join(`**Published:** ${post.date}`, body,
+        post.repoUrl && section("Source code", link("Repository", post.repoUrl))), source(url, `${post.title}: blog post`));
+    entry.section = "Blog";
+    entry.publicationStatus = "published";
+    entry.publishedOn = post.date;
+    entry.references = [...new Set([post.repoUrl, ...[...body.matchAll(/(?<!!)\[[^\]]*\]\((https?:[^)]+)\)/g)].map((match) => match[1])].filter(Boolean))];
+    result.push(entry);
+  }
+  return enrichConcepts(result, data);
 }
 
 export function buildKnowledgeBundle(data, previous = new Map(), now = new Date().toISOString()) {
   const files = new Map(previous);
-  const concepts = definitions(data);
+  const concepts = buildKnowledgeConcepts(data);
   const names = new Set(concepts.map((entry) => entry.file));
   if (names.size !== concepts.length) throw new Error("Duplicate OKF concept paths");
 
@@ -165,7 +187,11 @@ export function buildKnowledgeBundle(data, previous = new Map(), now = new Date(
     const old = parseKnowledge(previous.get(entry.file) ?? "").metadata;
     const hash = contentHash(entry);
     const generatedAt = old["x-burak-content-hash"] === hash && old.generated?.at ? old.generated.at : now;
-    const metadata = mergeMetadata(old, {
+    const preserved = { ...old };
+    for (const key of ["publication-status", "deployment-status", "year", "published-on", "venue", "authors"]) {
+      if (!Object.hasOwn(entry.metadata, `x-burak-${key}`)) delete preserved[`x-burak-${key}`];
+    }
+    const metadata = mergeMetadata(preserved, {
       ...entry.metadata, generated: { by: KNOWLEDGE_GENERATOR, at: generatedAt }, "x-burak-content-hash": hash,
     });
     files.set(entry.file, serializeKnowledge(metadata, entry.body));
@@ -177,11 +203,15 @@ export function buildKnowledgeBundle(data, previous = new Map(), now = new Date(
     description: "Public profile, professional experience, projects, publications, and patents. Use this bundle for questions about Burak Demirel's work.",
     ...parseKnowledge(previous.get("index.md") ?? "").metadata,
   };
+  if (rootMetadata.description === "Public profile, professional experience, projects, publications, and patents. Use this bundle for questions about Burak Demirel's work.") {
+    rootMetadata.description = "Public profile, experience and education, projects, publications, patents, book, and completed blog posts. Use this bundle for questions about Burak Demirel's work.";
+  }
   const groups = [
     ["Profile", concepts.filter((entry) => !entry.file.includes("/"))],
     ["Projects", concepts.filter((entry) => entry.file.startsWith("projects/"))],
     ["Publications and book", concepts.filter((entry) => entry.file.startsWith("publications/"))],
     ["Patents", concepts.filter((entry) => entry.file.startsWith("patents/"))],
+    ["Writing", concepts.filter((entry) => entry.file.startsWith("writing/"))],
   ];
   files.set("index.md", serializeKnowledge(rootMetadata, join(
     `# ${data.profile.name} — public knowledge`,

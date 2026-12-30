@@ -31,7 +31,7 @@ describe("AskAIPanel", () => {
       json: () =>
         Promise.resolve({
           answer: "Burak works on RL systems.",
-          sources: [{ title: "RL Project", section: "Projects", url: "/projects/rl" }],
+          sources: [{ title: "RL Project", section: "Projects", url: "/projects/rl", excerpt: "A distributed RL training system." }],
         }),
     });
 
@@ -47,6 +47,7 @@ describe("AskAIPanel", () => {
       expect(screen.getByText("Burak works on RL systems.")).toBeInTheDocument();
     });
     expect(screen.getByText("RL Project")).toBeInTheDocument();
+    expect(screen.getByText("A distributed RL training system.")).toBeInTheDocument();
   });
 
   it("prevents double submit via loading guard", async () => {
@@ -183,12 +184,12 @@ describe("AskAIPanel", () => {
   it.each(["Escape", "Close", "shortcut"])("restores focus to Ask AI after %s", async (method) => {
     const user = userEvent.setup();
     render(<Navbar />);
-    const trigger = screen.getByRole("button", { name: "Ask AI", exact: true });
+    const trigger = screen.getByRole("button", { name: "Ask AI" });
     await user.click(trigger);
     expect(screen.getByRole("textbox", { name: "Your question" })).toHaveFocus();
 
     if (method === "Close") {
-      await user.click(screen.getByRole("button", { name: "Close", exact: true }));
+      await user.click(screen.getByRole("button", { name: "Close" }));
     } else if (method === "shortcut") {
       await user.keyboard("{Control>}i{/Control}");
     } else {
@@ -215,7 +216,7 @@ describe("AskAIPanel", () => {
     vi.useFakeTimers();
     try {
       render(<Navbar />);
-      const trigger = screen.getByRole("button", { name: "Ask AI", exact: true });
+      const trigger = screen.getByRole("button", { name: "Ask AI" });
       trigger.focus();
       fireEvent.click(trigger);
       fireEvent.keyDown(window, { key: "Escape" });

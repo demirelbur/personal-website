@@ -8,6 +8,9 @@ export interface PublicationLinks {
 }
 
 export interface Publication {
+  /** Stable identifier: keep this value when correcting a title, year, or venue. */
+  id: string;
+  publicationStatus?: "accepted" | "published" | "preprint" | "listed";
   title: string;
   authors: string;
   venue: string;
@@ -31,6 +34,8 @@ export interface Publication {
 export const publications: Publication[] = [
   // --- Journals ---
   {
+    id: "journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+    publicationStatus: "accepted",
     title:
       "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
     authors: "B. Demirel, Y. Wang, and P. Soldati",
@@ -60,6 +65,7 @@ export const publications: Publication[] = [
 }`,
   },
   {
+    id: "journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks",
     title: "Generalization in Reinforcement Learning for Radio Access Networks",
     authors: "B. Demirel, Y. Wang, C. Tatino, and P. Soldati",
     venue: "IEEE Transactions on Machine Learning in Communications and Networking",
@@ -88,6 +94,7 @@ export const publications: Publication[] = [
   doi={10.1109/TMLCN.2026.3655335}}`,
   },
   {
+    id: "journal-2025-design-principles-for-model-generalization-and-scalable-ai-integration-in-radio-access-networks",
     title:
       "Design Principles for Model Generalization and Scalable AI Integration in Radio Access Networks",
     authors:
@@ -116,6 +123,7 @@ export const publications: Publication[] = [
   doi={10.1109/MCOM.001.2300812}}`,
   },
   {
+    id: "journal-2019-tradeoffs-in-stochastic-event-triggered-control",
     title: "Tradeoffs in Stochastic Event-Triggered Control",
     authors: "B. Demirel, A. S. Leong, V. Gupta and D. E. Quevedo",
     venue: "IEEE Transactions on Automatic Control",
@@ -144,6 +152,7 @@ export const publications: Publication[] = [
 `,
   },
   {
+    id: "journal-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling",
     title:
       "DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling",
     authors: "B. Demirel, A. Ramaswamy, D. E. Quevedo and H. Karl",
@@ -173,6 +182,7 @@ export const publications: Publication[] = [
 `,
   },
   {
+    id: "journal-2018-optimal-control-of-linear-systems-with-limited-control-actions-threshold-based-event-triggered-control",
     title:
       "Optimal Control of Linear Systems with Limited Control Actions: Threshold-Based Event-Triggered Control",
     authors: "B. Demirel, E. Ghadimi, D. E. Quevedo and M. Johansson",
@@ -202,6 +212,7 @@ export const publications: Publication[] = [
 `,
   },
   {
+    id: "journal-2017-on-the-trade-off-between-communication-and-control-cost-in-event-triggered-dead-beat-control",
     title:
       "On the Trade-Off Between Communication and Control Cost in Event-Triggered Dead-Beat Control",
     authors: "B. Demirel, V. Gupta, D. E. Quevedo and M. Johansson",
@@ -231,6 +242,7 @@ export const publications: Publication[] = [
 `,
   },
   {
+    id: "journal-2014-modular-design-of-jointly-optimal-controllers-and-forwarding-policies-for-wireless-control",
     title:
       "Modular Design of Jointly Optimal Controllers and Forwarding Policies for Wireless Control",
     authors: "B. Demirel, Z. Zou, P. Soldati and M. Johansson",
@@ -260,6 +272,7 @@ export const publications: Publication[] = [
 `,
   },
   {
+    id: "journal-2013-deterministic-and-stochastic-approaches-to-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
     title:
       "Deterministic and Stochastic Approaches to Supervisory Control Design for Networked Systems with Time-varying Communication Delays",
     authors: "B. Demirel, C. Briat and M. Johansson",
@@ -279,6 +292,7 @@ export const publications: Publication[] = [
     // bibtex: ``,
   },
   {
+    id: "journal-2010-semicompliant-force-generator-mechanism-design-for-a-required-impact-and-contact-forces",
     title:
       "Semicompliant Force Generator Mechanism Design for a Required Impact and Contact Forces",
     authors: "B. Demirel, M. T. Emirler, U. Sonmez and A. Yorukoglu",
@@ -297,6 +311,7 @@ export const publications: Publication[] = [
     // bibtex: ``,
   },
   {
+    id: "journal-2010-parameter-space-design-of-repetitive-controllers-for-satisfying-a-robust-performance-requirement",
     title:
       "Parameter Space Design of Repetitive Controllers for Satisfying a Robust Performance Requirement",
     authors: "B. Demirel and L. Guvenç",
@@ -328,6 +343,7 @@ export const publications: Publication[] = [
 
   // --- Preprints & Tech Reports ---
   {
+    id: "techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
     title:
       "When AI Has No Time to Think: Real-Time Inference in Radio Access Networks",
     authors: "P. Soldati, C. Tatino, B. Demirel, J. Wszolek, and C. Padala",
@@ -349,6 +365,8 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+    publicationStatus: "preprint",
     title: "From Intents to Actions: Agentic AI in Autonomous Networks",
     authors: "B. Demirel, P. Soldati, and Y. Wang",
     venue: "arXiv",
@@ -371,6 +389,7 @@ export const publications: Publication[] = [
     `,
   },
   {
+    id: "techreport-2023-approaching-ai-native-rans-through-generalization-and-scalability-of-learning",
     title:
       "Approaching AI-Native RANs through Generalization and Scalability of Learning",
     authors:
@@ -401,6 +420,7 @@ export const publications: Publication[] = [
 
   // --- Conference Publications ---
   {
+    id: "conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
     title:
       "Practical Policy Distillation for Reinforcement Learning in Radio Access Networks",
     authors: "S. Khosravi, B. Demirel, L. Zhou, J. Rasines and P. Soldati",
@@ -428,6 +448,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2021-application-of-monte-carlo-tree-search-in-periodic-schedule-design-for-networked-control-systems",
     title:
       "Application of Monte Carlo Tree Search in Periodic Schedule Design for Networked Control Systems",
     authors: "B. Demirel and A. Aytekin",
@@ -456,6 +477,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2018-deepcas-a-deep-reinforcement-learning-algorithm-for-control-aware-scheduling",
     title:
       "DeepCAS: A Deep Reinforcement Learning Algorithm for Control-Aware Scheduling",
     authors: "B. Demirel, A. Ramaswamy, D. E. Quevedo and H. Karl",
@@ -484,6 +506,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2017-sparsity-promoting-iterative-learning-control-for-resource-constrained-control-systems",
     title:
       "Sparsity-Promoting Iterative Learning Control for Resource-Constrained Control Systems",
     authors: "B. Demirel, E. Ghadimi and D. E. Quevedo",
@@ -512,6 +535,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2017-performance-analysis-of-event-triggered-control-systems-with-a-probabilistic-triggering-mechanism-the-scalar-case",
     title:
       "Performance Analysis of Event-Triggered Control Systems with a Probabilistic Triggering Mechanism: The Scalar Case",
     authors: "B. Demirel, A. S. Leong and D. E. Quevedo",
@@ -539,6 +563,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2016-threshold-optimization-of-event-triggered-multi-loop-control-systems",
     title:
       "Threshold Optimization of Event-Triggered Multi-Loop Control Systems",
     authors: "B. Demirel, V. Gupta, D. E. Quevedo and M. Johansson",
@@ -565,6 +590,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2015-stability-analysis-of-discrete-time-linear-systems-with-unbounded-stochastic-delays",
     title:
       "Stability Analysis of Discrete-Time Linear Systems with Unbounded Stochastic Delays",
     authors:
@@ -593,6 +619,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2015-to-wait-or-to-drop-on-the-optimal-number-of-re-transmissions-in-wireless-control",
     title:
       "To Wait or To Drop: On the Optimal Number of Re-transmissions in Wireless Control",
     authors: "B. Demirel, A. Aytekin, D. E. Quevedo and M. Johansson",
@@ -620,6 +647,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2013-on-the-trade-off-between-control-performance-and-communication-cost-for-event-triggered-control-over-lossy-networks",
     title:
       "On the Trade-Off Between Control Performance and Communication Cost for Event-Triggered Control over Lossy Networks",
     authors: "B. Demirel, V. Gupta and M. Johansson",
@@ -647,6 +675,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2012-minimum-energy-packet-forwarding-policies-for-guaranteed-lqg-performance-in-wireless-control-systems",
     title:
       "Minimum-Energy Packet Forwarding Policies for Guaranteed LQG Performance in Wireless Control Systems",
     authors: "Z. Zou, B. Demirel and M. Johansson",
@@ -674,6 +703,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2012-supervisory-control-design-for-networked-systems-with-time-varying-communication-delays",
     title:
       "Supervisory Control Design for Networked Systems with Time-Varying Communication Delays",
     authors: "B. Demirel, C. Briat and M. Johansson",
@@ -701,6 +731,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2011-modular-co-design-of-controllers-and-transmission-schedules-in-wirelesshart",
     title:
       "Modular Co-design of Controllers and Transmission Schedules in WirelessHART",
     authors: "B. Demirel, Z. Zou, P. Soldati and M. Johansson",
@@ -727,6 +758,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2010-control-of-mechatronics-systems-comes-toolbox",
     title: "Control of Mechatronics Systems: COMES Toolbox",
     authors: "B. Demirel and L. Guvenç",
     venue: "ASME ESDA",
@@ -754,6 +786,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2010-fast-afm-scanning-with-parameter-space-based-robust-repetitive-control-designed-using-the-comes-toolbox",
     title:
       "Fast AFM Scanning with Parameter Space Based Robust Repetitive Control Designed Using the COMES Toolbox",
     authors: "S. Necipoglu, B. Demirel and L. Guvenç",
@@ -782,6 +815,7 @@ export const publications: Publication[] = [
     }`,
   },
   {
+    id: "conference-2008-compliant-impact-generator-for-required-impact-and-contact-force",
     title:
       "Compliant Impact Generator for Required Impact and Contact Force",
     authors:
@@ -813,6 +847,7 @@ export const publications: Publication[] = [
 
   // --- Patents ---
   {
+    id: "patent-2025-joint-training-of-first-and-second-ai-models",
     title: "Joint training of first and second AI models",
     authors: "P. Soldati and B. Demirel",
     venue: "US Patent Application",
@@ -823,6 +858,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2025-method-for-distributed-exploration-for-multi-objective-rl-in-radio-access-networks",
     title:
       "Method for distributed exploration for multi-objective RL in radio access networks",
     authors: "P. Soldati and B. Demirel",
@@ -834,6 +870,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2023-methods-for-ai-driven-optimization-of-intents-and-resource-utilization",
     title:
       "Methods for AI-driven optimization of intents and resource utilization",
     authors: "P. Soldati, E. Ghadimi, and B. Demirel",
@@ -845,6 +882,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2023-methods-for-generalizing-ai-design-in-communication-systems",
     title: "Methods for generalizing AI design in communication systems",
     authors: "P. Soldati, E. Ghadimi, and B. Demirel",
     venue: "US Patent Application",
@@ -855,6 +893,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2023-management-of-delivery-of-power-to-a-radio-head",
     title: "Management of delivery of power to a radio head",
     authors:
       "H. S. Ghadikolaei, L. Eleftheriadis, R. Inam, B. Demirel, Z. Ghebretensae, E. Sanders",
@@ -866,6 +905,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2023-allocating-computing-tasks-to-radio-network-nodes",
     title: "Allocating computing tasks to radio network nodes",
     authors:
       "H. S. Ghadikolaei, L. Eleftheriadis, B. Demirel, A. Azari, Z. Ghebretensae",
@@ -877,6 +917,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2022-inter-node-exchange-of-link-adaptation-assistance-information",
     title: "Inter-node exchange of link adaptation assistance information",
     authors: "P. Soldati, E. Ghadimi, Yu Wang, and B. Demirel",
     venue: "WO2022229181",
@@ -887,6 +928,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2022-method-for-transmitting-link-adaptation-state-information-in-telecommunication-networks",
     title:
       "Method for transmitting link adaptation state information in telecommunication networks",
     authors: "P. Soldati, E. Ghadimi, Yu Wang, and B. Demirel",
@@ -898,6 +940,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2022-method-for-user-device-assisted-link-adaptation-in-communication-networks",
     title:
       "Method for user device assisted link adaptation in communication networks",
     authors:
@@ -910,6 +953,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2021-verifying-an-action-proposed-by-a-reinforcement-learning-model",
     title: "Verifying an action proposed by a reinforcement learning model",
     authors: "J. Jeong, B. Demirel, H. Tated, and W. Hu",
     venue: "WO2022248040",
@@ -920,6 +964,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2021-determining-whether-a-device-can-perform-an-action",
     title: "Determining whether a device can perform an action",
     authors:
       "K. Cyras, M. Daoutis, A. Pradeep Mujumdar, A. Kattepur, and B. Demirel",
@@ -931,6 +976,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2020-reinforced-federated-learning-utilizing-multiple-specialized-machine-learning-agents",
     title:
       "Reinforced federated learning utilizing multiple specialized machine learning agents",
     authors:
@@ -943,6 +989,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2020-controlling-communications-from-content-server-to-end-device",
     title: "Controlling communications from content server to end device",
     authors: "S. Içkin, T. Kvernvik, R. Inam, and B. Demirel",
     venue: "WO2021239250",
@@ -953,6 +1000,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2020-method-and-control-arrangement-for-controlling-the-movement-of-an-autonomous-vehicle",
     title:
       "Method and control arrangement for controlling the movement of an autonomous vehicle",
     authors: "B. Demirel, P. Valenzua, P. Lima, and T. Nyberg",
@@ -964,6 +1012,7 @@ export const publications: Publication[] = [
     type: "patent",
   },
   {
+    id: "patent-2019-method-and-control-unit-for-determining-an-oscillatory-behavior-of-a-vehicle",
     title:
       "Method and control unit for determining an oscillatory behavior of a vehicle",
     authors:
@@ -978,6 +1027,7 @@ export const publications: Publication[] = [
 ];
 
 export const book = {
+  id: "book-2017-control-of-mechatronic-systems",
   title: "Control of Mechatronic Systems",
   authors: "L. Guvenç, B. A. Guvenç, B. Demirel and M. T. Emirler",
   publisher: "IET Books",

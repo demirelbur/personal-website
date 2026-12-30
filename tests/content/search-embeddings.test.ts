@@ -23,7 +23,7 @@ describe("search embedding generation", () => {
       { index: 1, embedding: [0, 1] }, { index: 0, embedding: [1, 0] },
     ] })));
     const result = await generateEmbeddings([record, second], { records: [] }, { apiKey: "test", model, fetcher });
-    expect(result.records.map((r) => r.embedding)).toEqual([[1, 0], [0, 1]]);
+    expect(result.records.map((r: { embedding: number[] }) => r.embedding)).toEqual([[1, 0], [0, 1]]);
   });
 
   it("refreshes a cache made with another model", async () => {

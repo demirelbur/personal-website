@@ -7,6 +7,7 @@ interface Source {
   title: string;
   section: string;
   url: string;
+  excerpt?: string;
 }
 
 interface Message {
@@ -405,6 +406,11 @@ export function AskAIPanel({
                             <p className="text-[10px] text-text-muted">
                               {source.section}
                             </p>
+                            {source.excerpt && (
+                              <blockquote className="mt-2 border-l-2 border-accent/40 pl-2 text-xs leading-relaxed whitespace-pre-wrap text-text-secondary">
+                                {source.excerpt}
+                              </blockquote>
+                            )}
                           </a>
                         ))}
                       </div>

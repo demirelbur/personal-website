@@ -4,18 +4,34 @@ title: Control of Mechatronic Systems
 description: Comprehensive treatment of modeling, analysis, and control design for mechatronic systems.
 resource: https://digital-library.theiet.org/doi/book/10.1049/pbce104e
 tags:
-  - Mechatronics
-  - Robust control
-  - Motion control
-  - Automotive systems
+  - mechatronics
+  - robust control
+  - motion control
+  - automotive systems
+  - control systems
+  - robotics and mechatronics
 sources:
   - id: website
     resource: https://burakdemirel.dev/research
     title: "Burak Demirel: research and publications"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 7a02f568c3c5812e463c9af3d7ff0bcd699afb9bd7fff4a93b88ac80c561e837
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: 04f8febb5f905c3a2ed9c39e50c2671ab380d2e3ba1182622f21d94b9a306810
+x-burak-topics:
+  - Control systems
+  - Robotics and mechatronics
+x-burak-reference-checks:
+  - resource: https://digital-library.theiet.org/doi/book/10.1049/pbce104e
+    at: 2026-12-30
+    by: knowledge-source-audit/1.0
+    result: unavailable
+    scope: The research tool could not retrieve the publisher page. Bibliographic fields remain sourced to the website.
+x-burak-related: []
+x-burak-publication-status: published
+x-burak-year: 2017
+x-burak-venue: IET Books
+x-burak-authors: L. Guvenç, B. A. Guvenç, B. Demirel and M. T. Emirler
 ---
 
 # Control of Mechatronic Systems

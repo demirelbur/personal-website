@@ -26,6 +26,7 @@ const sitemap = await get("/sitemap.xml");
 assert.equal(sitemap.status, 200, "Sitemap must load");
 const locations = [...documentOf(sitemap.body, "text/xml").querySelectorAll("url > loc")].map((node) => new URL(node.textContent));
 assert.ok(locations.length, "Sitemap must contain pages");
+assert.ok(locations.some((url) => url.pathname === "/knowledge"), "Sitemap includes the readable knowledge page");
 assert.equal(new Set(locations.map((url) => url.href)).size, locations.length, "Sitemap URLs must be unique");
 const origin = locations[0].origin;
 const links = new Set();
@@ -37,7 +38,10 @@ for (const canonical of locations) {
   const response = await get(path);
   assert.equal(response.status, 200, `${path}: page must load`);
   const doc = documentOf(response.body);
-  assert.ok(doc.querySelector('footer a[href="/knowledge/index.md"]'), `${path}: OKF footer link`);
+  assert.ok(doc.querySelector('footer a[href="/knowledge"]'), `${path}: readable knowledge page link`);
+  if (path === "/knowledge") {
+    assert.ok(doc.querySelector('main a[href="/knowledge/index.md"]'), "Knowledge Base links to the OKF index");
+  }
   const meta = (name) => doc.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.content;
   assert.equal(doc.querySelectorAll('link[rel="canonical"]').length, 1, `${path}: exactly one canonical`);
   assert.equal(new URL(doc.querySelector('link[rel="canonical"]')?.href).href, canonical.href, `${path}: canonical URL`);

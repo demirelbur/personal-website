@@ -7,7 +7,10 @@ tags:
   - profile
   - machine learning
   - reinforcement learning
-  - agentic AI
+  - agentic ai
+  - control systems
+  - distributed systems
+  - production ml
 sources:
   - id: website
     resource: https://burakdemirel.dev/about
@@ -17,8 +20,16 @@ sources:
     title: "Burak Demirel: homepage"
 generated:
   by: personal-website-okf/1.0
-  at: 2026-12-30T08:09:20.435Z
-x-burak-content-hash: 3a741f0b65f62218b3b047a043b843b860464d7ec4a53308c9e3a9f5ad2b30b9
+  at: 2026-12-30T09:28:15.273Z
+x-burak-content-hash: 7154a188efe679ed9217480f50d61dcac0463cb1f7c7011db9badca0b89c2374
+x-burak-topics:
+  - Reinforcement learning
+  - Agentic AI
+  - Control systems
+  - Distributed systems
+  - Production ML
+x-burak-reference-checks: []
+x-burak-related: []
 ---
 
 # Burak Demirel
@@ -69,7 +80,7 @@ My favorite problems are the ones where machine learning, systems engineering, a
 - 15+ patents
 - 750+ citations
 
-These are the figures reported on the [homepage](https://burakdemirel.dev/); they are not live counters.[^homepage]
+These are the figures reported on the [homepage](https://burakdemirel.dev/); they are not live counters.[^homepage] 750+ citations is the figure shown on the website, observed on 2026-12-30. An exact live citation count and the date of the underlying Scholar measurement are not available.
 
 ## Contact
 

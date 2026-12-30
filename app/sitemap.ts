@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/research`, priority: 0.8 },
     { url: `${siteUrl}/blog`, priority: 0.7 },
     { url: `${siteUrl}/contact`, priority: 0.6 },
+    { url: `${siteUrl}/knowledge`, priority: 0.6 },
   ];
 
   const projectPages = projects.map((project) => ({
