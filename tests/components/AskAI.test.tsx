@@ -80,6 +80,62 @@ describe("AskAIPanel", () => {
     await waitFor(() => expect(screen.getByText("done")).toBeInTheDocument());
   });
 
+  it("renders project headings, recorded status, and keyboard-accessible claim citations", async () => {
+    const user = userEvent.setup();
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        mode: "answer",
+        answer: "Legacy plain-text answer should not also be rendered.",
+        parts: [
+          { title: "CineMind", text: "Turns movie preferences into recommendations.",
+            recorded_status: "Live application; pgvector version remains local development", source_numbers: [1] },
+          { title: "Distributed RL", text: "Scales actors and learners independently.",
+            recorded_status: "Research and training platform", source_numbers: [2] },
+        ],
+        sources: [
+          { title: "CineMind", section: "Projects", url: "/projects/cinemind", excerpt: "Original CineMind passage." },
+          { title: "Distributed RL", section: "Projects", url: "/projects/distributed-rl-training", excerpt: "Original RL passage." },
+        ],
+      }),
+    });
+    renderPanel();
+    await user.type(screen.getByRole("textbox"), "List projects{Enter}");
+    expect(await screen.findByRole("heading", { name: "CineMind", level: 3 })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Distributed RL", level: 3 })).toBeVisible();
+    expect(screen.getByText("Listed status: Live application; pgvector version remains local development")).toBeVisible();
+    expect(screen.queryByText("Legacy plain-text answer should not also be rendered.")).not.toBeInTheDocument();
+
+    const citation = screen.getByRole("link", { name: "Source 2: Distributed RL" });
+    const target = document.getElementById(citation.getAttribute("href")!.slice(1))!;
+    expect(target).toHaveAttribute("href", "/projects/distributed-rl-training");
+    citation.focus();
+    await user.keyboard("{Enter}");
+    expect(target).toHaveFocus();
+    expect(target).toHaveTextContent("Original RL passage.");
+  });
+
+  it("keeps citation targets local to each answer and ignores out-of-range references", async () => {
+    const user = userEvent.setup();
+    const data = {
+      answer: "A supported answer.", mode: "answer",
+      parts: [{ text: "A supported answer.", source_numbers: [1, 0, 9] }],
+      sources: [{ title: "CineMind", section: "Projects", url: "/projects/cinemind" }],
+    };
+    mockFetch.mockResolvedValue({ ok: true, json: async () => data });
+    renderPanel();
+    await user.type(screen.getByRole("textbox"), "First question{Enter}");
+    await screen.findByRole("link", { name: "Source 1: CineMind" });
+    await user.type(screen.getByRole("textbox"), "Second question{Enter}");
+    await waitFor(() => expect(screen.getAllByRole("link", { name: "Source 1: CineMind" })).toHaveLength(2));
+    const citations = screen.getAllByRole("link", { name: "Source 1: CineMind" });
+    expect(citations[0].getAttribute("href")).not.toBe(citations[1].getAttribute("href"));
+    expect(screen.queryByRole("link", { name: /Source 9:/ })).not.toBeInTheDocument();
+    const target = document.getElementById(citations[1].getAttribute("href")!.slice(1))!;
+    await user.click(citations[1]);
+    expect(target).toHaveFocus();
+  });
+
   it("labels fallback excerpts as search results rather than an AI answer's citations", async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,

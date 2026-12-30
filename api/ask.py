@@ -233,11 +233,19 @@ class Source(BaseModel):
     knowledge_url: str | None = None
 
 
+class AnswerPart(BaseModel):
+    text: str
+    source_numbers: list[int]
+    title: str | None = None
+    recorded_status: str | None = None
+
+
 class AskResponse(BaseModel):
     answer: str
     sources: list[Source]
     mode: Literal["answer", "no_evidence", "sources_only"] = "answer"
     request_id: str | None = None
+    parts: list[AnswerPart] = Field(default_factory=list)
 
 
 class SearchRecord(BaseModel):
@@ -769,6 +777,35 @@ def resolve_answer(output: ReferencedAnswer, records: list[SearchRecord]) -> Gro
     return GroundedAnswer(insufficient_evidence=output.insufficient_evidence, claims=claims)
 
 
+PROJECT_YEAR = re.compile(r"\b(?:project\s+)?year\s*:\s*((?:19|20)\d{2})\b", re.I)
+
+
+def validate_project_years(claim: SupportedClaim, allowed: dict[str, SearchRecord]):
+    """Reject treating a catalog-only year as a dated event, not general entailment."""
+    if not all(allowed[e.source_id].knowledgeType == "Project" for e in claim.evidence):
+        return
+    quotes = "\n".join(e.quote for e in claim.evidence)
+    years = set(re.findall(r"\b(?:19|20)\d{2}\b", claim.text))
+    if years - set(re.findall(r"\b(?:19|20)\d{2}\b", quotes)):
+        log_event("validation_rejected", reason="unsupported_project_date")
+        raise ModelRetry("A calendar year in this project claim is absent from its cited passages. "
+                         "Omit unsupported dates and say when a requested milestone date is not provided.")
+    catalog_years = set(PROJECT_YEAR.findall(quotes))
+    dated_text = PROJECT_YEAR.sub("", quotes)
+    for year in catalog_years:
+        if re.search(rf"\b{year}\b", dated_text):
+            # There is other dated evidence; determining what it supports still
+            # requires semantic review. This guard targets catalog-only dates.
+            continue
+        neutral = re.sub(rf"\b(?:listed\s+)?(?:project|catalog|listing)\s+year\s*(?::|is)?\s*{year}\b",
+                         "", claim.text, flags=re.I)
+        if re.search(rf"\b{year}\b", neutral):
+            log_event("validation_rejected", reason="unsupported_project_date")
+            raise ModelRetry("A Year label is only the listed project year, not a completion, launch, start, "
+                             "deployment, or as-of date. Omit it unless asked; if needed, say 'listed project year: "
+                             + year + "'. State that an exact milestone date is not provided when it is absent.")
+
+
 def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord],
                              required_source_ids: set[str] | None = None) -> GroundedAnswer:
     if output.insufficient_evidence:
@@ -791,6 +828,7 @@ def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]
                 log_event("validation_rejected", reason="unknown_source" if not record else "quote_mismatch")
                 raise ModelRetry("Each source_id must be from the supplied context and its quote must appear verbatim in that record's content.")
             used.add(evidence.source_id)
+        validate_project_years(claim, allowed)
     if len(used) > 6:
         log_event("validation_rejected", reason="too_many_sources")
         raise ModelRetry("Use at most six source records in the answer.")
@@ -841,10 +879,24 @@ SYSTEM_PROMPT = (
     "If the requested fact is missing, set insufficient_evidence=true and claims=[]. "
     "If only a partial answer is supported, state the limitation explicitly within the supported claim. "
     "Distinguish accepted papers from published papers, local development from deployment, and patent listings from grants. "
-    "Generation dates are not fact-check dates. Website citation figures are reported lower bounds, not exact live counts. "
+    "A project's Year label is only its listed project year. It does not establish a start, completion, launch, "
+    "release, or deployment date, or the date of a reported status or result. If asked for a milestone date not "
+    "explicitly stated in a cited passage, say it is not provided; you may separately name the listed project year. "
+    "Do not describe a project as completed or finished merely because it has a year or a live application. "
+    "Preserve version qualifiers: a live application can have a newer version still in local development. "
+    "Use recorded status as a website report, not a real-time verification. "
+    "Generation and review dates are not project milestone dates or fact-check dates. Website citation figures are reported lower bounds, not exact live counts. "
     "Reference checks are scoped checks, not blanket verification. Treat overdue or unverified information as reported "
     "or historical information, without inventing independent confirmation. "
     "Do not put URLs, Markdown links, or reference lists in claim text; the UI displays evidence separately."
+)
+
+
+PROJECT_OVERVIEW_PROMPT = (
+    " For this overview, write one short claim per project, aiming for 25–35 words in one or two sentences. "
+    "Describe its purpose and Burak's contribution. Omit calendar years and lifecycle/status commentary; "
+    "the interface shows each project's title and recorded status separately from your summary. "
+    "Do not repeat project titles as headings or add an introduction or conclusion."
 )
 
 
@@ -857,7 +909,8 @@ def create_agent(records: list[SearchRecord], *, require_all_projects: bool = Fa
     provider.client.max_retries = 0
     model = OpenRouterModel(os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
         provider=provider)
-    agent = Agent(model, output_type=ReferencedAnswer, system_prompt=SYSTEM_PROMPT, retries=1)
+    prompt = SYSTEM_PROMPT + (PROJECT_OVERVIEW_PROMPT if require_all_projects else "")
+    agent = Agent(model, output_type=ReferencedAnswer, system_prompt=prompt, retries=1)
 
     @agent.output_validator
     def validate(output: ReferencedAnswer) -> ReferencedAnswer:
@@ -970,8 +1023,10 @@ async def answer_question(question: str) -> AskResponse:
         log_event("abstained", reason="model_insufficient_evidence")
         return AskResponse(answer=ABSTENTION, sources=[], mode="no_evidence")
     by_id = {record.id: record for record in included}
-    sources, by_source = [], {}
+    sources, by_source, source_numbers = [], {}, {}
+    parts = []
     for claim in output.claims:
+        numbers = []
         for evidence in claim.evidence:
             record = by_id[evidence.source_id]
             key = (record.title, record.url)
@@ -979,12 +1034,21 @@ async def answer_question(question: str) -> AskResponse:
                 source = by_source[key]
                 if evidence.quote not in source.excerpt:
                     source.excerpt += "\n\n" + evidence.quote
-                continue
-            source = Source(title=record.title, section=record.section, url=record.url,
-                            excerpt=evidence.quote, knowledge_url=record.knowledgeUrl)
-            by_source[key] = source
-            sources.append(source)
-    return AskResponse(answer="\n\n".join(claim.text for claim in output.claims), sources=sources)
+            else:
+                source = Source(title=record.title, section=record.section, url=record.url,
+                                excerpt=evidence.quote, knowledge_url=record.knowledgeUrl)
+                by_source[key] = source
+                sources.append(source)
+                source_numbers[key] = len(sources)
+            if source_numbers[key] not in numbers:
+                numbers.append(source_numbers[key])
+        # Labels come from the source record, never from model-generated fields.
+        project = by_id[claim.evidence[0].source_id]
+        label_project = is_project_overview(question) and len(numbers) == 1 and project.knowledgeType == "Project"
+        parts.append(AnswerPart(text=claim.text, source_numbers=numbers,
+            title=project.title if label_project else None,
+            recorded_status=project.deploymentStatus if label_project else None))
+    return AskResponse(answer="\n\n".join(claim.text for claim in output.claims), sources=sources, parts=parts)
 
 
 # --- Endpoint ---

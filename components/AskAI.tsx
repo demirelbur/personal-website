@@ -10,12 +10,20 @@ interface Source {
   excerpt?: string;
 }
 
+interface AnswerPart {
+  text: string;
+  source_numbers: number[];
+  title?: string | null;
+  recorded_status?: string | null;
+}
+
 interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
   sources?: Source[];
   mode?: "answer" | "no_evidence" | "sources_only";
+  parts?: AnswerPart[];
 }
 
 class AskAIRequestError extends Error {}
@@ -206,6 +214,7 @@ export function AskAIPanel({
           content: cleanAnswerText(data.answer),
           sources: data.sources,
           mode: data.mode,
+          parts: data.parts,
         };
 
         setMessages((prev) => [...prev, assistantMessage]);
@@ -398,7 +407,41 @@ export function AskAIPanel({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {msg.content ? (
+                  {msg.mode !== "sources_only" && msg.parts && msg.parts.length > 0 ? (
+                    <ol className="space-y-4" aria-label="Answer points">
+                      {msg.parts.map((part, index) => (
+                        <li key={index} className="text-sm leading-relaxed">
+                          {part.title && <h3 className="mb-1 font-semibold text-text-primary">{part.title}</h3>}
+                          <p className="text-text-secondary whitespace-pre-wrap">
+                            {cleanAnswerText(part.text)}{" "}
+                            {part.source_numbers.filter((number) => Number.isInteger(number) && number > 0 && msg.sources?.[number - 1]).map((number) => (
+                              <a
+                                key={number}
+                                href={`#ask-${msg.id}-source-${number}`}
+                                aria-label={`Source ${number}: ${msg.sources![number - 1].title}`}
+                                className="ml-1 inline-block text-accent-text underline-offset-2 hover:underline"
+                                onClick={(event) => {
+                                  const target = document.getElementById(`ask-${msg.id}-source-${number}`);
+                                  if (target) {
+                                    event.preventDefault();
+                                    target.focus({ preventScroll: true });
+                                    target.scrollIntoView({ block: "nearest" });
+                                  }
+                                }}
+                              >
+                                [{number}]
+                              </a>
+                            ))}
+                          </p>
+                          {part.recorded_status && (
+                            <p className="mt-1 text-xs text-text-muted">
+                              Listed status: {part.recorded_status}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  ) : msg.content ? (
                     <div className="text-sm text-text-secondary leading-relaxed whitespace-pre-wrap">
                       {msg.content}
                     </div>
@@ -413,13 +456,17 @@ export function AskAIPanel({
                         {msg.mode === "sources_only" ? "Search results" : "Sources"}
                       </p>
                       <div className="space-y-1.5">
-                        {msg.sources.map((source) => (
+                        {msg.sources.map((source, index) => (
                           <a
                             key={source.url + source.title}
+                            id={`ask-${msg.id}-source-${index + 1}`}
                             href={source.url}
                             className="block px-3 py-2 rounded-[var(--radius-sm)] border border-border hover:bg-bg-elevated transition-colors"
                           >
-                            <p className="text-xs font-medium text-text-primary truncate">
+                            <p className="text-xs font-medium text-text-primary">
+                              {msg.parts && msg.parts.length > 0 && msg.mode !== "sources_only" && (
+                                <span className="mr-1 text-accent-text" aria-hidden="true">[{index + 1}]</span>
+                              )}
                               {source.title}
                             </p>
                             <p className="text-[10px] text-text-muted">

@@ -110,6 +110,13 @@ async def test_project_overview_endpoint_with_real_structured_output_validation(
     assert body["mode"] == "answer"
     assert len(contexts) == 1
     assert len(body["sources"]) == len(PROJECTS)
+    assert len(body["parts"]) == len(PROJECTS)
+    assert [part["source_numbers"] for part in body["parts"]] == [[1], [2], [3], [4]]
+    for part, source in zip(body["parts"], body["sources"]):
+        record = next(r for r in ask.RECORDS if r.title == source["title"])
+        assert part["title"] == record.title
+        assert part["recorded_status"] == record.deploymentStatus
+    assert "pgvector version remains local development" in body["parts"][-1]["recorded_status"]
     assert {s["url"].removeprefix(ask.BASE_URL + "/") for s in body["sources"]} == PROJECTS
     for source in body["sources"]:
         assert source["title"] in body["answer"]

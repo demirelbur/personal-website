@@ -38,6 +38,8 @@ async def evaluate(live=False):
             answer = await ask.answer_question(case["question"])
             row["answerLatencyMs"] = round((time.perf_counter() - live_start) * 1000, 3)
             row["answer"] = answer.model_dump()
+            row["liveMode"] = answer.mode
+            row["longestAnswerPartWords"] = max((len(part.text.split()) for part in answer.parts), default=0)
             row["liveAbstained"] = answer.answer == ask.ABSTENTION
             live_source_matches = [any(urlparse(actual.url).path == expected["url"] and
                 (not expected.get("title") or actual.title == expected["title"])

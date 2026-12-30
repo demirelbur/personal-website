@@ -194,6 +194,24 @@ Answers show only cited sources and their excerpts. Quote validation proves the 
 exists; it does not prove that the model's claim logically follows from it.
 Empty retrieval avoids an answer-model call and returns an explicit abstention.
 
+Project overviews aim for 25–35 words per project. The API also returns `parts`
+with per-claim source numbers; the panel displays project headings, source links
+beside each claim, and the website's recorded deployment status. Titles and status
+labels come from the selected records, not the model. The plain `answer` string
+remains available for older clients. Numbered citations move keyboard focus to the
+matching source card within that answer.
+
+A project `Year:` label is a catalog year, not a completion, launch, start, or
+deployment date. Instructions distinguish those meanings and preserve version
+qualifiers such as a live app with a newer version still in local development.
+A targeted validator rejects project claim years absent from their cited passages,
+and requires neutral attribution (for example, "listed project year: 2026") when
+the only evidence for a year is a catalog label. It uses the existing one-retry
+budget. This catches the observed completion-date inference, but is not general
+semantic verification: dates appearing in other cited prose still require review,
+and undated status claims are not automatically proven by this check. Brevity is a
+prompt target, not a reason to reject an otherwise valid answer.
+
 ### Ask AI reliability and diagnostics
 
 Each POST to `/api/ask` receives an `X-Request-ID` header and `Cache-Control: no-store`.
@@ -252,9 +270,12 @@ filtering under a preconfigured server logger. These checks do
 not establish live model answer quality; redeploy and repeat the live question
 before marking a production generation failure resolved.
 
-The 34-question evaluation set and before/after reports are in `evals/knowledge/`.
+The 36-question evaluation set and before/after reports are in `evals/knowledge/`.
 Project-overview cases require all four project sources and descriptions, rather
-than accepting a match to just one project.
+than accepting a match to just one project. Date-inference cases check that a
+catalog year is not described as a completion or launch date. Live reports expose
+the response mode and longest answer-part word count for review; a source-only
+fallback does not count as a generated answer.
 Run `npm run knowledge:eval` for the offline lexical/context benchmark; it makes no
 API calls. `npm run test:api` includes these cases and the citation/retry contracts.
 For live semantic retrieval and answers, set the existing backend credentials and run:

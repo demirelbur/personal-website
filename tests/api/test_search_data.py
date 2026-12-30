@@ -91,6 +91,9 @@ async def test_endpoint_uses_updated_context_and_deduplicates_passage_sources():
         assert response.status_code == 200
         assert "accepted for publication" in agent.call_args.args[1]
         assert len(response.json()["sources"]) == 1
+        assert response.json()["parts"][0]["source_numbers"] == [1]
+        assert response.json()["parts"][0]["title"] is None
+        assert response.json()["parts"][0]["recorded_status"] is None
         assert response.json()["sources"][0]["title"] == TITLE
         assert "accepted for publication" in response.json()["sources"][0]["excerpt"]
         assert "Publication status: accepted." in response.json()["sources"][0]["excerpt"]

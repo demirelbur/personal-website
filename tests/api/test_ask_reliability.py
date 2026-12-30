@@ -48,6 +48,7 @@ async def test_generation_failure_returns_real_sources_instead_of_an_answer(erro
     assert response.status_code == 200
     body = response.json()
     assert body["mode"] == "sources_only"
+    assert body["parts"] == []
     assert body["answer"] != ask.ABSTENTION
     assert body["sources"][0]["excerpt"] == RECORD.content
     assert body["sources"][0]["knowledge_url"] == RECORD.knowledgeUrl
