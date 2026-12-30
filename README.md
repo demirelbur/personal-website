@@ -151,13 +151,24 @@ Retrieval packs nearby Markdown sections into passages of at most 2,400 characte
 uses weighted keyword coverage to reject unrelated results, and combines eligible
 keyword/semantic rankings using reciprocal rank fusion. Up to six passages fit in
 a 10,000-character JSON context; complete passages that do not fit are omitted.
+Retrieval removes answer-format phrases such as "cite your sources" before
+matching keywords or embedding the query. Unqualified project-overview questions
+use the project catalog directly: one verbatim description of at most 600 characters
+per active project, with its source and deployment metadata, up to six projects.
+This avoids an embedding call and prevents related-publication passages from
+crowding out project descriptions. Questions with technology, employer, date, or
+other qualifiers continue through normal retrieval. The original question still
+reaches the answer model.
 Embeddings must match the text hash and configured model. `ASK_MIN_SIMILARITY`
 (default `0.4`) is a provisional semantic cosine cutoff; calibrate it using live
 evaluation for the embedding model before claiming semantic improvements.
 
 Answers use structured claims with source IDs and exact evidence quotes. Unknown
 IDs and quotes missing from the supplied context trigger a model retry. Successful
-answers show only cited sources and their excerpts. Quote validation proves the evidence
+answers allow up to six claims and six source records so a project overview can
+cite each project separately. Project descriptions remain excerpts of the existing
+index; this does not add a separately maintained summary or regenerate embeddings.
+Answers show only cited sources and their excerpts. Quote validation proves the evidence
 exists; it does not prove that the model's claim logically follows from it.
 Empty retrieval avoids an answer-model call and returns an explicit abstention.
 
@@ -203,7 +214,9 @@ Failure-injection tests cover deadlines and cancellation, bounded retries,
 invalid citations, retrieval outages, concurrent request isolation, safe logs,
 and source-only rendering. They use mocked providers and make no paid API calls.
 
-The 28-question evaluation set and before/after reports are in `evals/knowledge/`.
+The 34-question evaluation set and before/after reports are in `evals/knowledge/`.
+Project-overview cases require all four project sources and descriptions, rather
+than accepting a match to just one project.
 Run `npm run knowledge:eval` for the offline lexical/context benchmark; it makes no
 API calls. `npm run test:api` includes these cases and the citation/retry contracts.
 For live semantic retrieval and answers, set the existing backend credentials and run:

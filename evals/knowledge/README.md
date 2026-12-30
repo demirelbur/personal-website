@@ -1,20 +1,29 @@
 # Knowledge evaluation
 
-`questions.json` contains 24 answerable questions and four intentionally unsupported
+`questions.json` contains 28 answerable questions and six intentionally unsupported
 questions. Each records expected source pages, required fact alternatives, and a
 reference answer. Release-status and citation-count questions also identify claims
 that must not be made. This is a small development regression set, not a held-out
 benchmark; retrieval was tuned against it. Add new, independently authored questions
 before drawing broader conclusions.
 
-`baseline.json` was captured from the previous keyword retrieval/context pipeline
-before implementation. `current.json` measures the updated lexical fallback on the
-same questions. Both runs found expected evidence for all 24 answerable questions.
-The baseline returned irrelevant results for all four unsupported questions; the
-updated fallback returns none for all four. This is retrieval abstention, not a
-measurement of the previous or new LLM's willingness to abstain.
+`baseline.json` is a historical report on the original 28-question set, captured
+before the knowledge retrieval implementation. It found evidence for the original
+24 answerable questions but returned irrelevant results for the four unsupported
+questions. `current.json` is regenerated against the current question set and
+must not be treated as a like-for-like comparison with that historical report.
 
-The source metric checks that an expected source is in the selected context. Fact
+The expanded set includes the project-overview failure reported in the UI,
+alternative overview wording, an education question with citation instructions,
+and unsupported questions with the same formatting requests. The current offline
+run finds expected evidence for all 28 answerable cases and returns no records for
+the six unsupported cases. This is retrieval/context coverage, not measured LLM
+answer accuracy. The four-project endpoint regression uses a local model fixture
+through the real Pydantic AI validation pipeline; it is not a live model test.
+
+The source metric checks that an expected source is in the selected context.
+Cases marked `requireAllSources` (the project overviews) require every listed
+project source, including in the live answer's citation check. Fact
 coverage uses case-insensitive strings in that context, not logical entailment.
 The earlier baseline checked source presence in retrieved results and fact presence
 in its context. Timings are local single-run measurements, excluding model/network

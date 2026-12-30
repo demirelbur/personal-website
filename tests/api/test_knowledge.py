@@ -43,9 +43,10 @@ def test_fixed_retrieval_cases(case):
     if not case["answerable"]:
         assert results == []
         return
-    assert any(urlparse(record.url).path == source["url"] and
-               (not source.get("title") or record.title == source["title"])
-               for record in included for source in case["sources"])
+    matches = [any(urlparse(record.url).path == source["url"] and
+                   (not source.get("title") or record.title == source["title"])
+                   for record in included) for source in case["sources"]]
+    assert all(matches) if case.get("requireAllSources") else any(matches)
     assert all(any(fact.casefold() in context.casefold() for fact in alternatives)
                for alternatives in case["facts"])
 

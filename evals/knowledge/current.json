@@ -1,12 +1,12 @@
 {
-  "measuredAt": "2026-12-30T09:31:31.461786+00:00",
+  "measuredAt": "2026-12-30T11:42:41.994621+00:00",
   "mode": "lexical-only",
   "limitations": "Offline metrics measure retrieval and context coverage, not model answer accuracy. Live answers still require human review. Timing excludes network/model calls.",
-  "cases": 28,
+  "cases": 34,
   "sourceRecallAt6": 1.0,
   "evidenceRecallAt6": 1.0,
   "unanswerableAbstention": 1.0,
-  "medianRetrievalMs": 0.859,
+  "medianRetrievalMs": 0.863,
   "results": [
     {
       "id": "role",
@@ -14,7 +14,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 5.661,
+      "retrievalMs": 6.032,
       "retrieved": [
         {
           "id": "profile-bio",
@@ -44,7 +44,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 1.077,
+      "retrievalMs": 1.074,
       "retrieved": [
         {
           "id": "experience-ericsson-ab-master-researcher-in-machine-learning",
@@ -84,7 +84,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.799,
+      "retrievalMs": 0.77,
       "retrieved": [
         {
           "id": "education-phd-automatic-control-kth-royal-institute-of-technology",
@@ -104,7 +104,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.733,
+      "retrievalMs": 0.722,
       "retrieved": [
         {
           "id": "experience-scania-cv-ab-development-engineer-planning-decision-making",
@@ -119,7 +119,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.794,
+      "retrievalMs": 0.761,
       "retrieved": [
         {
           "id": "contact-collaboration",
@@ -144,7 +144,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.745,
+      "retrievalMs": 0.72,
       "retrieved": [
         {
           "id": "home-hero",
@@ -164,12 +164,17 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.923,
+      "retrievalMs": 0.974,
       "retrieved": [
         {
           "id": "pub-journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
           "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
           "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks-related-publications-1",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
         },
         {
           "id": "pub-techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
@@ -178,11 +183,6 @@
         },
         {
           "id": "project-agentic-ai-networks-intent-to-action-workflow-architecture-what-i-built-why-it-mattered-my-role-deployment-and-evidence-scope-1",
-          "title": "Agentic AI for Autonomous Networks",
-          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
-        },
-        {
-          "id": "project-agentic-ai-networks-related-publications-1",
           "title": "Agentic AI for Autonomous Networks",
           "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
         },
@@ -204,12 +204,17 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.916,
+      "retrievalMs": 1.416,
       "retrieved": [
         {
           "id": "pub-journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
           "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
           "url": "https://burakdemirel.dev/research"
+        },
+        {
+          "id": "project-agentic-ai-networks-related-publications-1",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
         },
         {
           "id": "pub-techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
@@ -220,11 +225,6 @@
           "id": "writing-agentic-ai-networks",
           "title": "From Intents to Actions: How Agentic AI Transforms Network Operations",
           "url": "https://burakdemirel.dev/blog/agentic-ai-networks"
-        },
-        {
-          "id": "project-agentic-ai-networks-related-publications-1",
-          "title": "Agentic AI for Autonomous Networks",
-          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
         },
         {
           "id": "project-agentic-ai-networks-intent-to-action-workflow-architecture-what-i-built-why-it-mattered-my-role-deployment-and-evidence-scope-1",
@@ -244,7 +244,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.979,
+      "retrievalMs": 1.236,
       "retrieved": [
         {
           "id": "pub-journal-2026-generalization-in-reinforcement-learning-for-radio-access-networks",
@@ -284,7 +284,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.977,
+      "retrievalMs": 1.136,
       "retrieved": [
         {
           "id": "pub-conference-2025-practical-policy-distillation-for-reinforcement-learning-in-radio-access-networks",
@@ -324,7 +324,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.729,
+      "retrievalMs": 0.884,
       "retrieved": [
         {
           "id": "pub-book-2017-control-of-mechatronic-systems",
@@ -339,12 +339,140 @@
       ]
     },
     {
+      "id": "project-overview",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.282,
+      "retrieved": [
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        }
+      ]
+    },
+    {
+      "id": "project-overview-citations",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.197,
+      "retrieved": [
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        }
+      ]
+    },
+    {
+      "id": "project-overview-variant",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.178,
+      "retrieved": [
+        {
+          "id": "project-agentic-ai-networks",
+          "title": "Agentic AI for Autonomous Networks",
+          "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
+        },
+        {
+          "id": "project-distributed-rl-training",
+          "title": "High-Throughput Distributed RL Training System",
+          "url": "https://burakdemirel.dev/projects/distributed-rl-training"
+        },
+        {
+          "id": "project-ai-native-link-adaptation",
+          "title": "AI-Native Link Adaptation",
+          "url": "https://burakdemirel.dev/projects/ai-native-link-adaptation"
+        },
+        {
+          "id": "project-cinemind",
+          "title": "CineMind",
+          "url": "https://burakdemirel.dev/projects/cinemind"
+        }
+      ]
+    },
+    {
+      "id": "education-citations",
+      "answerable": true,
+      "sourceHit": true,
+      "evidenceHit": true,
+      "abstained": false,
+      "retrievalMs": 0.837,
+      "retrieved": [
+        {
+          "id": "education-phd-automatic-control-kth-royal-institute-of-technology",
+          "title": "PhD, Automatic Control — KTH Royal Institute of Technology",
+          "url": "https://burakdemirel.dev/about"
+        },
+        {
+          "id": "pub-book-2017-control-of-mechatronic-systems-links-1",
+          "title": "Control of Mechatronic Systems",
+          "url": "https://burakdemirel.dev/research"
+        }
+      ]
+    },
+    {
+      "id": "unknown-project-topic",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": true,
+      "retrievalMs": 0.758,
+      "retrieved": []
+    },
+    {
+      "id": "weather-citations",
+      "answerable": false,
+      "sourceHit": false,
+      "evidenceHit": null,
+      "abstained": true,
+      "retrievalMs": 0.777,
+      "retrieved": []
+    },
+    {
       "id": "cinemind-pipeline",
       "answerable": true,
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.802,
+      "retrievalMs": 1.1,
       "retrieved": [
         {
           "id": "project-cinemind",
@@ -369,7 +497,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.871,
+      "retrievalMs": 0.824,
       "retrieved": [
         {
           "id": "project-cinemind-next-version-local-development-why-it-matters-deployment-and-evidence-scope-1",
@@ -389,7 +517,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.745,
+      "retrievalMs": 0.826,
       "retrieved": [
         {
           "id": "project-cinemind",
@@ -409,7 +537,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.756,
+      "retrievalMs": 0.819,
       "retrieved": [
         {
           "id": "project-cinemind-the-published-application-what-i-built-1",
@@ -429,7 +557,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 1.311,
+      "retrievalMs": 0.902,
       "retrieved": [
         {
           "id": "project-distributed-rl-training",
@@ -454,7 +582,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 1.987,
+      "retrievalMs": 0.871,
       "retrieved": [
         {
           "id": "project-distributed-rl-training-system-architecture-design-decisions-results-impact-deployment-and-evidence-scope-related-publications-1",
@@ -474,7 +602,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 1.539,
+      "retrievalMs": 1.066,
       "retrieved": [
         {
           "id": "project-ai-native-link-adaptation",
@@ -514,7 +642,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 1.068,
+      "retrievalMs": 1.04,
       "retrieved": [
         {
           "id": "project-agentic-ai-networks",
@@ -522,13 +650,13 @@
           "url": "https://burakdemirel.dev/projects/agentic-ai-networks"
         },
         {
-          "id": "pub-techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
-          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
+          "id": "pub-journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
+          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
           "url": "https://burakdemirel.dev/research"
         },
         {
-          "id": "pub-journal-2026-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",
-          "title": "Agentic AI for Intent Management and Control in Autonomous Communication Networks",
+          "id": "pub-techreport-2026-from-intents-to-actions-agentic-ai-in-autonomous-networks",
+          "title": "From Intents to Actions: Agentic AI in Autonomous Networks",
           "url": "https://burakdemirel.dev/research"
         },
         {
@@ -554,7 +682,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.989,
+      "retrievalMs": 1.101,
       "retrieved": [
         {
           "id": "writing-ai-extreme-latency-two-distillation-strategies-latency-aware-online-distillation-results-1",
@@ -594,7 +722,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.865,
+      "retrievalMs": 0.929,
       "retrieved": [
         {
           "id": "writing-graph-state-machines-pydantic",
@@ -619,7 +747,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.878,
+      "retrievalMs": 1.609,
       "retrieved": [
         {
           "id": "project-ai-native-link-adaptation-related-publications-1",
@@ -659,7 +787,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.667,
+      "retrievalMs": 0.855,
       "retrieved": [
         {
           "id": "pub-patent-2020-reinforced-federated-learning-utilizing-multiple-specialized-machine-learning-agents",
@@ -674,7 +802,7 @@
       "sourceHit": true,
       "evidenceHit": true,
       "abstained": false,
-      "retrievalMs": 0.852,
+      "retrievalMs": 1.13,
       "retrieved": [
         {
           "id": "pub-techreport-2026-when-ai-has-no-time-to-think-real-time-inference-in-radio-access-networks",
@@ -714,7 +842,7 @@
       "sourceHit": false,
       "evidenceHit": null,
       "abstained": true,
-      "retrievalMs": 0.633,
+      "retrievalMs": 0.899,
       "retrieved": []
     },
     {
@@ -723,7 +851,7 @@
       "sourceHit": false,
       "evidenceHit": null,
       "abstained": true,
-      "retrievalMs": 0.629,
+      "retrievalMs": 0.795,
       "retrieved": []
     },
     {
@@ -732,7 +860,7 @@
       "sourceHit": false,
       "evidenceHit": null,
       "abstained": true,
-      "retrievalMs": 0.651,
+      "retrievalMs": 0.732,
       "retrieved": []
     },
     {
@@ -741,7 +869,7 @@
       "sourceHit": false,
       "evidenceHit": null,
       "abstained": true,
-      "retrievalMs": 0.686,
+      "retrievalMs": 0.748,
       "retrieved": []
     }
   ]

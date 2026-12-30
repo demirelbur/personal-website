@@ -21,9 +21,10 @@ async def evaluate(live=False):
         start = time.perf_counter()
         records = ask.lexical_search(case["question"], ask.RECORDS, top_k=6)
         context, included = ask.select_context(records)
-        source_hit = any(urlparse(record.url).path == source["url"] and
-                         (not source.get("title") or record.title == source["title"])
-                         for record in included for source in case["sources"])
+        source_matches = [any(urlparse(record.url).path == source["url"] and
+                              (not source.get("title") or record.title == source["title"])
+                              for record in included) for source in case["sources"]]
+        source_hit = bool(source_matches) and (all(source_matches) if case.get("requireAllSources") else any(source_matches))
         evidence = all(any(fact.casefold() in context.casefold() for fact in alternatives)
                        for alternatives in case["facts"])
         row = {"id": case["id"], "answerable": case["answerable"], "sourceHit": source_hit,
@@ -38,9 +39,11 @@ async def evaluate(live=False):
             row["answerLatencyMs"] = round((time.perf_counter() - live_start) * 1000, 3)
             row["answer"] = answer.model_dump()
             row["liveAbstained"] = answer.answer == ask.ABSTENTION
-            row["liveExpectedSourceHit"] = any(urlparse(actual.url).path == expected["url"] and
+            live_source_matches = [any(urlparse(actual.url).path == expected["url"] and
                 (not expected.get("title") or actual.title == expected["title"])
-                for actual in answer.sources for expected in case["sources"])
+                for actual in answer.sources) for expected in case["sources"]]
+            row["liveExpectedSourceHit"] = bool(live_source_matches) and (
+                all(live_source_matches) if case.get("requireAllSources") else any(live_source_matches))
             row["forbiddenClaimFound"] = any(claim.casefold() in answer.answer.casefold()
                                               for claim in case.get("forbiddenClaims", []))
             row["expectedAnswer"] = case["expectedAnswer"]
