@@ -100,13 +100,14 @@ async def test_agent_retries_invalid_evidence_with_installed_pydantic_ai(monkeyp
 
     async def model(messages, info):
         attempts.append(messages)
-        output = grounded(source_id="invented") if len(attempts) == 1 else grounded()
-        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, output.model_dump())])
+        output = {"claims": [{"text": "The newer version is local development.", "evidence": [
+            {"source_id": "invented" if len(attempts) == 1 else RECORD.id, "passage_id": "p1"}]}]}
+        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, output)])
 
     agent = ask.create_agent([RECORD])
     with agent.override(model=FunctionModel(model)):
         result = await agent.run("What is the release status?")
-    assert result.output == grounded()
+    assert ask.resolve_answer(result.output, [RECORD]) == grounded()
     assert len(attempts) == 2
     assert any(isinstance(part, RetryPromptPart) for message in attempts[-1] for part in message.parts)
 

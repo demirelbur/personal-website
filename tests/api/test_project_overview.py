@@ -95,7 +95,7 @@ async def test_project_overview_endpoint_with_real_structured_output_validation(
             contexts.append(context)
             assert {entry["id"] for entry in context} == {record.id for record in records}
             claims = [{"text": f"{r.title}: {r.content.split('. ', 1)[0]}.",
-                       "evidence": [{"source_id": r.id, "quote": r.content}]} for r in records]
+                       "evidence": [{"source_id": r.id, "passage_id": "p1"}]} for r in records]
             return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {"claims": claims})])
 
         agent.model = FunctionModel(model)

@@ -18,12 +18,12 @@ QUESTION = "What projects has Burak worked on? Briefly summarize each and cite y
 
 def project_claims(records):
     return [{"text": f"{r.title}: {r.content.split('. ', 1)[0]}.",
-             "evidence": [{"source_id": r.id, "quote": r.content}]} for r in records]
+             "evidence": [{"source_id": r.id, "passage_id": "p1"}]} for r in records]
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("omit_projects_first", [False, True])
-async def test_real_provider_requests_one_output_and_recovers_incomplete_overview(monkeypatch, omit_projects_first, caplog):
+@pytest.mark.parametrize("first_error", [None, "incomplete_project_overview", "unknown_passage"])
+async def test_real_provider_requests_one_output_and_recovers_invalid_references(monkeypatch, first_error, caplog):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-placeholder-no-network")
     records = ask.project_overview_records(QUESTION, ask.RECORDS, 6)
     requests = []
@@ -32,9 +32,15 @@ async def test_real_provider_requests_one_output_and_recovers_incomplete_overvie
         body = json.loads(request.content)
         requests.append(body)
         assert body["parallel_tool_calls"] is False
+        schema = json.dumps(body["tools"][0]["function"]["parameters"])
+        assert '"passage_id"' in schema
+        assert '"quote"' not in schema
         claims = project_claims(records)
-        if omit_projects_first and len(requests) == 1:
-            claims = claims[:1]
+        if len(requests) == 1:
+            if first_error == "incomplete_project_overview":
+                claims = claims[:1]
+            elif first_error == "unknown_passage":
+                claims[0]["evidence"][0]["passage_id"] = "p999"
         return httpx.Response(200, json={
             "id": "test-completion", "created": 0, "object": "chat.completion", "model": body["model"], "provider": "OpenAI",
             "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {
@@ -47,11 +53,12 @@ async def test_real_provider_requests_one_output_and_recovers_incomplete_overvie
         with patch.object(ask, "OpenRouterProvider", return_value=provider):
             result = await ask.ask_agent(QUESTION, ask.build_context(records), records)
     assert len(result.claims) == len(records) == 4
-    assert len(requests) == (2 if omit_projects_first else 1)
-    if omit_projects_first:
-        assert "incomplete_project_overview" in caplog.text
+    assert [claim.evidence[0].quote for claim in result.claims] == [r.content for r in records]
+    assert len(requests) == (2 if first_error else 1)
+    if first_error:
+        assert first_error in caplog.text
         correction = json.dumps(requests[-1]["messages"])
-        assert "Missing source IDs" in correction
+        assert ("Missing source IDs" if first_error == "incomplete_project_overview" else "Each passage_id") in correction
     event = next(json.loads(record.message) for record in caplog.records
                  if record.name == "ask-ai" and json.loads(record.message)["event"] == "model_output")
     assert event["output_call_counts"] == [1] * len(requests)
@@ -60,8 +67,8 @@ async def test_real_provider_requests_one_output_and_recovers_incomplete_overvie
 @pytest.mark.parametrize("abstain", [False, True])
 def test_catalog_validation_rejects_partial_answers_and_false_abstention(abstain):
     records = ask.project_overview_records(QUESTION, ask.RECORDS, 6)
-    output = ask.GroundedAnswer(insufficient_evidence=True) if abstain else ask.GroundedAnswer.model_validate({
-        "claims": project_claims(records[:1])})
+    output = ask.GroundedAnswer(insufficient_evidence=True) if abstain else ask.resolve_answer(
+        ask.ReferencedAnswer.model_validate({"claims": project_claims(records[:1])}), records)
     with pytest.raises(ModelRetry):
         ask.validate_grounded_answer(output, records, required_source_ids={r.id for r in records})
     # Completeness is only required for the unqualified catalog question.
@@ -90,7 +97,7 @@ async def test_invalid_schema_logs_codes_without_model_or_question_content(monke
 
     async def model(messages, info):
         return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, {"claims": [{
-            "text": secret * 100, "evidence": [{"source_id": records[0].id, "quote": records[0].content}]}]})])
+            "text": secret * 100, "evidence": [{"source_id": records[0].id, "passage_id": "p1"}]}]})])
 
     agent = ask.create_agent(records)
     with agent.override(model=FunctionModel(model)), patch.object(ask, "create_agent", return_value=agent):

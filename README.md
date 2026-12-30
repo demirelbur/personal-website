@@ -173,9 +173,16 @@ Embeddings must match the text hash and configured model. `ASK_MIN_SIMILARITY`
 (default `0.4`) is a provisional semantic cosine cutoff; calibrate it using live
 evaluation for the embedding model before claiming semantic improvements.
 
-Answers use structured claims with source IDs and exact evidence quotes. Unknown
-IDs and quotes missing from the supplied context trigger a model retry. Successful
-answers allow up to six claims and six source records so a project overview can
+The answer context divides each included record into numbered, verbatim passages
+of at most 600 characters. The model returns structured claims with `source_id`
+and `passage_id` references, rather than copying quotations. The server resolves
+each reference to the original passage text for the citation excerpt. Unknown
+source IDs, unknown passage IDs, and references to records omitted from the context
+are rejected; invalid references trigger the existing bounded model correction.
+The model's evidence schema does not accept a replacement quotation, avoiding the
+need to reproduce exact source wording. A final check still ensures that resolved
+quotes belong to their source. Successful answers allow up to six claims and six
+source records so a project overview can
 cite each project separately. Project descriptions remain excerpts of the existing
 index; this does not add a separately maintained summary or regenerate embeddings.
 The provider is asked for one output tool call containing the entire claims array,
@@ -195,11 +202,13 @@ Successful response bodies also include `request_id` and a `mode`: `answer`,
 Vercel request ID when available. They record stage durations, selected record IDs,
 retrieval mode, retry attempts, and error categories. They exclude questions,
 source text, credentials, and raw provider error bodies. Validation rejection
-events distinguish unknown sources, quotation mismatches, and other output errors.
+events distinguish unknown sources, unknown passages, quotation mismatches in the
+final defensive check, and other output errors.
 Internal-error locations include file names and line numbers without exception text.
 `request_started` includes the installed Pydantic AI, Pydantic, and provider SDK
-versions. `model_output` reports response/output-call counts, finish reasons, and
-schema error codes and field paths. It excludes invalid field values and model
+versions and `evidence_mode=passage_references`. `model_output` reports response
+and output-call counts, finish reasons, schema error codes, and field paths.
+It excludes invalid field values and model
 text. The application logger explicitly enables these events even when the server
 has already configured its root logger.
 
@@ -235,8 +244,11 @@ invalid citations, retrieval outages, concurrent request isolation, safe logs,
 and source-only rendering. They use mocked providers and make no paid API calls.
 Structured-output tests exercise the real OpenRouter adapter with a mocked HTTP
 transport, including the single-output request setting and correction of an
-incomplete project list. They also cover malformed output, parallel partial
-outputs, and log filtering under a preconfigured server logger. These checks do
+incomplete project list or an unknown passage reference. Regression tests also
+exercise a paraphrased claim with a server-supplied verbatim citation, corpus-wide
+passage coverage and length bounds, omitted/cross-source references, and request
+isolation. They also cover malformed output, parallel partial outputs, and log
+filtering under a preconfigured server logger. These checks do
 not establish live model answer quality; redeploy and repeat the live question
 before marking a production generation failure resolved.
 

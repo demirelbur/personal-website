@@ -76,15 +76,16 @@ async def test_invalid_claims_are_not_leaked_when_falling_back():
 
 
 @pytest.mark.asyncio
-async def test_exhausted_real_pydantic_evidence_retries_degrade_to_sources(monkeypatch, caplog):
+@pytest.mark.parametrize("reference", [{"source_id": "invented", "passage_id": "p1"},
+                                      {"source_id": RECORD.id, "passage_id": "p999"}])
+async def test_exhausted_real_pydantic_evidence_retries_degrade_to_sources(monkeypatch, caplog, reference):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-placeholder-no-network")
     attempts = []
 
     async def invalid_model(messages, info):
         attempts.append(messages)
-        output = supported()
-        output.claims[0].evidence[0].source_id = "invented"
-        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, output.model_dump())])
+        output = {"claims": [{"text": "The next version remains in local development.", "evidence": [reference]}]}
+        return ModelResponse(parts=[ToolCallPart(info.output_tools[0].name, output)])
 
     agent = ask.create_agent([RECORD])
     with agent.override(model=FunctionModel(invalid_model)), patch.object(ask, "create_agent", return_value=agent), patch.object(ask, "retrieve_records", AsyncMock(return_value=[RECORD])):
@@ -169,7 +170,9 @@ async def test_provider_retries_are_bounded_and_only_for_transient_failures(stat
 
 @pytest.mark.asyncio
 async def test_provider_retry_can_recover():
-    run = AsyncMock(side_effect=[ModelHTTPError(503, "test"), SimpleNamespace(output=supported())])
+    output = ask.ReferencedAnswer.model_validate({"claims": [{"text": supported().claims[0].text,
+        "evidence": [{"source_id": RECORD.id, "passage_id": "p1"}]}]})
+    run = AsyncMock(side_effect=[ModelHTTPError(503, "test"), SimpleNamespace(output=output)])
     with patch.object(ask, "create_agent", side_effect=lambda _, **kwargs: fake_agent_context(SimpleNamespace(run=run))):
         assert await ask.ask_agent(QUESTION, "context", [RECORD]) == supported()
     assert run.await_count == 2
