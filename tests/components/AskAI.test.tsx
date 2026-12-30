@@ -80,6 +80,58 @@ describe("AskAIPanel", () => {
     await waitFor(() => expect(screen.getByText("done")).toBeInTheDocument());
   });
 
+  it("labels fallback excerpts as search results rather than an AI answer's citations", async () => {
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: async () => ({
+        mode: "sources_only",
+        answer: "I couldn’t generate a reliable answer right now. These passages from the website may help.",
+        sources: [{ title: "CineMind", section: "Projects", url: "/projects/cinemind", excerpt: "The pgvector version remains local development." }],
+      }),
+    });
+    renderPanel();
+    await act(async () => {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "Is pgvector deployed?" } });
+      fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    });
+    expect(await screen.findByText("Search results")).toBeInTheDocument();
+    expect(screen.queryByText("Sources")).not.toBeInTheDocument();
+    expect(screen.getByText("The pgvector version remains local development.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /CineMind/ })).toHaveAttribute("href", "/projects/cinemind");
+  });
+
+  it.each([500, 503, 504, 429, 422])("renders readable errors for HTTP %s without exposing server bodies", async (status) => {
+    mockFetch.mockResolvedValueOnce({ ok: false, status, text: async () => '{"detail":"private provider error"}' });
+    renderPanel();
+    await act(async () => {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "A question" } });
+      fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    });
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).not.toContain("detail");
+    expect(alert.textContent).not.toContain("private provider error");
+    expect(alert.textContent).toMatch(/unavailable|too long|wait a minute|500 characters/);
+    expect(screen.queryByText("Thinking...")).not.toBeInTheDocument();
+  });
+
+  it("stops a stalled request after the client deadline and leaves the input usable", async () => {
+    vi.useFakeTimers();
+    mockFetch.mockImplementation((_url, options) => new Promise((_resolve, reject) => {
+      options.signal.addEventListener("abort", () => reject(new DOMException("Aborted", "AbortError")));
+    }));
+    renderPanel();
+    await act(async () => {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value: "A question" } });
+      fireEvent.keyDown(screen.getByRole("textbox"), { key: "Enter" });
+    });
+    await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
+    expect(screen.getByRole("alert")).toHaveTextContent("The answer took too long");
+    expect(screen.queryByText("Thinking...")).not.toBeInTheDocument();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Try again" } });
+    expect(screen.getByRole("button", { name: "Submit question" })).toBeEnabled();
+    vi.useRealTimers();
+  });
+
   it("swallows AbortError without showing error", async () => {
     const abortError = new DOMException("Aborted", "AbortError");
     mockFetch.mockRejectedValueOnce(abortError);

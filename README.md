@@ -156,10 +156,52 @@ Embeddings must match the text hash and configured model. `ASK_MIN_SIMILARITY`
 evaluation for the embedding model before claiming semantic improvements.
 
 Answers use structured claims with source IDs and exact evidence quotes. Unknown
-IDs and quotes missing from the supplied context trigger a model retry. The UI
-shows only cited sources and their excerpts. Quote validation proves the evidence
+IDs and quotes missing from the supplied context trigger a model retry. Successful
+answers show only cited sources and their excerpts. Quote validation proves the evidence
 exists; it does not prove that the model's claim logically follows from it.
 Empty retrieval avoids an answer-model call and returns an explicit abstention.
+
+### Ask AI reliability and diagnostics
+
+Each POST to `/api/ask` receives an `X-Request-ID` header and `Cache-Control: no-store`.
+Successful response bodies also include `request_id` and a `mode`: `answer`,
+`no_evidence`, or `sources_only`. JSON log events share that ID and include the
+Vercel request ID when available. They record stage durations, selected record IDs,
+retrieval mode, retry attempts, and error categories. They exclude questions,
+source text, credentials, and raw provider error bodies. Validation rejection
+events distinguish unknown sources, quotation mismatches, and other output errors.
+Internal-error locations include file names and line numbers without exception text.
+
+The request has a 25-second overall budget, below the configured 30-second Vercel
+limit. Rate-limit checks get 2 seconds, query embeddings 3 seconds, and generation
+18 seconds including retries. Provider HTTP operations use an 8-second timeout.
+SDK automatic retries are disabled; one explicit retry handles transient connection
+errors and HTTP 408/500/502/503/504 responses. Pydantic AI retains one correction
+attempt for invalid output. Both retry mechanisms share the generation and request
+deadlines. The browser cancels stalled requests after 30 seconds.
+
+When generation or evidence validation fails after retrieval, the response uses
+`sources_only`: up to three distinct entries with original excerpts, displayed as
+**Search results**, with a notice that an AI answer could not be generated. This
+is a degraded response, not a successful grounded answer; monitor its rate as well
+as HTTP errors. If retrieval fails without usable evidence, return temporary
+unavailability (503 or 504), not an unsupported-information response. If query
+embeddings fail, keyword results remain usable; no keyword hits plus a failed
+configured semantic lookup is also treated as temporary unavailability.
+An unavailable Upstash limiter falls back to the existing per-process limit;
+this fallback cannot enforce a global limit across multiple Vercel instances.
+
+In Vercel Runtime Logs, filter `/api/ask` and correlate `request_started`,
+`validation_rejected`, `answer_failed`, `source_fallback`, and `request_completed`
+using `request_id`. Stage timings may overlap (for example embedding time is part
+of retrieval time), so do not sum them to calculate total latency. The completion
+event includes elapsed time and the response mode, even for HTTP 200 fallbacks.
+Use the failure category and selected evidence to diagnose the original failure;
+a fallback does not establish that the underlying provider problem was fixed.
+
+Failure-injection tests cover deadlines and cancellation, bounded retries,
+invalid citations, retrieval outages, concurrent request isolation, safe logs,
+and source-only rendering. They use mocked providers and make no paid API calls.
 
 The 28-question evaluation set and before/after reports are in `evals/knowledge/`.
 Run `npm run knowledge:eval` for the offline lexical/context benchmark; it makes no

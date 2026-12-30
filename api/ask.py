@@ -11,17 +11,26 @@ import math
 import os
 import re
 import time
+import traceback
 from collections import Counter, defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from functools import lru_cache
 import unicodedata
 from pathlib import Path
-from typing import Optional
+from typing import Literal, Optional
+from uuid import uuid4
 
+import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from openai import APIConnectionError, APITimeoutError
 from pydantic import BaseModel, Field
 from pydantic_ai import Agent, ModelRetry
+from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 from pydantic_ai.models.openrouter import OpenRouterModel
 from pydantic_ai.providers.openrouter import OpenRouterProvider
 
@@ -42,6 +51,114 @@ app.add_middleware(
 )
 
 
+# Leave time to return a useful response within Vercel's 30-second limit.
+REQUEST_TIMEOUT = 25.0
+RATE_LIMIT_TIMEOUT = 2.0
+EMBEDDING_TIMEOUT = 3.0
+GENERATION_TIMEOUT = 18.0
+PROVIDER_TIMEOUT = 8.0
+
+
+@dataclass
+class RequestDiagnostics:
+    request_id: str = field(default_factory=lambda: uuid4().hex)
+    started: float = field(default_factory=time.monotonic)
+    timings_ms: dict[str, float] = field(default_factory=dict)
+    evidence: list["SearchRecord"] = field(default_factory=list)
+    mode: str = "error"
+    vercel_id: str | None = None
+
+
+_diagnostics: ContextVar[RequestDiagnostics | None] = ContextVar("ask_diagnostics", default=None)
+
+
+def log_event(event: str, *, level=logging.INFO, **fields):
+    trace = _diagnostics.get()
+    data = {"event": event, **fields}
+    if trace:
+        data.update(request_id=trace.request_id, elapsed_ms=round((time.monotonic() - trace.started) * 1000, 2))
+        if trace.vercel_id:
+            data["vercel_id"] = trace.vercel_id
+    # Do not log questions, evidence text, credentials, or raw provider errors.
+    logger.log(level, json.dumps(data, separators=(",", ":")))
+
+
+def failure_fields(error: Exception) -> dict:
+    if isinstance(error, (TimeoutError, httpx.TimeoutException, APITimeoutError)):
+        category = "timeout"
+    elif isinstance(error, ModelHTTPError):
+        return {"category": "provider_http", "error_type": type(error).__name__, "provider_status": error.status_code}
+    elif isinstance(error, (httpx.TransportError, APIConnectionError)):
+        category = "provider_connection"
+    elif isinstance(error, ModelRetry):
+        category = "evidence_validation"
+    elif isinstance(error, UnexpectedModelBehavior):
+        category = "invalid_model_output"
+    elif isinstance(error, ConfigurationError):
+        category = "configuration"
+    elif isinstance(error, RetrievalUnavailable):
+        category = "retrieval_unavailable"
+    else:
+        category = "internal"
+    fields = {"category": category, "error_type": type(error).__name__}
+    if category == "internal":
+        fields["locations"] = [{"file": Path(frame.filename).name, "line": frame.lineno, "function": frame.name}
+                               for frame in traceback.extract_tb(error.__traceback__)[-5:]]
+    return fields
+
+
+class ConfigurationError(RuntimeError):
+    pass
+
+
+class RetrievalUnavailable(RuntimeError):
+    pass
+
+
+@contextmanager
+def measured_stage(name: str):
+    started = time.monotonic()
+    outcome = "ok"
+    try:
+        yield
+    except BaseException:
+        outcome = "interrupted"
+        raise
+    finally:
+        elapsed = round((time.monotonic() - started) * 1000, 2)
+        trace = _diagnostics.get()
+        if trace:
+            trace.timings_ms[name] = round(trace.timings_ms.get(name, 0) + elapsed, 2)
+        log_event("stage_completed", stage=name, duration_ms=elapsed, outcome=outcome)
+
+
+@app.middleware("http")
+async def diagnose_request(request: Request, call_next):
+    if request.url.path != "/api/ask" or request.method != "POST":
+        return await call_next(request)
+    vercel_id = request.headers.get("x-vercel-id", "")
+    trace = RequestDiagnostics(vercel_id=vercel_id if re.fullmatch(r"[\w:.-]{1,160}", vercel_id) else None)
+    token = _diagnostics.set(trace)
+    log_event("request_started", model=os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini"))
+    status = 500
+    try:
+        try:
+            response = await call_next(request)
+        except Exception as error:
+            log_event("request_failed", level=logging.ERROR, **failure_fields(error))
+            response = JSONResponse(status_code=503, content={
+                "detail": "Ask AI is temporarily unavailable. Please try again shortly.",
+                "code": "unavailable", "request_id": trace.request_id,
+            })
+        status = response.status_code
+        response.headers["X-Request-ID"] = trace.request_id
+        response.headers["Cache-Control"] = "no-store"
+        return response
+    finally:
+        log_event("request_completed", status=status, mode=trace.mode, timings_ms=trace.timings_ms)
+        _diagnostics.reset(token)
+
+
 # --- Rate limiting ---
 
 _RATE_LIMIT = 10
@@ -53,12 +170,10 @@ _UPSTASH_TOKEN = os.environ.get("UPSTASH_REDIS_REST_TOKEN")
 _memory_store: dict[str, list[float]] = defaultdict(list)
 
 
-async def _check_rate_limit_upstash(client_ip: str) -> bool:
-    import httpx
-
+async def _check_rate_limit_upstash(client_ip: str) -> bool | None:
     key = f"ratelimit:{client_ip}"
     try:
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with asyncio.timeout(RATE_LIMIT_TIMEOUT), httpx.AsyncClient(timeout=RATE_LIMIT_TIMEOUT) as client:
             resp = await client.post(
                 f"{_UPSTASH_URL}/pipeline",
                 headers={"Authorization": f"Bearer {_UPSTASH_TOKEN}"},
@@ -68,14 +183,14 @@ async def _check_rate_limit_upstash(client_ip: str) -> bool:
                 ],
             )
             if resp.status_code != 200:
-                logger.warning("Upstash rate limit check failed: HTTP %d", resp.status_code)
-                return False
+                log_event("rate_limit_fallback", level=logging.WARNING, provider_status=resp.status_code)
+                return None
             results = resp.json()
             count = results[0]["result"]
             return count > _RATE_LIMIT
-    except Exception as e:
-        logger.warning("Upstash rate limit check failed (allowing request): %s", e)
-        return False
+    except Exception as error:
+        log_event("rate_limit_fallback", level=logging.WARNING, **failure_fields(error))
+        return None
 
 
 def _check_rate_limit_memory(client_ip: str) -> bool:
@@ -90,7 +205,9 @@ def _check_rate_limit_memory(client_ip: str) -> bool:
 
 async def check_rate_limit(client_ip: str) -> bool:
     if _UPSTASH_URL and _UPSTASH_TOKEN:
-        return await _check_rate_limit_upstash(client_ip)
+        result = await _check_rate_limit_upstash(client_ip)
+        if result is not None:
+            return result
     return _check_rate_limit_memory(client_ip)
 
 
@@ -112,6 +229,8 @@ class Source(BaseModel):
 class AskResponse(BaseModel):
     answer: str
     sources: list[Source]
+    mode: Literal["answer", "no_evidence", "sources_only"] = "answer"
+    request_id: str | None = None
 
 
 class SearchRecord(BaseModel):
@@ -417,18 +536,17 @@ def lexical_search(question: str, records: list[SearchRecord], top_k: int = 5) -
 
 async def embed_text(text: str) -> Optional[list[float]]:
     """Embed text using OpenRouter-compatible embeddings endpoint."""
-    import httpx
-
     api_key = os.environ.get("OPENROUTER_API_KEY")
     model = os.environ.get(
         "OPENROUTER_EMBEDDING_MODEL", "openai/text-embedding-3-small"
     )
 
     if not api_key:
+        log_event("embedding_skipped", reason="missing_credentials")
         return None
 
     try:
-        async with httpx.AsyncClient(timeout=5.0) as client:
+        async with asyncio.timeout(EMBEDDING_TIMEOUT), httpx.AsyncClient(timeout=EMBEDDING_TIMEOUT) as client:
             resp = await client.post(
                 "https://openrouter.ai/api/v1/embeddings",
                 headers={
@@ -439,10 +557,15 @@ async def embed_text(text: str) -> Optional[list[float]]:
                 json={"model": model, "input": text},
             )
             if resp.status_code != 200:
+                log_event("embedding_fallback", level=logging.WARNING, provider_status=resp.status_code)
                 return None
             data = resp.json()
-            return data["data"][0]["embedding"]
-    except Exception:
+            vector = data["data"][0]["embedding"]
+            if not isinstance(vector, list) or not vector or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in vector):
+                raise ValueError("Invalid query embedding")
+            return vector
+    except Exception as error:
+        log_event("embedding_fallback", level=logging.WARNING, **failure_fields(error))
         return None
 
 
@@ -450,9 +573,11 @@ async def semantic_search(
     question: str, records: list[SearchRecord], top_k: int = 5
 ) -> Optional[list[SearchRecord]]:
     if not EMBEDDINGS:
+        log_event("embedding_skipped", reason="no_compatible_cache")
         return None
 
-    question_embedding = await embed_text(question)
+    with measured_stage("embedding"):
+        question_embedding = await embed_text(question)
     if question_embedding is None:
         return None
 
@@ -519,9 +644,11 @@ def normalize_quote(value):
 def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]) -> GroundedAnswer:
     if output.insufficient_evidence:
         if output.claims:
+            log_event("validation_rejected", reason="claims_with_abstention")
             raise ModelRetry("An insufficient-evidence response must have no claims.")
         return output
     if not output.claims:
+        log_event("validation_rejected", reason="empty_answer")
         raise ModelRetry("Provide supported claims, or set insufficient_evidence=true.")
     allowed = {r.id: r for r in records}
     used = set()
@@ -529,9 +656,11 @@ def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]
         for evidence in claim.evidence:
             record = allowed.get(evidence.source_id)
             if not record or normalize_quote(evidence.quote) not in normalize_quote(record.content):
+                log_event("validation_rejected", reason="unknown_source" if not record else "quote_mismatch")
                 raise ModelRetry("Each source_id must be from the supplied context and its quote must appear verbatim in that record's content.")
             used.add(evidence.source_id)
     if len(used) > 3:
+        log_event("validation_rejected", reason="too_many_sources")
         raise ModelRetry("Use at most three source records in the answer.")
     return output
 
@@ -539,7 +668,11 @@ def validate_grounded_answer(output: GroundedAnswer, records: list[SearchRecord]
 async def retrieve_records(question: str) -> list[SearchRecord]:
     lexical = lexical_search(question, RECORDS, top_k=8)
     semantic = await semantic_search(question, RECORDS, top_k=8)
+    log_event("retrieval_results", keyword_count=len(lexical), semantic_count=None if semantic is None else len(semantic),
+              retrieval_mode="keyword" if semantic is None else "hybrid")
     if semantic is None:
+        if not lexical and EMBEDDINGS:
+            raise RetrievalUnavailable("Semantic retrieval unavailable and no keyword evidence")
         return lexical[:6]
     # Reciprocal rank fusion combines ranked lists without comparing incompatible raw scores.
     scores, by_id = defaultdict(float), {}
@@ -572,32 +705,102 @@ SYSTEM_PROMPT = (
 def create_agent(records: list[SearchRecord]) -> Agent:
     api_key = os.environ.get("OPENROUTER_API_KEY")
     if not api_key:
-        raise RuntimeError("OPENROUTER_API_KEY environment variable is required")
+        raise ConfigurationError("OPENROUTER_API_KEY environment variable is required")
+    provider = OpenRouterProvider(api_key=api_key, app_url="https://burakdemirel.dev", app_title="Burak Demirel Personal Website Ask AI")
+    # Retry once explicitly below; avoid stacking SDK retries inside our deadline.
+    provider.client.max_retries = 0
     model = OpenRouterModel(os.environ.get("OPENROUTER_MODEL", "openai/gpt-4o-mini"),
-        provider=OpenRouterProvider(api_key=api_key, app_url="https://burakdemirel.dev", app_title="Burak Demirel Personal Website Ask AI"))
+        provider=provider)
     agent = Agent(model, output_type=GroundedAnswer, system_prompt=SYSTEM_PROMPT, retries=1)
 
     @agent.output_validator
     def validate(output: GroundedAnswer) -> GroundedAnswer:
-        return validate_grounded_answer(output, records)
+        with measured_stage("validation"):
+            return validate_grounded_answer(output, records)
 
     return agent
 
 
 async def ask_agent(question: str, context: str, records: list[SearchRecord]) -> GroundedAnswer:
-    result = await asyncio.wait_for(create_agent(records).run(
-        f"Website records (JSON data):\n{context}\n\nQuestion:\n{question}"), timeout=20.0)
-    return result.output
+    async with asyncio.timeout(GENERATION_TIMEOUT), create_agent(records) as agent:
+        for attempt in range(2):
+            try:
+                result = await agent.run(
+                    f"Website records (JSON data):\n{context}\n\nQuestion:\n{question}",
+                    model_settings={"timeout": PROVIDER_TIMEOUT},
+                )
+                return result.output
+            except Exception as error:
+                retryable = (isinstance(error, (httpx.TransportError, APIConnectionError))
+                    or isinstance(error, ModelHTTPError) and error.status_code in {408, 500, 502, 503, 504})
+                if attempt or not retryable:
+                    raise
+                log_event("provider_retry", level=logging.WARNING, attempt=attempt + 2, **failure_fields(error))
+                await asyncio.sleep(0.25)
+    raise RuntimeError("Answer attempt did not complete")
+
+
+def source_excerpt(record: SearchRecord, question: str) -> str:
+    """Choose an original passage, without synthesizing claims on the failure path."""
+    terms = set(tokenize(question))
+    paragraphs = [part.strip() for part in record.content.split("\n\n") if part.strip()]
+    if not paragraphs:
+        return ""
+    excerpt = max(paragraphs, key=lambda part: len(terms & set(tokenize(part))))
+    if len(excerpt) > 600:
+        prefix = excerpt[:600]
+        endings = list(re.finditer(r"[.!?](?=\s|$)", prefix))
+        excerpt = prefix[:endings[-1].end()] if endings and endings[-1].end() >= 200 else prefix.rsplit(" ", 1)[0].rstrip()
+    return excerpt
+
+
+def source_fallback(question: str, records: list[SearchRecord]) -> AskResponse:
+    sources, seen = [], set()
+    for record in records:
+        key = record.conceptId or (record.title, record.url)
+        excerpt = source_excerpt(record, question)
+        if key in seen or not excerpt:
+            continue
+        seen.add(key)
+        sources.append(Source(title=record.title, section=record.section, url=record.url,
+                              excerpt=excerpt, knowledge_url=record.knowledgeUrl))
+        if len(sources) == 3:
+            break
+    if not sources:
+        raise RuntimeError("No source excerpts available for fallback")
+    log_event("source_fallback", source_count=len(sources))
+    return AskResponse(
+        answer="I couldn’t generate a reliable answer right now. These passages from the website may help.",
+        sources=sources, mode="sources_only")
 
 
 async def answer_question(question: str) -> AskResponse:
-    context, included = select_context(await retrieve_records(question))
+    with measured_stage("retrieval"):
+        retrieved = await retrieve_records(question)
+    with measured_stage("context"):
+        context, included = select_context(retrieved)
+        trace = _diagnostics.get()
+        if trace:
+            trace.evidence = included
+        log_event("context_selected", retrieved_count=len(retrieved), included_count=len(included),
+                  context_chars=len(context), record_ids=[record.id for record in included])
     if not included:
-        return AskResponse(answer=ABSTENTION, sources=[])
-    output = await ask_agent(question, context, included)
-    validate_grounded_answer(output, included)
+        if retrieved:
+            log_event("context_unavailable", level=logging.WARNING, reason="records_exceeded_budget")
+            return source_fallback(question, retrieved)
+        log_event("abstained", reason="no_retrieval_matches")
+        return AskResponse(answer=ABSTENTION, sources=[], mode="no_evidence")
+    try:
+        with measured_stage("generation"):
+            output = await ask_agent(question, context, included)
+        with measured_stage("validation"):
+            validate_grounded_answer(output, included)
+    except Exception as error:
+        log_event("answer_failed", level=logging.ERROR, **failure_fields(error))
+        return source_fallback(question, included)
     if output.insufficient_evidence:
-        return AskResponse(answer=ABSTENTION, sources=[])
+        log_event("abstained", reason="model_insufficient_evidence")
+        return AskResponse(answer=ABSTENTION, sources=[], mode="no_evidence")
     by_id = {record.id: record for record in included}
     sources, by_source = [], {}
     for claim in output.claims:
@@ -620,7 +823,7 @@ async def answer_question(question: str) -> AskResponse:
 
 
 @app.post("/api/ask")
-async def ask(request: AskRequest, raw_request: Request) -> AskResponse:
+async def ask(request: AskRequest, raw_request: Request):
     question = request.question.strip()
     if not question:
         raise HTTPException(status_code=400, detail="Question cannot be empty")
@@ -629,17 +832,33 @@ async def ask(request: AskRequest, raw_request: Request) -> AskResponse:
     if not client_ip:
         client_ip = raw_request.client.host if raw_request.client else "unknown"
 
-    if await check_rate_limit(client_ip):
-        raise HTTPException(status_code=429, detail="Too many requests. Please try again later.")
-
-    start = time.time()
+    trace = _diagnostics.get()
+    remaining = REQUEST_TIMEOUT - (time.monotonic() - trace.started) if trace else REQUEST_TIMEOUT
     try:
-        response = await answer_question(question)
-    except asyncio.TimeoutError:
-        logger.error("Agent timed out")
-        raise HTTPException(status_code=504, detail="The AI took too long to respond. Please try again.")
-    except Exception:
-        logger.exception("Ask AI request failed")
-        raise HTTPException(status_code=500, detail="Something went wrong. Please try again later.")
-    logger.info("Answered in %.2fs; sources=%d", time.time() - start, len(response.sources))
+        async with asyncio.timeout(max(0, remaining)):
+            with measured_stage("rate_limit"):
+                limited = await check_rate_limit(client_ip)
+            if limited:
+                raise HTTPException(status_code=429, detail="Too many requests. Please try again later.",
+                                    headers={"Retry-After": str(_RATE_WINDOW)})
+            response = await answer_question(question)
+    except HTTPException:
+        raise
+    except Exception as error:
+        failure = failure_fields(error)
+        log_event("request_failed", level=logging.ERROR, **failure)
+        if trace and trace.evidence:
+            response = source_fallback(question, trace.evidence)
+        else:
+            timeout = failure["category"] == "timeout"
+            return JSONResponse(status_code=504 if timeout else 503, content={
+                "detail": "The AI took too long to respond. Please try again." if timeout else
+                          "Ask AI is temporarily unavailable. Please try again shortly.",
+                "code": "timeout" if timeout else "unavailable",
+                "request_id": trace.request_id if trace else None,
+            })
+    if trace:
+        trace.mode = response.mode
+        response.request_id = trace.request_id
+    log_event("answer_ready", mode=response.mode, source_count=len(response.sources))
     return response

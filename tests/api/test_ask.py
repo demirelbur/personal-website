@@ -84,7 +84,9 @@ async def test_error_responses_do_not_leak_internals(client):
             json={"question": "test"},
             headers={"x-forwarded-for": "9.9.9.9"},
         )
-        assert resp.status_code == 500
+        assert resp.status_code == 503
         body = resp.json()
         assert "secret" not in body.get("detail", "")
-        assert "Something went wrong" in body.get("detail", "")
+        assert "temporarily unavailable" in body.get("detail", "")
+        assert body["code"] == "unavailable"
+        assert body["request_id"] == resp.headers["x-request-id"]

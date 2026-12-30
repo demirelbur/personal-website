@@ -15,7 +15,10 @@ interface Message {
   role: "user" | "assistant";
   content: string;
   sources?: Source[];
+  mode?: "answer" | "no_evidence" | "sources_only";
 }
+
+class AskAIRequestError extends Error {}
 
 function cleanAnswerText(text: string): string {
   let cleaned = text;
@@ -171,6 +174,11 @@ export function AskAIPanel({
       setLoading(true);
       loadingRef.current = true;
       setError(null);
+      let timedOut = false;
+      const requestTimer = window.setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, 30_000);
 
       try {
         const resp = await fetch("/api/ask", {
@@ -181,23 +189,34 @@ export function AskAIPanel({
         });
 
         if (!resp.ok) {
-          const text = await resp.text();
-          throw new Error(text || `Error ${resp.status}`);
+          const messages: Record<number, string> = {
+            400: "Please enter a question before sending.",
+            422: "Please keep your question between 1 and 500 characters.",
+            429: "You’ve sent several questions recently. Please wait a minute and try again.",
+            504: "The answer took too long. Please try again shortly.",
+          };
+          throw new AskAIRequestError(messages[resp.status] ?? "Ask AI is temporarily unavailable. Please try again shortly.");
         }
 
         const data = await resp.json();
+        if (controller.signal.aborted) return;
         const assistantMessage: Message = {
           id: crypto.randomUUID(),
           role: "assistant",
           content: cleanAnswerText(data.answer),
           sources: data.sources,
+          mode: data.mode,
         };
 
         setMessages((prev) => [...prev, assistantMessage]);
       } catch (e) {
-        if (e instanceof DOMException && e.name === "AbortError") return;
-        setError(e instanceof Error ? e.message : "Something went wrong");
+        if (e instanceof DOMException && e.name === "AbortError") {
+          if (timedOut) setError("The answer took too long. Please try again shortly.");
+          return;
+        }
+        setError(e instanceof AskAIRequestError ? e.message : "Couldn’t reach Ask AI. Please check your connection and try again.");
       } finally {
+        window.clearTimeout(requestTimer);
         if (abortRef.current === controller) {
           loadingRef.current = false;
           setLoading(false);
@@ -391,7 +410,7 @@ export function AskAIPanel({
                   {msg.sources && msg.sources.length > 0 && (
                     <div>
                       <p className="text-[10px] font-medium text-text-muted uppercase tracking-widest mb-2">
-                        Sources
+                        {msg.mode === "sources_only" ? "Search results" : "Sources"}
                       </p>
                       <div className="space-y-1.5">
                         {msg.sources.map((source) => (
@@ -433,7 +452,7 @@ export function AskAIPanel({
 
           {/* Error */}
           {error && (
-            <div className="py-3 px-3 rounded-[var(--radius-sm)] border border-error/30 bg-error/5 text-xs text-error">
+            <div role="alert" className="py-3 px-3 rounded-[var(--radius-sm)] border border-error/30 bg-error/5 text-xs text-error">
               {error}
             </div>
           )}
