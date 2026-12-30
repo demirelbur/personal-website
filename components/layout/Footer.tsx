@@ -10,7 +10,15 @@ export function Footer() {
         <p className="text-sm text-text-muted">
           &copy; {new Date().getFullYear()} {profile.name}. {copy.ui.copyright}
         </p>
-        <SocialIcons />
+        <div className="flex flex-col sm:flex-row items-center gap-3">
+          <a
+            href="/knowledge/index.md"
+            className="inline-flex items-center min-h-[44px] text-sm text-text-muted hover:text-accent-text transition-colors"
+          >
+            Knowledge (OKF)
+          </a>
+          <SocialIcons />
+        </div>
       </Container>
     </footer>
   );

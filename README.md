@@ -76,6 +76,33 @@ The About and Contact pages offer `public/burak-demirel-cv.pdf` as a download.
 Replace that file to update the CV; its URL is configured in `content/profile.ts`.
 Check that the PDF is intended for public download before replacing it.
 
+## Open Knowledge Format export
+
+The footer links to `/knowledge/index.md`, an OKF v0.3 bundle generated from the
+same `content/*.ts` files as the website. It contains the public profile,
+experience, project case studies, and publication, patent, and book summaries.
+Markdown files are served as UTF-8 plain text so browsers can display them inline.
+Publication entries retain acceptance wording and link to source pages and
+available DOI/publisher/preprint URLs. Full papers and CV contents are not copied.
+
+Run `npm run knowledge:generate` after editing content. Development startup and
+production builds also generate the bundle. `npm run knowledge:check` validates
+YAML, index conventions, source footnotes, internal links, and synchronization.
+This checks the website's generated export, not every possible OKF feature.
+
+Generation timestamps change only when an entry's exported knowledge changes;
+whitespace changes and link repairs do not reset them.
+They describe the export, not independent verification of its claims. No human
+verification, review deadline, or content license is invented. Existing bundle
+frontmatter, verification history, and extension metadata are preserved when
+regenerating. Review metadata can be recorded in a concept's frontmatter after a
+real review; update descriptive content in `content/`, not the generated body.
+Keep the bundle's `okf_version` at `0.3` until the generator is migrated.
+
+The exporter makes no API calls and needs no credentials. It adds static files
+to the existing Vercel deployment. Ask AI continues to use `search-index.json`;
+consuming OKF review and provenance metadata is a separate future integration.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

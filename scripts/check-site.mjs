@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
+import { readKnowledgeBundle } from "./generate-knowledge.mjs";
+import { validateKnowledgeBundle } from "./knowledge-data.mjs";
 
 // Run against a production preview: npm run site:check -- http://127.0.0.1:3001
 const base = new URL(process.argv[2] ?? "http://127.0.0.1:3001");
@@ -35,6 +37,7 @@ for (const canonical of locations) {
   const response = await get(path);
   assert.equal(response.status, 200, `${path}: page must load`);
   const doc = documentOf(response.body);
+  assert.ok(doc.querySelector('footer a[href="/knowledge/index.md"]'), `${path}: OKF footer link`);
   const meta = (name) => doc.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.content;
   assert.equal(doc.querySelectorAll('link[rel="canonical"]').length, 1, `${path}: exactly one canonical`);
   assert.equal(new URL(doc.querySelector('link[rel="canonical"]')?.href).href, canonical.href, `${path}: canonical URL`);
@@ -92,4 +95,12 @@ assert.ok(robots.body.toString().includes(`Sitemap: ${origin}/sitemap.xml`));
 for (const path of ["/missing-page-check", "/projects/missing-project-check", "/blog/missing-post-check", "/og/missing-image-check"]) {
   assert.equal((await get(path)).status, 404, `${path}: unknown routes must return 404`);
 }
-console.log(`Passed: ${locations.length} pages, ${images.size} social images, ${links.size} internal link targets, CV downloads, robots, sitemap, and 404 responses.`);
+const knowledge = readKnowledgeBundle();
+const concepts = validateKnowledgeBundle(knowledge);
+for (const [file, text] of knowledge) {
+  const response = await get(`/knowledge/${file}`);
+  assert.equal(response.status, 200, `${file}: OKF file must load`);
+  assert.match(response.headers.get("content-type"), /^text\/plain; charset=utf-8/i);
+  assert.equal(response.body.toString(), text, `${file}: serve exact Markdown, not an HTML fallback`);
+}
+console.log(`Passed: ${locations.length} pages, ${images.size} social images, ${links.size} internal link targets, ${concepts} OKF concepts, CV downloads, robots, sitemap, and 404 responses.`);

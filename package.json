@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "npm run search:generate",
+    "predev": "npm run search:generate && npm run knowledge:generate",
     "dev": "next dev",
-    "prebuild": "npm run search:generate && node scripts/generate-search-embeddings.mjs --if-configured",
+    "prebuild": "npm run search:generate && npm run knowledge:generate && npm run knowledge:check && node scripts/generate-search-embeddings.mjs --if-configured",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -14,6 +14,8 @@
     "test:api": "uv run --group dev pytest tests/api -q",
     "search:generate": "node scripts/generate-search-index.mjs",
     "search:check": "node scripts/generate-search-index.mjs --check",
+    "knowledge:generate": "node scripts/generate-knowledge.mjs",
+    "knowledge:check": "node scripts/generate-knowledge.mjs --check",
     "site:check": "node scripts/check-site.mjs",
     "search:embeddings": "npm run search:generate && node scripts/generate-search-embeddings.mjs"
   },
@@ -40,6 +42,7 @@
     "jsdom": "^29.1.1",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.5",
+    "yaml": "^2.9.1"
   }
 }
