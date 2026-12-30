@@ -122,39 +122,38 @@ export const projectCards: ProjectCardData[] = [
     href: "/projects/agentic-ai-networks",
   },
   {
-    category: "PROJECT / AGENTIC COMMERCE",
+    category: "PROJECT / AGENTIC AI",
     filterCategory: "Agentic AI",
-    title: "Agentic Product Recommendation System",
+    title: "CineMind",
     subtitle:
-      "Conversational product discovery system combining multi-agent LLM workflows with hybrid retrieval.",
+      "A full-stack AI movie recommendation app, from natural-language preferences to explained suggestions.",
     metrics: [
-      { label: "Constraint", value: "Grounded product attributes" },
-      { label: "System", value: "RAG + structured validation" },
-      { label: "Impact", value: "Zero hallucinated attributes" },
+      { label: "Constraint", value: "Natural-language preferences" },
+      { label: "System", value: "Two agents + SQL retrieval" },
+      { label: "Impact", value: "Live full-stack application" },
     ],
     details: [
       {
         label: "What I built",
-        text: "A multi-agent recommendation workflow with retrieval-augmented product discovery and structured validation.",
+        text: "A two-agent movie recommendation workflow with typed intent parsing, PostgreSQL retrieval, and a Next.js interface.",
       },
       {
         label: "Why it mattered",
-        text: "Improved reliability of conversational product discovery by grounding recommendations in verified product attributes.",
+        text: "Lets visitors describe what they want to watch in their own words and explore suggestions with explanations and movie details.",
       },
       {
         label: "My role",
-        text: "Designed the agent workflow, retrieval layer, validation logic, and API interface.",
+        text: "Built the agent workflow, retrieval layer, FastAPI backend, frontend, and containerized deployment.",
       },
     ],
     stack: [
-      "RAG",
-      "Pydantic",
       "Pydantic AI",
-      "Pydantic Graph",
-      "ChromaDB",
       "FastAPI",
+      "PostgreSQL",
+      "Next.js",
+      "Docker",
     ],
-    href: "/projects/agentic-recommendation",
+    href: "/projects/cinemind",
   },
 ];
 

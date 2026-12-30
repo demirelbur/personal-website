@@ -27,6 +27,7 @@ export interface Project {
   productionLine?: string;
   metrics?: ProjectMetric[];
   architecture?: string[];
+  demo?: ProjectLink;
   links?: ProjectLink[];
   body?: string;
   category?: string;
@@ -319,25 +320,72 @@ By replacing static heuristics with adaptive policies, it improves efficiency, r
     ],
   },
   {
-    title: "Agentic Product Recommendation System",
-    slug: "agentic-recommendation",
-    category: "PROJECT / AGENTIC COMMERCE",
+    title: "CineMind",
+    slug: "cinemind",
+    category: "PROJECT / AGENTIC AI",
     description:
-      "Conversational recommendation system combining multi-agent LLM pipelines with hybrid retrieval for e-commerce product discovery.",
+      "A full-stack AI movie recommendation app that turns natural-language preferences into personalized suggestions with explanations and rich movie details.",
     problem:
-      "Users couldn't express qualitative intent (taste, style, pairing) through traditional keyword or filter-based product search.",
+      "Movie discovery often starts with a mood, a theme, or a combination of preferences that is difficult to express through a search box and fixed filters.",
     solution:
-      "Combined structured SQL filtering with semantic vector search (ChromaDB + sentence-transformers), with schema-validated outputs and contradiction detection to prevent hallucination.",
-    outcome: "Reliable conversational product discovery with zero hallucinated attributes",
-    takeaway: "Reliable conversational product discovery with zero hallucinated attributes",
+      "Built a two-agent workflow with typed intent parsing, deterministic PostgreSQL candidate retrieval, and LLM ranking, delivered through a FastAPI backend and Next.js frontend.",
+    outcome: "A live movie discovery app with an open-source implementation",
+    takeaway: "From natural-language preferences to a deployed recommendation product",
     summaryMetrics: [
-      { label: "IMPACT", value: "reliable discovery" },
-      { label: "STACK", value: "FastAPI + RAG" },
-      { label: "OUTCOME", value: "zero hallucinations" },
+      { label: "INPUT", value: "natural-language preferences" },
+      { label: "SYSTEM", value: "two agents + SQL retrieval" },
+      { label: "OUTCOME", value: "live full-stack application" },
     ],
-    tech: ["Python", "FastAPI", "ChromaDB", "Pydantic", "RAG"],
-    year: 2024,
+    tech: ["Python", "FastAPI", "Pydantic AI", "PostgreSQL", "Next.js", "Docker"],
+    year: 2026,
     featured: true,
-    mobileHighlight: "zero hallucinations · reliable discovery",
+    mobileHighlight: "two-agent workflow · live movie discovery",
+    demo: {
+      label: "Try CineMind",
+      url: "https://cinemind.burakdemirel.dev",
+    },
+    links: [
+      {
+        label: "Source code on GitHub",
+        url: "https://github.com/demirelbur/cinemind",
+      },
+    ],
+    body: `## The Problem
+
+People often know the kind of film they want without knowing its title. A request can combine genre, mood, release period, exclusions, and a particular theme. CineMind gives those preferences a natural-language interface and connects them to a structured movie catalog.
+
+## The Published Application
+
+CineMind pairs a Next.js interface with a Python FastAPI backend. Visitors describe what they want to watch and receive movie cards with explanations, posters, ratings, cast information, and trailer links. TMDB enrichment supplies the catalog's additional metadata.
+
+The published implementation separates intent understanding, retrieval, and recommendation:
+
+- **Parse intent:** A Pydantic AI agent converts the request into typed preferences, including genre, years, exclusions, and the requested number of results.
+- **Retrieve candidates:** Application-owned PostgreSQL queries select a shortlist using the parsed filters. The language model does not generate SQL.
+- **Rank and explain:** A second agent receives the candidate movies and is instructed to recommend from that shortlist, returning structured suggestions and explanations.
+- **Present results:** The frontend translates the API response into movie cards, with loading and error states around the request.
+
+Typed schemas and output retries validate response structure. They do not establish that every generated explanation is factually correct. The published retrieval path can also broaden filters when it finds no candidates; improving this behavior is part of the next version.
+
+## What I Built
+
+I developed the application across the agent workflow, catalog retrieval, API, and user interface. The backend uses Pydantic AI, Pydantic, SQLAlchemy, and PostgreSQL; the frontend uses Next.js, React, and TypeScript.
+
+The repository includes Docker Compose services for the database, API, frontend, and Nginx reverse proxy, with deployment instructions for Hetzner and Cloudflare. Tests separate deterministic schema and retrieval checks from live LLM integration tests.
+
+## Next Version: Local Development
+
+The newer local development branch extends the published application with:
+
+- **Semantic retrieval:** Query embeddings and pgvector cosine search rank eligible movies after SQL hard filters.
+- **Stronger grounding:** Candidate-ID validation, catalog-sourced supporting text, and explicit handling of partial or unsupported matches.
+- **Clearer constraints:** Clarification for conflicting requests and no silent relaxation of hard filters.
+- **Evaluation and feedback:** Regression queries, request measurements, anonymous relevance feedback, and a reviewed calibration workflow.
+
+These improvements are implemented locally and are described separately from the published main branch. Calibration requires reviewed data and validation before activation; it is not presented as a deployed accuracy guarantee.
+
+## Why It Matters
+
+CineMind brings together language-model orchestration, structured data retrieval, and full-stack delivery in a usable product. Its ongoing development focuses on making recommendation behavior easier to inspect, measure, and improve.`,
   },
 ];

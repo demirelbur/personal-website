@@ -6,6 +6,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/lib/theme";
 import { profile } from "@/content/profile";
+import { socialLinks } from "@/content/social";
+import { createPageMetadata, sitePages, siteUrl } from "@/lib/site-metadata";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,9 +27,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const siteUrl = "https://burakdemirel.dev";
-
 export const metadata: Metadata = {
+  ...createPageMetadata(sitePages.home),
   metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name} — ${profile.role}`,
@@ -48,19 +49,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteUrl,
-    siteName: profile.name,
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.summary,
-  },
-  twitter: {
-    card: "summary",
-    title: `${profile.name} — ${profile.role}`,
-    description: profile.summary,
-  },
   robots: {
     index: true,
     follow: true,
@@ -72,9 +60,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: {
-    canonical: siteUrl,
-  },
 };
 
 const jsonLd = {
@@ -85,10 +70,7 @@ const jsonLd = {
   jobTitle: "ML Systems Engineer",
   description: profile.summary,
   email: profile.email,
-  sameAs: [
-    "https://github.com/demirelbur",
-    "https://linkedin.com/in/demirelbu",
-  ],
+  sameAs: socialLinks.filter((link) => link.url.startsWith("https://")).map((link) => link.url),
   knowsAbout: [
     "Reinforcement Learning",
     "Machine Learning Systems",

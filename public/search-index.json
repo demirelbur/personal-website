@@ -209,20 +209,34 @@
     "content": "models optimized for deterministic, low-latency inference. The distilled model is deployed directly in the baseband pipeline, enabling real-time decisions under sub-30μs constraints. Continuous validation in live networks ensures robustness under non-stationary conditions. Design Decisions - Policy Distillation — Compress high-capacity RL policies into models meeting strict latency budgets. - Simulation-Driven Training — Train in system-level simulators approximating real-world radio conditions. - Latency-Constrained Design — Prioritize deterministic execution and predictable runtime over model complexity. - Closed-Loop Integration — Embed inference directly into the link adaptation control loop. - Robustness to Non-Stationarity — Handle distribution shifts in dynamic network environments. - Stability-Aware Optimization — Use conservative updates to ensure reliable production behavior. Results - +20% throughput in live 5G networks - +10% spectral efficiency in live 5G networks - <30μs latency on baseband hardware - Deployed with Tier-1 operators Impact This system demonstrates that reinforcement learning can operate reliably in real-world communication infrastructure. By replacing static heuristics with adaptive policies, it improves efficiency, responsiveness, and robustness in live networks — enabling AI-native radio systems. Lessons Learned - Deployment is the bottleneck — Reliability under real-world constraints dominates performance. - Simulation–reality gap dominates — Strong simulation results do not guarantee production success. - Latency reshapes model design — Sub-30μs constraints require aggressive compression and simplification. - Stability > peak performance — Production favors predictable behavior over aggressive optimization. - System integration defines success — ML performance depends as much on infrastructure as on algorithms."
   },
   {
-    "id": "project-agentic-recommendation",
-    "title": "Agentic Product Recommendation System",
+    "id": "project-cinemind",
+    "title": "CineMind",
     "section": "Projects",
-    "url": "/projects/agentic-recommendation",
+    "url": "/projects/cinemind",
     "tags": [
       "Python",
       "FastAPI",
-      "ChromaDB",
-      "Pydantic",
-      "RAG",
       "Pydantic AI",
-      "Pydantic Graph"
+      "PostgreSQL",
+      "Next.js",
+      "Docker"
     ],
-    "content": "Conversational recommendation system combining multi-agent LLM pipelines with hybrid retrieval for e-commerce product discovery. Year: 2024. Users couldn't express qualitative intent (taste, style, pairing) through traditional keyword or filter-based product search. Combined structured SQL filtering with semantic vector search (ChromaDB + sentence-transformers), with schema-validated outputs and contradiction detection to prevent hallucination. Reliable conversational product discovery with zero hallucinated attributes IMPACT: reliable discovery. STACK: FastAPI + RAG. OUTCOME: zero hallucinations. What I built: A multi-agent recommendation workflow with retrieval-augmented product discovery and structured validation. Why it mattered: Improved reliability of conversational product discovery by grounding recommendations in verified product attributes. My role: Designed the agent workflow, retrieval layer, validation logic, and API interface."
+    "content": "A full-stack AI movie recommendation app that turns natural-language preferences into personalized suggestions with explanations and rich movie details. Year: 2026. Movie discovery often starts with a mood, a theme, or a combination of preferences that is difficult to express through a search box and fixed filters. Built a two-agent workflow with typed intent parsing, deterministic PostgreSQL candidate retrieval, and LLM ranking, delivered through a FastAPI backend and Next.js frontend. A live movie discovery app with an open-source implementation INPUT: natural-language preferences. SYSTEM: two agents + SQL retrieval. OUTCOME: live full-stack application. What I built: A two-agent movie recommendation workflow with typed intent parsing, PostgreSQL retrieval, and a Next.js interface. Why it mattered: Lets visitors describe what they want to watch in their own words and explore suggestions with explanations and movie details. My role: Built the agent workflow, retrieval layer, FastAPI backend, frontend, and containerized deployment. The Problem People often know the kind of film they want without knowing its title. A request can combine genre, mood, release period, exclusions, and a particular theme. CineMind gives those preferences a natural-language interface and connects them to a structured movie catalog. The Published Application CineMind pairs a Next.js interface with a Python FastAPI backend. Visitors describe what they want to watch and receive movie cards with explanations, posters, ratings, cast information, and trailer links. TMDB enrichment supplies the catalog's additional metadata. The published implementation separates intent understanding, retrieval, and recommendation: - Parse intent: A Pydantic AI agent converts the request into typed preferences, including genre, years, exclusions, and the requested number of results. - Retrieve candidates: Application-owned PostgreSQL queries select a shortlist using the parsed filters. The language model does not generate SQL. - Rank and explain: A second agent receives the candidate movies and is instructed to recommend from that shortlist, returning structured suggestions and explanations. - Present results: The frontend translates the API response into movie cards, with loading and error states around the request. Typed schemas and output retries validate response structure. They do not establish that"
+  },
+  {
+    "id": "project-cinemind-part-2",
+    "title": "CineMind",
+    "section": "Projects",
+    "url": "/projects/cinemind",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Pydantic AI",
+      "PostgreSQL",
+      "Next.js",
+      "Docker"
+    ],
+    "content": "every generated explanation is factually correct. The published retrieval path can also broaden filters when it finds no candidates; improving this behavior is part of the next version. What I Built I developed the application across the agent workflow, catalog retrieval, API, and user interface. The backend uses Pydantic AI, Pydantic, SQLAlchemy, and PostgreSQL; the frontend uses Next.js, React, and TypeScript. The repository includes Docker Compose services for the database, API, frontend, and Nginx reverse proxy, with deployment instructions for Hetzner and Cloudflare. Tests separate deterministic schema and retrieval checks from live LLM integration tests. Next Version: Local Development The newer local development branch extends the published application with: - Semantic retrieval: Query embeddings and pgvector cosine search rank eligible movies after SQL hard filters. - Stronger grounding: Candidate-ID validation, catalog-sourced supporting text, and explicit handling of partial or unsupported matches. - Clearer constraints: Clarification for conflicting requests and no silent relaxation of hard filters. - Evaluation and feedback: Regression queries, request measurements, anonymous relevance feedback, and a reviewed calibration workflow. These improvements are implemented locally and are described separately from the published main branch. Calibration requires reviewed data and validation before activation; it is not presented as a deployed accuracy guarantee. Why It Matters CineMind brings together language-model orchestration, structured data retrieval, and full-stack delivery in a usable product. Its ongoing development focuses on making recommendation behavior easier to inspect, measure, and improve."
   },
   {
     "id": "pub-journal-agentic-ai-for-intent-management-and-control-in-autonomous-communication-networks",

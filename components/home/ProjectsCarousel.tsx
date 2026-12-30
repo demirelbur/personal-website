@@ -57,16 +57,16 @@ const carouselContent: CarouselCardContent[] = [
     href: "/projects/agentic-ai-networks",
   },
   {
-    category: "PROJECT / AGENTIC COMMERCE",
-    title: "Agentic Product Recommendation System",
-    thesis: "Conversational product discovery with grounded retrieval and structured validation.",
-    constraint: "Grounded product attributes",
-    system: "RAG + structured validation",
-    impact: "Zero hallucinated attributes",
-    description: "Built a multi-agent recommendation workflow for reliable product discovery with verified attributes.",
-    chips: ["FastAPI", "ChromaDB", "Pydantic", "RAG"],
-    outcome: "Reliable conversational recommendations with verified attributes",
-    href: "/projects/agentic-recommendation",
+    category: "PROJECT / AGENTIC AI",
+    title: "CineMind",
+    thesis: "AI movie discovery through natural-language preferences and explained recommendations.",
+    constraint: "Natural-language preferences",
+    system: "Two agents + SQL retrieval",
+    impact: "Live full-stack application",
+    description: "Built the recommendation workflow, FastAPI backend, Next.js interface, and containerized deployment.",
+    chips: ["FastAPI", "Pydantic AI", "PostgreSQL", "Next.js"],
+    outcome: "A live movie discovery app with an open-source implementation",
+    href: "/projects/cinemind",
   },
 ];
 
@@ -336,7 +336,7 @@ export function ProjectsCarousel() {
 
       {/* Mobile: vertical list */}
       <div className="md:hidden space-y-4">
-        {carouselContent.slice(0, 3).map((card) => (
+        {carouselContent.map((card) => (
           <MobileProjectCard key={card.href} card={card} />
         ))}
         <div className="pt-2">

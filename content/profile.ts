@@ -45,6 +45,7 @@ That means I usually think beyond model accuracy: latency, throughput, system bo
 
 My favorite problems are the ones where machine learning, systems engineering, and domain knowledge all matter at the same time.`,
   email: "burak.demirel@protonmail.com",
+  cv: "/burak-demirel-cv.pdf",
   stats: {
     papers: "25+",
     patents: "15+",

@@ -14,6 +14,7 @@
     "test:api": "uv run --group dev pytest tests/api -q",
     "search:generate": "node scripts/generate-search-index.mjs",
     "search:check": "node scripts/generate-search-index.mjs --check",
+    "site:check": "node scripts/check-site.mjs",
     "search:embeddings": "npm run search:generate && node scripts/generate-search-embeddings.mjs"
   },
   "dependencies": {

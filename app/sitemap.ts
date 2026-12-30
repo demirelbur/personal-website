@@ -1,22 +1,20 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/content/projects";
 import { posts } from "@/content/blog";
-
-const siteUrl = "https://burakdemirel.dev";
+import { siteUrl } from "@/lib/site-metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
-    { url: siteUrl, lastModified: new Date(), priority: 1.0 },
-    { url: `${siteUrl}/about`, lastModified: new Date(), priority: 0.8 },
-    { url: `${siteUrl}/projects`, lastModified: new Date(), priority: 0.9 },
-    { url: `${siteUrl}/research`, lastModified: new Date(), priority: 0.8 },
-    { url: `${siteUrl}/blog`, lastModified: new Date(), priority: 0.7 },
-    { url: `${siteUrl}/contact`, lastModified: new Date(), priority: 0.6 },
+    { url: siteUrl, priority: 1.0 },
+    { url: `${siteUrl}/about`, priority: 0.8 },
+    { url: `${siteUrl}/projects`, priority: 0.9 },
+    { url: `${siteUrl}/research`, priority: 0.8 },
+    { url: `${siteUrl}/blog`, priority: 0.7 },
+    { url: `${siteUrl}/contact`, priority: 0.6 },
   ];
 
   const projectPages = projects.map((project) => ({
     url: `${siteUrl}/projects/${project.slug}`,
-    lastModified: new Date(),
     priority: 0.7,
   }));
 

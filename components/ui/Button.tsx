@@ -7,6 +7,7 @@ interface ButtonProps {
   variant?: "primary" | "secondary" | "text";
   className?: string;
   external?: boolean;
+  download?: string;
 }
 
 export function Button({
@@ -15,6 +16,7 @@ export function Button({
   variant = "primary",
   className = "",
   external = false,
+  download,
 }: ButtonProps) {
   const base =
     "inline-flex items-center justify-center text-sm font-medium transition-all duration-[var(--duration-base)] ease-[var(--ease-out)]";
@@ -28,6 +30,14 @@ export function Button({
   };
 
   const classes = `${base} ${variants[variant]} ${className}`;
+
+  if (href && download) {
+    return (
+      <a href={href} download={download} className={classes}>
+        {children}
+      </a>
+    );
+  }
 
   if (href) {
     return (

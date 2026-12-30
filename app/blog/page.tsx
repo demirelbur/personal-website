@@ -1,3 +1,4 @@
+import { createPageMetadata, sitePages } from "@/lib/site-metadata";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,12 +7,7 @@ import { posts } from "@/content/blog";
 import { profile } from "@/content/profile";
 import { copy } from "@/content/copy";
 
-export const metadata = {
-  title: "Blog",
-  description:
-    "Technical deep-dives on distributed RL, agentic AI, model compression, and production ML systems engineering.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = createPageMetadata(sitePages.blog);
 
 export default function WritingPage() {
   return (

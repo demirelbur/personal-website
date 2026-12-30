@@ -1,3 +1,4 @@
+import { createPageMetadata, sitePages } from "@/lib/site-metadata";
 import Image from "next/image";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
@@ -5,12 +6,7 @@ import { profile } from "@/content/profile";
 import { experience, education } from "@/content/experience";
 import portrait from "@/public/burak_demirel.jpg";
 
-export const metadata = {
-  title: "About",
-  description:
-    "ML Systems Engineer building production-grade AI for telecom networks. Background in reinforcement learning, distributed systems, and control.",
-  alternates: { canonical: "/about" },
-};
+export const metadata = createPageMetadata(sitePages.about);
 
 const focusAreas = [
   {
@@ -242,6 +238,11 @@ export default function AboutPage() {
                   turning research ideas into reliable production systems for
                   real-world networks.
                 </p>
+              </div>
+              <div className="mt-5">
+                <Button href={profile.cv} download="Burak-Demirel-CV.pdf" variant="secondary" className="min-h-11">
+                  Download CV (PDF)
+                </Button>
               </div>
             </div>
           </div>

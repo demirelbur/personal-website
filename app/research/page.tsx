@@ -1,3 +1,4 @@
+import { createPageMetadata, sitePages } from "@/lib/site-metadata";
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
@@ -5,12 +6,7 @@ import { ResearchPageClient } from "@/components/ResearchPageClient";
 import { FeaturedPublication } from "@/components/ui/FeaturedPublication";
 import { copy } from "@/content/copy";
 
-export const metadata = {
-  title: "Research & Publications",
-  description:
-    "25+ peer-reviewed papers and 15+ patents in reinforcement learning, control systems, RAN optimization, and production ML. 750+ citations.",
-  alternates: { canonical: "/research" },
-};
+export const metadata = createPageMetadata(sitePages.research);
 
 export default function ResearchPage() {
   return (

@@ -62,6 +62,20 @@ images load lazily. SVGs stay vector-based; remove editor metadata before adding
 large exports. The latency chart has been stripped of Illustrator data and
 checked for identical rendering. Unregistered images still use native lazy loading.
 
+## Sharing previews and CV
+
+Page metadata and social previews share the definitions in `lib/site-metadata.ts`.
+Project and blog previews take their titles and descriptions from the content files.
+The build renders 1200 × 630 PNG images under `/og/`; `lib/social-image.tsx` controls
+their layout. Open Graph and Twitter use the same image, with page-specific URLs,
+titles, descriptions, and image alt text. Rebuild after changing content.
+With a production preview running, use `npm run site:check -- http://127.0.0.1:3001`
+to check page metadata, generated images, internal links, CV downloads, and 404s.
+
+The About and Contact pages offer `public/burak-demirel-cv.pdf` as a download.
+Replace that file to update the CV; its URL is configured in `content/profile.ts`.
+Check that the PDF is intended for public download before replacing it.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

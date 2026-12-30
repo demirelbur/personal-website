@@ -1,13 +1,14 @@
+import { createPageMetadata, projectSharePage } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/layout/Section";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { PostBody } from "@/components/ui/PostBody";
 import { DistributedRLCaseStudy } from "@/components/projects/DistributedRLCaseStudy";
 import { LinkAdaptationCaseStudy } from "@/components/projects/LinkAdaptationCaseStudy";
 import { projects } from "@/content/projects";
-import { profile } from "@/content/profile";
 import { copy } from "@/content/copy";
 
 interface Props {
@@ -22,22 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
-    title: project.title,
-    description: project.description,
-    alternates: { canonical: `/projects/${slug}` },
-    openGraph: {
-      type: "article",
-      title: project.title,
-      description: project.description,
-      url: `/projects/${slug}`,
-    },
-    twitter: {
-      card: "summary",
-      title: project.title,
-      description: project.description,
-    },
-  };
+  return createPageMetadata(projectSharePage(project));
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -76,6 +62,16 @@ export default async function ProjectPage({ params }: Props) {
                 <Badge key={t} label={t} />
               ))}
             </div>
+
+            {project.demo && (
+              <div className="mt-5">
+                <Button href={project.demo.url} external className="min-h-[44px]">
+                  {project.demo.label}
+                  <span aria-hidden="true" className="ml-2">↗</span>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </Button>
+              </div>
+            )}
 
             <div className="mt-12">
               <PostBody content={project.body} />

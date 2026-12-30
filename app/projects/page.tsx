@@ -1,12 +1,8 @@
+import { createPageMetadata, sitePages } from "@/lib/site-metadata";
 import { Section } from "@/components/layout/Section";
 import { ProjectsPageClient } from "@/components/ProjectsPageClient";
 
-export const metadata = {
-  title: "Projects",
-  description:
-    "Research-to-production AI systems — distributed RL training, AI-native link adaptation, agentic AI for autonomous networks.",
-  alternates: { canonical: "/projects" },
-};
+export const metadata = createPageMetadata(sitePages.projects);
 
 export default function ProjectsPage() {
   return (

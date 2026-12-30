@@ -1,10 +1,10 @@
+import { createPageMetadata, postSharePage } from "@/lib/site-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/layout/Section";
 import { PostBody } from "@/components/ui/PostBody";
 import { posts } from "@/content/blog";
-import { profile } from "@/content/profile";
 import { copy } from "@/content/copy";
 
 interface Props {
@@ -19,24 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  return {
-    title: post.title,
-    description: post.excerpt,
-    alternates: { canonical: `/blog/${slug}` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      url: `/blog/${slug}`,
-      publishedTime: post.date,
-      authors: [profile.name],
-    },
-    twitter: {
-      card: "summary",
-      title: post.title,
-      description: post.excerpt,
-    },
-  };
+  return createPageMetadata(postSharePage(post));
 }
 
 export default async function PostPage({ params }: Props) {

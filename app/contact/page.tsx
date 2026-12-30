@@ -1,3 +1,4 @@
+import { createPageMetadata, sitePages } from "@/lib/site-metadata";
 import Link from "next/link";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
@@ -5,12 +6,7 @@ import { SocialIcons } from "@/components/ui/SocialIcons";
 import { profile } from "@/content/profile";
 import { copy } from "@/content/copy";
 
-export const metadata = {
-  title: "Contact",
-  description:
-    "Get in touch for research collaborations, consulting, or engineering challenges in production RL, agentic AI, and ML infrastructure.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = createPageMetadata(sitePages.contact);
 
 export default function ContactPage() {
   const labels = copy.pages.contact.labels;
@@ -47,9 +43,12 @@ export default function ContactPage() {
               <SocialIcons />
             </div>
 
-            <div className="pt-4">
+            <div className="pt-4 flex flex-wrap gap-3">
               <Button href={`mailto:${profile.email}`}>
                 {copy.pages.contact.cta}
+              </Button>
+              <Button href={profile.cv} download="Burak-Demirel-CV.pdf" variant="secondary" className="min-h-11">
+                Download CV (PDF)
               </Button>
             </div>
 
